@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import './CaroselloSpecialita.css'
 
-const INTERVALLO = 5000 // ms tra un giro e l'altro
+const SECONDI_PER_SCHEDA = 4 // velocità del giro continuo
 const VISIBILI = 2 // schede visibili per lato
 
-// Quanto dista la scheda i dalla scheda attiva, sul giro più corto (es. -1, 0, 2)
-function distanza(i, attiva, totale) {
-  let k = (((i - attiva) % totale) + totale) % totale
+// Quanto dista la scheda i dalla posizione della ruota, sul giro più corto (es. -1.3, 0, 2)
+function distanza(i, posizione, totale) {
+  let k = (((i - posizione) % totale) + totale) % totale
   if (k > totale / 2) k -= totale
   return k
 }
@@ -23,32 +23,70 @@ export default function CaroselloSpecialita({ piatti }) {
   const totale = piatti.length
   const [attiva, setAttiva] = useState(0)
   const [inPausa, setInPausa] = useState(false) // pausa scelta dall'utente
-  const [sospeso, setSospeso] = useState(false) // mouse sopra o focus dentro
+  const [sospeso, setSospeso] = useState(false) // mouse sopra, dito o focus dentro
   const [visibile, setVisibile] = useState(false)
   const [fermo] = useState(riduciMovimento)
   const radice = useRef(null)
+  const schede = useRef([])
+  const pos = useRef(0) // posizione continua della ruota (in schede)
+  const meta = useRef(null) // dove deve arrivare dopo un comando
   const tocco = useRef(null)
 
-  const vai = useCallback((passo) => setAttiva((a) => (a + passo + totale) % totale), [totale])
+  // Comandi: la ruota scivola morbida fino alla scheda scelta
+  const vai = useCallback((passo) => {
+    meta.current = Math.round(meta.current ?? pos.current) + passo
+  }, [])
+  const mostra = useCallback(
+    (i) => {
+      const base = meta.current ?? pos.current
+      meta.current = base + distanza(i, base, totale)
+    },
+    [totale],
+  )
 
   // Parte solo quando il carosello è sullo schermo
   useEffect(() => {
     const el = radice.current
     if (!el || !('IntersectionObserver' in window)) return setVisibile(true)
-    const oss = new IntersectionObserver(([v]) => setVisibile(v.isIntersecting), { threshold: 0.3 })
+    const oss = new IntersectionObserver(([v]) => setVisibile(v.isIntersecting), { threshold: 0.2 })
     oss.observe(el)
     return () => oss.disconnect()
   }, [])
 
-  // Giro automatico (verso destra: la scheda di sinistra arriva al centro)
-  const gira = !fermo && !inPausa && !sospeso && visibile && totale > 1
+  // Movimento continuo: un fotogramma alla volta, senza ridisegnare React
+  const automatico = !inPausa && !sospeso
   useEffect(() => {
-    if (!gira) return
-    const t = setInterval(() => {
-      if (!document.hidden) vai(-1)
-    }, INTERVALLO)
-    return () => clearInterval(t)
-  }, [gira, vai])
+    if (fermo || !visibile || totale === 0) return
+    let id
+    let prima = performance.now()
+    const passo = (ora) => {
+      const dt = Math.min(ora - prima, 64) / 1000
+      prima = ora
+      if (meta.current !== null) {
+        const diff = meta.current - pos.current
+        pos.current += diff * Math.min(1, dt * 6)
+        if (Math.abs(diff) < 0.002) {
+          pos.current = meta.current
+          meta.current = null
+        }
+      } else if (automatico && !document.hidden) {
+        pos.current -= dt / SECONDI_PER_SCHEDA // gira verso destra
+      }
+      schede.current.forEach((el, i) => {
+        if (!el) return
+        const k = distanza(i, pos.current, totale)
+        el.style.setProperty('--k', k.toFixed(4))
+        el.style.setProperty('--ak', Math.abs(k).toFixed(4))
+        el.style.zIndex = String(100 - Math.round(Math.abs(k) * 10))
+        el.toggleAttribute('data-lontana', Math.abs(k) > VISIBILI + 0.4)
+      })
+      const centro = (((Math.round(pos.current) % totale) + totale) % totale)
+      setAttiva((a) => (a === centro ? a : centro))
+      id = requestAnimationFrame(passo)
+    }
+    id = requestAnimationFrame(passo)
+    return () => cancelAnimationFrame(id)
+  }, [fermo, visibile, automatico, totale])
 
   if (totale === 0) return null
 
@@ -96,26 +134,22 @@ export default function CaroselloSpecialita({ piatti }) {
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setSospeso(false)}
       onKeyDown={tasti}
     >
-      <div className="ruota__palco" onTouchStart={inizioTocco} onTouchEnd={fineTocco} aria-live={gira ? 'off' : 'polite'}>
-        {piatti.map((p, i) => {
-          const k = distanza(i, attiva, totale)
-          const lontana = Math.abs(k) > VISIBILI
-          return (
-            <div
-              key={p.codice}
-              className={`ruota__scheda${k === 0 ? ' ruota__scheda--centro' : ''}`}
-              style={{ '--k': k, '--ak': Math.abs(k) }}
-              role="group"
-              aria-roledescription="scheda"
-              aria-label={`${i + 1} di ${totale}`}
-              aria-hidden={k !== 0}
-              data-lontana={lontana || undefined}
-              onClick={k !== 0 ? () => vai(k) : undefined}
-            >
-              <Scheda piatto={p} />
-            </div>
-          )
-        })}
+      <div className="ruota__palco" onTouchStart={inizioTocco} onTouchEnd={fineTocco} aria-live={automatico ? 'off' : 'polite'}>
+        {piatti.map((p, i) => (
+          <div
+            key={p.codice}
+            ref={(el) => (schede.current[i] = el)}
+            className={`ruota__scheda${i === attiva ? ' ruota__scheda--centro' : ''}`}
+            style={{ '--k': distanza(i, 0, totale), '--ak': Math.abs(distanza(i, 0, totale)) }}
+            role="group"
+            aria-roledescription="scheda"
+            aria-label={`${i + 1} di ${totale}`}
+            aria-hidden={i !== attiva}
+            onClick={i !== attiva ? () => mostra(i) : undefined}
+          >
+            <Scheda piatto={p} />
+          </div>
+        ))}
       </div>
 
       <div className="ruota__comandi">
@@ -130,7 +164,7 @@ export default function CaroselloSpecialita({ piatti }) {
               className="ruota__punto"
               aria-label={`Mostra ${p.nome}`}
               aria-current={i === attiva || undefined}
-              onClick={() => setAttiva(i)}
+              onClick={() => mostra(i)}
             />
           ))}
         </div>

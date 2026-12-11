@@ -1,22 +1,23 @@
 /* ---------- Carosello a ruota delle specialità ---------- */
 .ruota {
   --larg: clamp(190px, 56vw, 250px); /* larghezza scheda */
-  --passo: calc(var(--larg) * 0.78); /* distanza tra schede */
-  --curva: 32deg; /* inclinazione delle schede laterali */
+  --raggio: calc(var(--larg) * 1.75); /* raggio della ruota: più grande = più spazio */
+  --angolo: 38deg; /* angolo tra una scheda e l'altra: più grande = più curva */
+  --profondita: 0.22; /* quanto le schede laterali vengono verso di noi */
   position: relative;
 }
 
 .ruota__palco {
   position: relative;
-  height: calc(var(--larg) * 4 / 3 + var(--sp-4));
-  perspective: 1000px;
+  height: calc(var(--larg) * 4 / 3 * 1.25);
+  perspective: 1100px;
   overflow: hidden;
   touch-action: pan-y;
 }
 
 .ruota__scheda {
   position: absolute;
-  top: var(--sp-2);
+  top: calc(var(--larg) * 4 / 3 * 0.125);
   left: 50%;
   width: var(--larg);
   aspect-ratio: 3 / 4;
@@ -26,15 +27,14 @@
   border-radius: var(--r-l);
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
   cursor: pointer;
-  transform: translateX(calc(var(--k) * var(--passo))) translateZ(calc(var(--ak) * -140px))
-    rotateY(calc(var(--k) * var(--curva) * -1));
-  opacity: calc(1 - var(--ak) * 0.22);
-  z-index: calc(10 - var(--ak));
-  transition:
-    transform 1.1s cubic-bezier(0.6, 0, 0.2, 1),
-    opacity 1.1s ease,
-    border-color 0.6s ease;
-  will-change: transform;
+  /* Ruota vista da dentro: le schede laterali si girano verso il centro */
+  transform: translateX(calc(sin(var(--k) * var(--angolo)) * var(--raggio)))
+    translateZ(calc((1 - cos(var(--k) * var(--angolo))) * var(--raggio) * var(--profondita)))
+    rotateY(calc(var(--k) * var(--angolo) * -1));
+  filter: blur(calc(var(--ak) * 1.6px)) brightness(calc(1 - var(--ak) * 0.18));
+  opacity: clamp(0, calc(3 - var(--ak)), 1);
+  transition: border-color 0.6s ease;
+  will-change: transform, filter;
   user-select: none;
 }
 
@@ -178,8 +178,7 @@
 
 @media (min-width: 768px) {
   .ruota {
-    --larg: 260px;
-    --passo: 230px;
+    --larg: 250px;
   }
 }
 
