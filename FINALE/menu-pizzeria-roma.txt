@@ -1,0 +1,145 @@
+==================================================
+          PIZZERIA TRATTORIA "ER FORNO"
+          Trastevere - Roma
+==================================================
+
+--------------------------------------------------
+                    LE PIZZE
+    (pizza romana, sottile e scrocchiarella)
+--------------------------------------------------
+
+PZ-01 Margherita ......................... €  8,00
+      Pomodoro, mozzarella fior di latte, basilico
+
+PZ-02 Marinara ........................... €  7,00
+      Pomodoro, aglio, origano, olio EVO
+
+PZ-03 Capricciosa ........................ € 11,00
+      Pomodoro, mozzarella, prosciutto cotto,
+      funghi, carciofini, olive, uovo sodo
+
+PZ-04 Diavola ............................ € 10,00
+      Pomodoro, mozzarella, salame piccante
+
+PZ-05 Napoli ............................. €  9,00
+      Pomodoro, mozzarella, alici, origano
+
+PZ-06 Fiori di Zucca e Alici ............. € 11,00
+      Mozzarella, fiori di zucca, alici (bianca)
+
+PZ-07 Patate e Rosmarino ................. €  9,00
+      Mozzarella, patate, rosmarino (bianca)
+
+PZ-08 Carbonara .......................... € 12,00
+      Mozzarella, guanciale, uovo, pecorino
+      romano, pepe nero (bianca)
+
+PZ-09 Cacio e Pepe ....................... € 10,00
+      Mozzarella, crema di pecorino romano, pepe
+      nero (bianca)
+
+PZ-10 Boscaiola .......................... € 11,00
+      Mozzarella, salsiccia, funghi porcini
+      (bianca)
+
+--------------------------------------------------
+                   LA CUCINA
+--------------------------------------------------
+
+ANTIPASTI
+AN-01 Supplì al telefono (2 pz) .......... €  5,00
+      Riso al ragù con cuore di mozzarella filante
+
+AN-02 Fiori di zucca fritti (3 pz) ....... €  7,00
+      Ripieni di mozzarella e alici
+
+AN-03 Carciofi alla giudia ............... €  8,00
+      Carciofo romanesco fritto
+
+PRIMI
+PR-01 Spaghetti alla Carbonara ........... € 13,00
+      Guanciale, uovo, pecorino romano, pepe nero
+
+PR-02 Tonnarelli Cacio e Pepe ............ € 12,00
+      Pecorino romano DOP e pepe nero
+
+PR-03 Bucatini all'Amatriciana ........... € 13,00
+      Guanciale, pomodoro, pecorino romano
+
+PR-04 Rigatoni alla Gricia ............... € 12,00
+      Guanciale croccante, pecorino romano, pepe
+
+SECONDI
+SE-01 Saltimbocca alla Romana ............ € 16,00
+      Vitello, prosciutto crudo, salvia, vino
+      bianco
+
+SE-02 Coda alla Vaccinara ................ € 18,00
+      Coda di manzo stufata con sedano e pomodoro
+
+SE-03 Polpette al sugo ................... € 13,00
+      Polpette di manzo al sugo di pomodoro
+
+--------------------------------------------------
+                    I DOLCI
+--------------------------------------------------
+
+DO-01 Maritozzo con la panna ............. €  5,00
+      Brioche romana farcita di panna montata
+
+DO-02 Tiramisù ........................... €  6,00
+      Savoiardi al caffè, crema al mascarpone,
+      cacao
+
+DO-03 Profiterole ........................ €  6,00
+      Bignè ripieni di crema, coperti di
+      cioccolato
+
+DO-04 Panna cotta ai frutti di bosco ..... €  5,00
+      Panna cotta con salsa ai frutti di bosco
+
+DO-05 Torta della nonna .................. €  5,00
+      Pasta frolla, crema pasticcera e pinoli
+
+DO-06 Zuppa inglese ...................... €  6,00
+      Pan di Spagna all'alchermes, crema e
+      cioccolato
+
+DO-07 Gelato artigianale ................. €  5,00
+      Due gusti a scelta, chiedi quelli del giorno
+
+DO-08 Cheesecake ai frutti di bosco ...... €  6,00
+      Base di biscotto, crema di formaggio, frutti
+      di bosco
+
+DO-09 Mousse al cioccolato ............... €  5,00
+      Cioccolato fondente, soffice e cremosa
+
+DO-10 Crème caramel ...................... €  5,00
+      Budino all'uovo con caramello
+
+--------------------------------------------------
+                   LE BEVANDE
+--------------------------------------------------
+
+BE-01 Acqua naturale 75cl ................ €  2,50
+BE-02 Coca-Cola 33cl ..................... €  3,50
+BE-03 Aranciata 33cl ..................... €  3,50
+BE-04 Tè alla pesca 33cl ................. €  3,50
+BE-05 Sprite 33cl ........................ €  3,50
+BE-06 Birra artigianale laziale 33cl ..... €  6,50
+BE-07 Cesanese del Piglio DOCG
+      (bottiglia) ........................ € 26,00
+BE-08 Limoncello ......................... €  4,00
+BE-09 Caffè espresso ..................... €  1,50
+
+==================================================
+  Coperto € 2,00 - Pane fatto in casa incluso
+  Per ordinare basta dire il codice del piatto
+  Segnalare al personale eventuali allergie
+  o intolleranze alimentari
+==================================================
+
+Nota: questo file si crea da app/menu.json con il
+comando "npm run menu". Non modificarlo a mano:
+cambia app/menu.json e lancia di nuovo il comando.
