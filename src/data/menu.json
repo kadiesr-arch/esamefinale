@@ -33,37 +33,43 @@
       "id": "pizze",
       "nome": "Pizze",
       "descrizione": "Pizza romana, sottile e scrocchiarella",
-      "reparto": "pizza"
+      "reparto": "pizza",
+      "icona": "/icone/pizze.webp"
     },
     {
       "id": "antipasti",
       "nome": "Antipasti",
       "descrizione": "Fritti e sfizi della tradizione romana",
-      "reparto": "cucina"
+      "reparto": "cucina",
+      "icona": "/icone/antipasti.webp"
     },
     {
       "id": "primi",
       "nome": "Primi",
       "descrizione": "La pasta romana, quella vera",
-      "reparto": "cucina"
+      "reparto": "cucina",
+      "icona": "/icone/primi.webp"
     },
     {
       "id": "secondi",
       "nome": "Secondi",
       "descrizione": "Carne e piatti della cucina di casa",
-      "reparto": "cucina"
+      "reparto": "cucina",
+      "icona": "/icone/secondi.webp"
     },
     {
       "id": "dolci",
       "nome": "Dolci",
       "descrizione": "Fatti in casa ogni giorno",
-      "reparto": "bar"
+      "reparto": "bar",
+      "icona": "/icone/dolci.webp"
     },
     {
       "id": "bevande",
       "nome": "Bevande",
       "descrizione": "Acqua, bibite, birra, vino e caffè",
-      "reparto": "bar"
+      "reparto": "bar",
+      "icona": "/icone/bevande.webp"
     }
   ],
   "piatti": [
