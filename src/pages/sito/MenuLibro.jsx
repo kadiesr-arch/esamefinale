@@ -109,7 +109,7 @@ function Pagina({ pagina, numero }) {
           <ul className="foglio__piatti">
             {pagina.piatti.map((p) => (
               <li key={p.codice}>
-                <img src={p.foto.replace('/foto/', '/foto/480/')} alt="" width="56" height="56" loading="lazy" />
+                <img src={p.foto.replace('/foto/', '/foto/480/')} alt="" width="75" height="56" loading="lazy" />
                 <div>
                   <p className="foglio__riga">
                     <span className="foglio__nome">{p.nome}</span>

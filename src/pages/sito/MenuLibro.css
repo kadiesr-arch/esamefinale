@@ -205,16 +205,16 @@
 
 .foglio__piatti li {
   display: grid;
-  grid-template-columns: 3.6em 1fr;
+  grid-template-columns: 4.8em 1fr;
   gap: 0.8em;
   align-items: start;
 }
 
 .foglio__piatti img {
-  width: 3.6em;
-  height: 3.6em;
+  width: 4.8em;
+  height: 3.6em; /* 4:3 come le foto: si vede tutta la scena, anche bottiglie e bicchieri */
   border: 2px solid #fffaf0;
-  border-radius: 50%;
+  border-radius: 0.6em;
   box-shadow: 0 2px 6px rgb(60 30 20 / 0.25);
   object-fit: cover;
 }
