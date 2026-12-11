@@ -449,6 +449,8 @@
   width: 100%;
   height: 58%;
   object-fit: cover;
+  /* La foto sfuma nella carta prima dell'icona e del titolo, senza taglio netto */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 .foglio__apertura-testi {
