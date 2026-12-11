@@ -30,3 +30,12 @@
 - **Dark mode:** attributo `data-tema="scuro"` su `<html>`, salvato in `localStorage` (`erforno:tema`). Niente bianco o nero puro; contrasto verificato (testi ≥ 4.5:1). Per testi e icone colorati usa `--c-primario-testo`, non `--c-primario`.
 - **Lettura facilitata / dislessia:** classe `.dyslexia-mode` su `<html>`, salvata in `localStorage` (`erforno:dislessia`): font Atkinson Hyperlegible, interlinea 1.8, spaziatura lettere 0.05em, testi a sinistra, sfondo avorio in tema chiaro.
 - **Accessibilità base:** `aria-label` sui pulsanti con sola icona (inclusi gli switch, con `aria-pressed`), `alt` descrittivi sulle immagini, `focus` visibile da tastiera, stati di caricamento, elenco vuoto ed errore.
+
+## 5. Lavoro senza conflitti e strumenti di Claude
+- **Prima di iniziare una sessione:** aggiorna il ramo di lavoro con `main` (`git fetch origin main` + `git merge origin/main`). Se il ramo è indietro, si aggiorna prima di scrivere codice.
+- **Una sessione alla volta** sugli stessi file: si unisce la pull request su GitHub prima di aprire una nuova sessione.
+- **Commit piccoli**, uno per ogni pezzo funzionante, con messaggio in italiano che dice cosa cambia.
+- **Niente nuove librerie** senza spiegare perché servono.
+- **Prima di dire "finito":** skill `controlli` (lint, build, PIN, dati, accessibilità, `FINALE/`) tutta verde.
+- **Prima del commit di fine step:** agente `revisore` (controlla e non modifica) con verdetto APPROVATO.
+- Strumenti in `.claude/`: `skills/controlli/` (controlli automatici) e `agents/revisore.md` (revisione). Le regole valgono solo per questo progetto (React + Vite): non copiare regole di altri progetti (Python, Angular, MySQL).
