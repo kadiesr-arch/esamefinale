@@ -125,3 +125,8 @@
     padding: var(--sp-6);
   }
 }
+
+.prenota__intro svg {
+  display: inline;
+  vertical-align: -2px;
+}

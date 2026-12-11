@@ -1,5 +1,8 @@
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ShoppingBag } from 'lucide-react'
+import { BookOpen, List, ShoppingBag } from 'lucide-react'
+import Caricamento from '../../components/Caricamento.jsx'
+import ErroreCaricamento from '../../components/ErroreCaricamento.jsx'
 import ElencoEtichette from '../../components/ElencoEtichette.jsx'
 import FotoPiatto from '../../components/FotoPiatto.jsx'
 import TitoloSezione from '../../components/TitoloSezione.jsx'
@@ -8,12 +11,21 @@ import menu from '../../data/menu.json'
 import { euro } from '../../utils/formato.js'
 import './MenuSito.css'
 
+// Il libro (con la libreria page-flip) si scarica solo se serve
+const MenuLibro = lazy(() => import('./MenuLibro.jsx'))
+
+/** Vista iniziale: il libro; con "riduci movimento" attivo nel sistema, l'elenco. */
+const vistaIniziale = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'elenco' : 'libro')
+
 /**
- * Il menu completo da sfogliare (sola lettura): una sezione per categoria,
- * con foto, codice, descrizione, etichette, allergeni e prezzo.
+ * Il menu del sito, in due viste:
+ * - "libro": da sfogliare come un menu di carta (effetto 3D);
+ * - "elenco": tutto il menu in una pagina, più comodo per lettori di schermo e lettura facilitata.
  * Per ordinare si passa alla schermata d'asporto.
  */
 export default function MenuSito() {
+  const [vista, setVista] = useState(vistaIniziale)
+
   return (
     <div className="pagina-sito">
       <div className="contenitore">
@@ -29,8 +41,33 @@ export default function MenuSito() {
             <ShoppingBag aria-hidden="true" size={20} strokeWidth={1.8} /> Ordina d’asporto
           </Link>
         </p>
+        <div className="menu-sito__viste" role="group" aria-label="Come vuoi leggere il menu">
+          <button type="button" aria-pressed={vista === 'libro'} onClick={() => setVista('libro')}>
+            <BookOpen aria-hidden="true" size={18} /> Da sfogliare
+          </button>
+          <button type="button" aria-pressed={vista === 'elenco'} onClick={() => setVista('elenco')}>
+            <List aria-hidden="true" size={18} /> Elenco
+          </button>
+        </div>
       </div>
 
+      {vista === 'libro' ? (
+        <ErroreCaricamento>
+          <Suspense fallback={<Caricamento />}>
+            <MenuLibro />
+          </Suspense>
+        </ErroreCaricamento>
+      ) : (
+        <Elenco />
+      )}
+    </div>
+  )
+}
+
+/** Tutto il menu in una pagina, sezione per sezione. */
+function Elenco() {
+  return (
+    <>
       {/* Indice delle categorie: resta in alto mentre si scorre */}
       <nav className="menu-sito__indice" aria-label="Categorie del menu">
         <ul className="contenitore">
@@ -88,6 +125,6 @@ export default function MenuSito() {
           essere surgelati all’origine.
         </p>
       </div>
-    </div>
+    </>
   )
 }

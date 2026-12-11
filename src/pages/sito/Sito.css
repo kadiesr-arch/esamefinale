@@ -2,6 +2,37 @@
    Stili comuni del sito vetrina (tutte le pagine sotto LayoutSito)
    ========================================================= */
 
+/* ---------- Colori del sito vetrina ----------
+   Nel tema scuro (quello iniziale del sito) il sito NON usa il grigio del gestionale
+   ma un bruno-vino quasi nero, con oro e crema: atmosfera "cena a lume di candela". */
+[data-tema='scuro'] .sito {
+  --c-sfondo: #140c0b;
+  --c-superficie: #1e1311;
+  --c-superficie-2: #281916;
+  --c-bordo: #4a2e27;
+  --c-testo: #f3e8da;
+  --c-testo-2: #cdbcaa;
+  --c-primario: #8f1d1a;
+  --c-primario-hover: #a8241f;
+  --c-su-primario: #fbf3e6;
+  --c-primario-testo: #e2c579; /* link e dettagli in oro */
+  --c-accento: #c9a23a;
+  --c-accento-testo: #dcbd6e;
+  --c-focus: #ffe08a;
+}
+
+.sito {
+  overflow-x: clip; /* le animazioni laterali non fanno scorrere la pagina di lato */
+  min-height: 100dvh;
+  background: var(--c-sfondo);
+  color: var(--c-testo);
+}
+
+/* Nel tema scuro i titoli sono crema: l'oro resta per occhielli, filetti e link */
+[data-tema='scuro'] .sito :is(h1, h2, h3) {
+  color: var(--c-testo);
+}
+
 .sito main:focus {
   outline: none;
 }
@@ -203,69 +234,6 @@
   margin-top: var(--sp-3);
 }
 
-/* ---------- Apertura della Home: foto a tutta larghezza ---------- */
-.home-apertura {
-  position: relative;
-  display: grid;
-  min-height: min(88dvh, 720px);
-  overflow: hidden;
-  background: var(--bruno-900);
-}
-
-.home-apertura picture,
-.home-apertura__foto {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.home-apertura__foto {
-  object-fit: cover;
-  object-position: center 60%;
-}
-
-/* Velo scuro per far leggere il testo sopra la foto */
-.home-apertura::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(20 8 6 / 0.35) 0%, rgb(20 8 6 / 0.55) 45%, rgb(40 8 8 / 0.85) 100%);
-}
-
-.home-apertura__testi {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-content: end;
-  justify-items: start;
-  gap: var(--sp-3);
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: var(--sp-6) var(--sp-4);
-  color: #fbf3e6;
-}
-
-.home-apertura h1 {
-  max-width: 14ch;
-  font-size: clamp(2.2rem, 1.6rem + 3.5vw, 4rem);
-  color: #fbf3e6;
-  text-shadow: 0 2px 16px rgb(0 0 0 / 0.4);
-}
-
-.home-apertura__slogan {
-  max-width: 36rem;
-  font-size: 1.1rem;
-}
-
-.home-apertura__azioni {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-  margin-top: var(--sp-2);
-}
-
 /* ---------- Orari e contatti ---------- */
 .orari-contatti {
   display: grid;
@@ -366,9 +334,6 @@
     gap: var(--sp-6);
   }
 
-  .home-apertura__testi {
-    align-content: center;
-  }
 }
 
 /* ---------- Chi siamo ---------- */

@@ -162,3 +162,32 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Scelta della vista: libro da sfogliare o elenco */
+.menu-sito__viste {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: var(--sp-4) auto 0;
+  width: max-content;
+  border: 1px solid var(--c-accento);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.menu-sito__viste button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding: 0 var(--sp-4);
+  border: 0;
+  background: transparent;
+  color: var(--c-testo);
+  font-weight: 700;
+}
+
+.menu-sito__viste button[aria-pressed='true'] {
+  background: var(--c-accento);
+  color: #2b1a17;
+}

@@ -4,6 +4,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Caricamento from './components/Caricamento.jsx'
+import ErroreCaricamento from './components/ErroreCaricamento.jsx'
 import NonTrovata from './pages/NonTrovata.jsx'
 
 // Sito vetrina
@@ -22,6 +23,7 @@ const PaginaRuolo = lazy(() => import('./pages/staff/PaginaRuolo.jsx'))
 
 export default function App() {
   return (
+    <ErroreCaricamento>
     <Suspense fallback={<Caricamento />}>
       <Routes>
         {/* Sito vetrina: intestazione e footer comuni */}
@@ -46,5 +48,6 @@ export default function App() {
         <Route path="*" element={<NonTrovata />} />
       </Routes>
     </Suspense>
+    </ErroreCaricamento>
   )
 }

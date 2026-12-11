@@ -165,7 +165,10 @@ export default function Prenota() {
           </div>
         </div>
 
-        <fieldset className="prenota__orari" aria-describedby={errori.ora ? 'err-ora' : 'aiuto-ora'}>
+        <fieldset
+          className="prenota__orari"
+          aria-describedby={errori.ora ? 'err-ora' : orari.length === 0 ? 'aiuto-ora' : undefined}
+        >
           <legend>Orario</legend>
           {!campi.data && <p id="aiuto-ora" className="campo__aiuto">Scegli prima il giorno.</p>}
           {giornoChiuso && <p id="aiuto-ora" className="campo__aiuto">Quel giorno siamo chiusi: scegline un altro.</p>}
@@ -174,9 +177,10 @@ export default function Prenota() {
           )}
           {orari.length > 0 && (
             <div className="prenota__scelte-ora">
-              {orari.map((o) => (
+              {orari.map((o, i) => (
                 <label key={o} className="scelta-ora">
-                  <input type="radio" name="ora" value={o} checked={campi.ora === o} onChange={cambia} />
+                  {/* il primo orario ha l'id usato per portarci il cursore in caso di errore */}
+                  <input type="radio" name="ora" value={o} id={i === 0 ? 'pren-ora' : undefined} checked={campi.ora === o} onChange={cambia} />
                   {o}
                 </label>
               ))}

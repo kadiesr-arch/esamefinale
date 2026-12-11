@@ -16,7 +16,7 @@ export default function LayoutSito() {
   return (
     <div className="sito">
       <a className="salta-contenuto" href="#contenuto">Salta al contenuto</a>
-      <IntestazioneSito />
+      <IntestazioneSito sopraFoto={pathname === '/'} />
       <main id="contenuto" tabIndex={-1}>
         <Outlet />
       </main>
