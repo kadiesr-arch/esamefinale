@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarDays, ChevronDown, ShoppingBag } from 'lucide-react'
 import Rivela from '../../components/Rivela.jsx'
@@ -20,11 +21,16 @@ const MODI = [
 const PAROLE_NASTRO = ['Pizza romana', 'Forno a legna', 'Impasto 48 ore', 'Trastevere', 'Cucina di casa', 'Scrocchiarella']
 const MOSAICO = ['PZ-04', 'AN-01', 'PR-03', 'DO-02', 'PZ-06', 'SE-01', 'PR-02', 'BE-08']
 
+/** Il video parte solo se l'utente non ha chiesto "riduci movimento" o "risparmio dati". */
+const videoPermesso = () =>
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData
+
 const piatto = (codice) => menu.piatti.find((p) => p.codice === codice)
 
 /** Home del sito vetrina: foto grande che si muove, nastro di parole, sezioni divise a metà, mosaico, orari. */
 export default function Home() {
   const rifFoto = useParallasse(0.35)
+  const [videoSi] = useState(videoPermesso)
   const specialita = locale.inEvidenza.map(piatto).filter(Boolean)
 
   return (
@@ -32,16 +38,33 @@ export default function Home() {
       {/* ---------- Apertura a tutto schermo ---------- */}
       <section className="apertura" aria-labelledby="titolo-home">
         <div className="apertura__foto" ref={rifFoto}>
-          <picture>
-            <source media="(max-width: 700px)" srcSet="/sito/home-forno-piccola.webp" />
-            <img
-              src="/sito/home-forno.webp"
-              alt="Una pizza appena sfornata sulla pala, davanti al fuoco del forno a legna"
-              width="1920"
-              height="1281"
-              fetchPriority="high"
-            />
-          </picture>
+          {/* Video (generato con l'AI): la pizza cruda entra nel forno e si cuoce. Parte da solo, senza audio,
+              una volta sola e si ferma sulla pizza cotta. Con "riduci movimento" o "risparmio dati" resta la foto ferma. */}
+          {videoSi ? (
+            <video
+              className="apertura__video"
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              poster="/sito/home-forno-inizio.webp"
+              aria-label="Video: la pizza cruda viene infornata nel forno a legna e si cuoce"
+            >
+              <source src="/sito/home-forno.webm" type="video/webm" />
+              <source src="/sito/home-forno.mp4" type="video/mp4" />
+            </video>
+          ) : (
+            <picture>
+              <source media="(max-width: 700px)" srcSet="/sito/home-forno-cotta-piccola.webp" />
+              <img
+                src="/sito/home-forno-cotta.webp"
+                alt="Una pizza appena cotta nel forno a legna, con le fiamme dietro"
+                width="1280"
+                height="720"
+                fetchPriority="high"
+              />
+            </picture>
+          )}
         </div>
 
         <div className="apertura__testi">
