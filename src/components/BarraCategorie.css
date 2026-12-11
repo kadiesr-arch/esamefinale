@@ -79,7 +79,7 @@
 }
 
 .barra-categorie__voce[aria-current='true'] .barra-categorie__conteggio {
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(0 0 0 / 0.28); /* più scuro del rosso: testo crema leggibile anche nel tema scuro */
   color: var(--c-su-primario);
 }
 

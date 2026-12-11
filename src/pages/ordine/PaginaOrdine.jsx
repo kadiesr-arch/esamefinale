@@ -113,7 +113,7 @@ function Ordine({ contesto, tavolo, cliente }) {
     <div className="ordine">
       <a className="salta-contenuto" href="#contenuto">Salta al menu</a>
       <Intestazione contesto={contestoIntestazione} linkHome={contesto !== 'tablet'}>
-        <button type="button" className="interruttore" onClick={() => setPannello('lingua')} aria-label="Lingua: italiano. Cambia lingua">
+        <button type="button" className="interruttore" onClick={() => setPannello('lingua')} aria-label="IT: lingua italiana, cambia lingua">
           <span className="pulsante-lingua" aria-hidden="true">IT</span>
         </button>
       </Intestazione>

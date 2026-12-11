@@ -15,13 +15,13 @@ export default function SchedaPiatto({ piatto, quantita, onApri, onAggiungi }) {
       <FotoPiatto piatto={piatto} />
       <div className="scheda-piatto__testi">
         <span className="scheda-piatto__codice">{piatto.codice}</span>
-        <h3 className="scheda-piatto__nome">
+        <h2 className="scheda-piatto__nome">
           {/* Il pulsante "si allarga" su tutta la scheda (vedi CSS): un solo tocco apre la scheda completa */}
           <button type="button" className="scheda-piatto__apri" onClick={onApri}>
             {piatto.nome}
             <span className="solo-sr">, apri la scheda del piatto</span>
           </button>
-        </h3>
+        </h2>
         {piatto.descrizione && <p className="scheda-piatto__descrizione">{piatto.descrizione}</p>}
       </div>
 

@@ -26,8 +26,9 @@ export default function Intestazione({ sottotitolo, contesto, children, linkHome
     <header className={`intestazione${contesto ? ' intestazione--con-contesto' : ''}`}>
       <div className="intestazione__sinistra">
         {linkHome ? (
-          <Link to="/" className="intestazione__marchio" aria-label="Er Forno, vai alla home">
+          <Link to="/" className="intestazione__marchio">
             {contenutoMarchio}
+            <span className="solo-sr"> (vai alla home)</span>
           </Link>
         ) : (
           <div className="intestazione__marchio">{contenutoMarchio}</div>

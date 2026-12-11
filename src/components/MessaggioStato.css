@@ -31,3 +31,7 @@
   font-weight: 700;
   color: var(--c-testo);
 }
+
+h1.messaggio-stato__titolo {
+  font-size: 1.5rem;
+}
