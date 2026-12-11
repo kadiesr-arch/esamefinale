@@ -1,44 +1,45 @@
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import Pannello from '../../components/Pannello.jsx'
-import { euro } from '../../utils/formato.js'
+import { NOMI_STATI, statoGiro } from '../../data/ordini.js'
+import { euro, ora } from '../../utils/formato.js'
 import './Pannelli.css'
 
-const NOMI_STATI = {
-  inviata: 'Inviata',
-  preparazione: 'In preparazione',
-  pronta: 'Pronta',
-  servita: 'Servita',
-}
-
-/** "I miei ordini": i giri d'ordine già inviati, ognuno con il suo stato. */
-export default function PannelloOrdini({ aperto, onChiudi, giri }) {
+/** "I miei ordini": i giri d'ordine già inviati, ognuno con il suo stato (si aggiorna da solo). */
+export default function PannelloOrdini({ aperto, onChiudi, giri, comande }) {
   return (
     <Pannello aperto={aperto} onChiudi={onChiudi} titolo="I miei ordini">
       {giri.length === 0 ? (
         <MessaggioStato titolo="Nessun ordine inviato">Quando invii un ordine lo trovi qui, con il suo stato.</MessaggioStato>
       ) : (
-        <ol className="giri">
-          {giri.map((giro, i) => (
-            <li key={giro.id} className="giro">
-              <div className="giro__testa">
-                <h3>
-                  {i + 1}° ordine <span className="giro__ora">· ore {giro.ora}</span>
-                </h3>
-                <span className={`stato stato--${giro.stato}`}>{NOMI_STATI[giro.stato]}</span>
-              </div>
-              <ul className="giro__righe">
-                {giro.righe.map((r) => (
-                  <li key={r.chiave}>
-                    <span>
-                      {r.quantita} × {r.piatto.nome}
-                      {r.note && <span className="riga-ordine__note"> · {r.note}</span>}
+        <ol className="giri" aria-live="polite">
+          {giri.map((giro, i) => {
+            const stato = statoGiro(giro, comande)
+            return (
+              <li key={giro.id} className="giro">
+                <div className="giro__testa">
+                  <h3>
+                    {i + 1}° ordine{' '}
+                    <span className="giro__ora">
+                      · ore {ora(giro.creato)}
+                      {giro.cliente && ` · ${giro.cliente}`}
                     </span>
-                    <span>{euro(r.piatto.prezzo * r.quantita)}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+                  </h3>
+                  <span className={`stato stato--${stato}`}>{NOMI_STATI[stato]}</span>
+                </div>
+                <ul className="giro__righe">
+                  {giro.righe.map((r) => (
+                    <li key={r.id}>
+                      <span>
+                        {r.quantita} × {r.nome}
+                        {r.note && <span className="riga-ordine__note"> · {r.note}</span>}
+                      </span>
+                      <span>{euro(r.prezzo * r.quantita)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )
+          })}
         </ol>
       )}
     </Pannello>

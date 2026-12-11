@@ -65,6 +65,10 @@
   padding: var(--sp-5) var(--sp-4) var(--sp-6);
 }
 
+.pagina-ruolo--larga {
+  max-width: 90rem;
+}
+
 .pagina-ruolo__titolo {
   display: flex;
   align-items: center;
