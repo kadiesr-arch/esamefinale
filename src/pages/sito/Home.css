@@ -1,0 +1,218 @@
+/* ---------- Foto grande con velo scuro ---------- */
+.home-eroe {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(78dvh, 560px);
+  overflow: hidden;
+  background: var(--vino-900); /* si vede finché la foto non arriva */
+  color: var(--c-su-primario);
+  isolation: isolate;
+}
+
+.home-eroe__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(1.05) sepia(0.08); /* filtro caldo, come le altre foto */
+}
+
+.home-eroe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--velo-foto);
+}
+
+.home-eroe__testi {
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--sp-6) var(--sp-4) var(--sp-5);
+}
+
+.home-eroe__occhiello {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oro-200);
+}
+
+.home-eroe h1 {
+  display: grid;
+  gap: var(--sp-1);
+  color: var(--c-su-primario);
+  font-size: clamp(2.6rem, 2rem + 4vw, 4.5rem);
+  text-shadow: 0 2px 12px rgb(30 12 10 / 0.45);
+}
+
+.home-eroe__slogan {
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Filetto oro sotto il titolo */
+.home-eroe__slogan::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: var(--sp-3);
+  background: var(--oro-500);
+}
+
+.home-eroe__frase {
+  max-width: 34rem;
+  font-size: 1.05rem;
+}
+
+.home-eroe__azioni {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.home-eroe__pulsante {
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+/* "Guarda il menu": crema su foto, contorno oro */
+.home-eroe__pulsante--chiaro {
+  border-color: var(--oro-500);
+  background: var(--crema-50);
+  color: var(--vino-700);
+}
+
+.home-eroe__pulsante--chiaro:hover {
+  background: var(--crema-200);
+}
+
+/* Nel tema scuro il rosso del pulsante principale resta il vino del logo */
+[data-tema='scuro'] .home-eroe .pulsante--primario {
+  border-color: var(--oro-500);
+}
+
+@media (min-width: 560px) {
+  .home-eroe__azioni {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+
+  .home-eroe__pulsante {
+    padding-inline: var(--sp-5);
+  }
+}
+
+@media (min-width: 768px) {
+  .home-eroe__testi {
+    padding: var(--sp-6) var(--sp-5);
+  }
+}
+
+/* Focus da tastiera ben visibile anche sopra la foto scura */
+.home-eroe :focus-visible {
+  outline-color: var(--oro-200);
+}
+
+/* ---------- Piatti consigliati ---------- */
+.home-consigliati {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.home-consigliati > li {
+  display: grid;
+}
+
+.home-scheletro {
+  height: 240px;
+  border-radius: var(--r-l);
+  background: var(--c-superficie-2);
+  animation: home-pulsa 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes home-pulsa {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (min-width: 900px) {
+  .home-consigliati {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-4);
+  }
+}
+
+.home-tutto-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  margin-top: var(--sp-3);
+  font-weight: 700;
+}
+
+/* ---------- Orari, dove siamo, prenotazioni ---------- */
+.home-info {
+  display: grid;
+  gap: var(--sp-4);
+  padding-top: 0;
+}
+
+.home-riquadro {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-1);
+}
+
+.home-riquadro h2 {
+  font-size: 1.5rem;
+}
+
+.home-indirizzo {
+  font-size: 1.1rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.home-arrivare {
+  color: var(--c-testo-2);
+}
+
+.home-prenota__titolo {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px dashed var(--c-bordo);
+  color: var(--c-primario-testo);
+}
+
+@media (min-width: 768px) {
+  .home-info {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+  }
+
+  .home-riquadro {
+    padding: var(--sp-5);
+  }
+}

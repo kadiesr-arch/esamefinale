@@ -1,0 +1,71 @@
+/* ---------- Telefono: pulsante ☰ + elenco a tendina sotto l'intestazione ---------- */
+.nav-sito__elenco {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  border-bottom: 1px solid var(--c-accento);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-2);
+  list-style: none;
+}
+
+.nav-sito--aperto .nav-sito__elenco {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.nav-sito__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tocco-min);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-m);
+  color: var(--c-testo);
+  font-family: var(--font-titoli);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-sito__link:hover {
+  background: var(--c-superficie-2);
+}
+
+/* Pagina attuale: filo oro a sinistra e testo rosso vino (non solo colore) */
+.nav-sito__link[aria-current='page'] {
+  box-shadow: inset 4px 0 0 var(--c-accento);
+  background: var(--c-superficie-2);
+  color: var(--c-primario-testo);
+}
+
+/* ---------- Da tablet in su: link in fila ---------- */
+@media (min-width: 768px) {
+  .nav-sito__apri {
+    display: none;
+  }
+
+  .nav-sito__elenco,
+  .nav-sito--aperto .nav-sito__elenco {
+    position: static;
+    display: flex;
+    gap: var(--sp-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav-sito__link {
+    padding-inline: var(--sp-3);
+    font-size: 1.05rem;
+  }
+
+  .nav-sito__link[aria-current='page'] {
+    background: none;
+    box-shadow: inset 0 -3px 0 var(--c-accento);
+    border-radius: 0;
+  }
+}

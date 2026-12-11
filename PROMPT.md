@@ -55,7 +55,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 ## Roadmap
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
-2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito pubblico.
+2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito pubblico ✅.
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
@@ -80,23 +80,20 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Sessione in `sessionStorage` (`erforno:staff`): resta ricaricando, finisce chiudendo la scheda o con "Esci".
   - Codice: `src/data/accesso.js` (unico punto da cambiare con Supabase), `src/context/SessioneStaff.jsx`,
     `src/hooks/useSessioneStaff.js`, `src/components/Tastierino.jsx`, `src/pages/staff/`.
-- **Da fare ora:** Step 2 · **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
-  **Requisiti già decisi con l'utente (11 dicembre 2026), piano approvato: manca solo il "procedi" per scrivere il codice.**
-  - **Pagine separate:** `/` Home, `/menu`, `/chi-siamo`, `/contatti`, più `/demo` ("Demo per l'esame" con i link di prova
-    di oggi: tablet tavolo 5, QR tavolo 5, asporto, area personale).
-  - **Home:** foto grande di una pizza del menu con velo scuro, titolo "Er Forno · Pizzeria e trattoria a Trastevere",
-    pulsanti "Ordina d'asporto" (→ `/asporto`) e "Guarda il menu" (→ `/menu`); sotto 3–4 piatti consigliati, orari,
-    "Dove siamo" e "Chiama per prenotare".
-  - **Menu pubblico:** stesse categorie e schede del menu d'ordine (foto, prezzo, allergeni) ma senza carrello; pulsante fisso
-    "Ordina d'asporto". Dati sempre da `src/data/menu.js`, niente duplicati.
-  - **Chi siamo / Contatti:** dati di fantasia verosimili in Trastevere (dichiarati come tali nel footer); al posto della mappa
-    incorporata un pulsante "Apri in Google Maps". Dati del locale in un unico file `src/config/locale.js`.
-  - **Prenotazioni:** solo "Chiama per prenotare" (link `tel:`), nessun modulo.
-  - **Navigazione:** in alto, pulsante ☰ su telefono e link in fila da tablet in su; restano gli interruttori tema/dislessia.
-    Footer con "Area personale" e "Demo per l'esame".
-  - **Lingua:** solo italiano (l'inglese arriva nello Step 4).
-  - **Non toccare:** schermata d'ordine, area personale, `FINALE/`.
-  - **Alla fine:** aggiornare questo file, skill `controlli`, agente `revisore`, un commit.
+- **Fatto anche Step 2 · pezzo 3**: sito pubblico (al posto della home provvisoria).
+  - Indirizzi: `/` Home, `/menu`, `/chi-siamo`, `/contatti`, `/demo` (link di prova per l'esame: tablet e QR del tavolo 5, asporto, area personale).
+  - **Home:** foto grande della Margherita con velo scuro, "Ordina d'asporto" e "Guarda il menu", 4 piatti consigliati, orari, "Dove siamo" e "Chiama per prenotare".
+  - **Menu pubblico:** stesse categorie (`BarraCategorie`) e schede (`SchedaPiatto` senza il "+") del menu d'ordine; un tocco apre la scheda
+    con allergeni (`InfoPiatto`, solo da leggere); pulsante fisso in basso "Ordina d'asporto". I piatti esauriti spariscono anche qui.
+  - **Chi siamo / Contatti:** testi e dati di fantasia, dichiarati nel piè di pagina; pulsante "Apri in Google Maps" (nessuna mappa incorporata);
+    prenotazioni solo con "Chiama per prenotare" (link `tel:`).
+  - Dati del locale (indirizzo, telefono, email, orari, piatti consigliati, foto della Home) in un unico file: `src/config/locale.js`.
+  - Componenti nuovi: `LayoutSito` (cornice comune), `NavigazioneSito` (☰ su telefono, link in fila da 768 px), `Orari` (oggi evidenziato), `InfoPiatto`.
+    Hook `useTitolo` per il titolo della scheda del browser. Pagine in `src/pages/sito/`.
+  - `Footer`: con `linkSito` mostra indirizzo, telefono e i link "Area personale" e "Demo per l'esame"; nella schermata d'ordine resta corto.
+  - Solo italiano (l'inglese arriva nello Step 4).
+- **Da fare ora:** Step 3 · logica e dati (archivio sincronizzato tra schede, flussi ordine, reparti, mappa tavoli, asporto, cassa, report).
+  Prima di scrivere codice, domande a scelta multipla sui requisiti.
 - **Strumenti di Claude (in `.claude/`):** skill `controlli` ("lancia i controlli", prima di ogni commit) e agente `revisore`
   (fine step, non modifica). Regole anti-conflitto nella sezione 5 di `CLAUDE.md`: partire da `main` aggiornato, una sessione alla volta.
 - **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
