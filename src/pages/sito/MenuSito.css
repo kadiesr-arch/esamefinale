@@ -189,7 +189,7 @@
 
 .menu-sito__viste button[aria-pressed='true'] {
   background: var(--c-accento);
-  color: #2b1a17;
+  color: var(--bruno-900);
 }
 
 /* Testata con la foto del forno: sfuma nel fondo della pagina */
@@ -226,13 +226,13 @@
 
 .menu-sito__sopra .titolo-sezione h1,
 [data-tema] .sito .menu-sito__sopra .titolo-sezione h1 {
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
 }
 
 .menu-sito__sopra .occhiello {
-  color: #e2c579;
+  color: var(--sito-oro-chiaro);
 }
 
 .menu-sito__sopra .menu-sito__intro {
-  color: #efe2d2;
+  color: var(--sito-crema-velo);
 }

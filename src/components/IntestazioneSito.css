@@ -22,7 +22,7 @@
 }
 
 .intestazione-sito--trasparente {
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
   background: transparent;
   border-bottom-color: transparent;
   backdrop-filter: none;
@@ -74,7 +74,7 @@
 .intestazione-sito--trasparente .interruttore {
   border-color: rgb(251 243 230 / 0.45);
   background: rgb(20 8 6 / 0.25);
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
 }
 
 .intestazione-sito__nav,

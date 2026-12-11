@@ -6,19 +6,19 @@
    Nel tema scuro (quello iniziale del sito) il sito NON usa il grigio del gestionale
    ma un bruno-vino quasi nero, con oro e crema: atmosfera "cena a lume di candela". */
 [data-tema='scuro'] .sito {
-  --c-sfondo: #140c0b;
-  --c-superficie: #1e1311;
-  --c-superficie-2: #281916;
-  --c-bordo: #4a2e27;
-  --c-testo: #f3e8da;
-  --c-testo-2: #cdbcaa;
-  --c-primario: #8f1d1a;
-  --c-primario-hover: #a8241f;
-  --c-su-primario: #fbf3e6;
-  --c-primario-testo: #e2c579; /* link e dettagli in oro */
-  --c-accento: #c9a23a;
-  --c-accento-testo: #dcbd6e;
-  --c-focus: #ffe08a;
+  --c-sfondo: var(--sito-notte);
+  --c-superficie: var(--sito-notte-2);
+  --c-superficie-2: var(--sito-notte-3);
+  --c-bordo: var(--sito-bordo);
+  --c-testo: var(--sito-crema-testo);
+  --c-testo-2: var(--sito-sabbia);
+  --c-primario: var(--sito-vino);
+  --c-primario-hover: var(--sito-vino-hover);
+  --c-su-primario: var(--sito-crema-chiaro);
+  --c-primario-testo: var(--sito-oro-chiaro); /* link e dettagli in oro */
+  --c-accento: var(--oro-500);
+  --c-accento-testo: var(--sito-oro-hover);
+  --c-focus: var(--sito-focus);
 }
 
 .sito {
@@ -124,12 +124,12 @@
 .pulsante--chiaro {
   border-color: rgb(251 243 230 / 0.8);
   background: rgb(251 243 230 / 0.12);
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
   backdrop-filter: blur(4px);
 }
 
 .pulsante--chiaro:hover {
-  border-color: #fbf3e6;
+  border-color: var(--sito-crema-chiaro);
   background: rgb(251 243 230 / 0.22);
 }
 

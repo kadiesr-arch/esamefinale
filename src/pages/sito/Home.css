@@ -9,8 +9,8 @@
   place-items: center;
   min-height: 100svh;
   overflow: hidden;
-  background: #140c0b;
-  color: #fbf3e6;
+  background: var(--sito-notte);
+  color: var(--sito-crema-chiaro);
   text-align: center;
 }
 
@@ -49,7 +49,7 @@
   inset: 0;
   background:
     radial-gradient(ellipse at 50% 55%, rgb(20 8 6 / 0.35), rgb(20 8 6 / 0.85) 75%),
-    linear-gradient(180deg, rgb(20 8 6 / 0.6), transparent 25%, transparent 70%, #140c0b);
+    linear-gradient(180deg, rgb(20 8 6 / 0.6), transparent 25%, transparent 70%, var(--sito-notte));
 }
 
 .apertura__testi {
@@ -69,7 +69,7 @@
 .apertura h1 {
   font-size: clamp(2.6rem, 1.7rem + 5vw, 5.6rem);
   line-height: 1.02;
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
   text-shadow: 0 4px 30px rgb(0 0 0 / 0.5);
 }
 
@@ -77,13 +77,13 @@
   display: block;
   font-style: italic;
   font-weight: 600;
-  color: #e2c579;
+  color: var(--sito-oro-chiaro);
 }
 
 .apertura__sotto {
   max-width: 34rem;
   font-size: 1.1rem;
-  color: #efe2d2;
+  color: var(--sito-crema-velo);
 }
 
 .apertura__azioni {
@@ -118,7 +118,7 @@
   margin-left: calc(var(--tocco-min) / -2);
   border: 1px solid rgb(251 243 230 / 0.4);
   border-radius: 50%;
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
   animation: rimbalza 2.2s ease-in-out infinite;
 }
 
@@ -130,22 +130,22 @@
 
 /* Pulsante oro (azione principale sulle foto scure) */
 .pulsante--oro {
-  border-color: #c9a23a;
-  background: #c9a23a;
-  color: #2b1a17;
+  border-color: var(--oro-500);
+  background: var(--oro-500);
+  color: var(--bruno-900);
 }
 
 .pulsante--oro:hover {
-  border-color: #dcbd6e;
-  background: #dcbd6e;
+  border-color: var(--sito-oro-hover);
+  background: var(--sito-oro-hover);
 }
 
 /* ---------- Nastro di parole che scorre ---------- */
 .nastro {
   overflow: hidden;
   border-block: 1px solid rgb(201 162 58 / 0.5);
-  background: #5a0f0f;
-  color: #f3e3c4;
+  background: var(--sito-vino-scuro);
+  color: var(--sito-crema-oro);
 }
 
 .nastro__binario {
@@ -172,7 +172,7 @@
 
 .nastro__stella {
   font-style: normal;
-  color: #c9a23a;
+  color: var(--oro-500);
 }
 
 @keyframes nastro-scorre {
@@ -290,7 +290,7 @@
 
 .invito h2 {
   font-size: clamp(1.9rem, 1.4rem + 2.6vw, 3.4rem);
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
 }
 
 /* ---------- Mosaico di foto (tipo Instagram) ---------- */

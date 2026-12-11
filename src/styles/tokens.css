@@ -25,6 +25,38 @@
   --bruno-700: #4a2420;
   --bruno-500: #6e5a4e;
 
+  /* Palette del sito vetrina "elegante scuro" e del menu da sfogliare (carta) */
+  --sito-crema-chiaro: #fbf3e6;
+  --sito-crema-testo: #f3e8da;
+  --sito-crema-oro: #f3e3c4;
+  --sito-crema-velo: #efe2d2;
+  --sito-crema-scuro: #e9d6c3;
+  --sito-sabbia: #cdbcaa;
+  --sito-sabbia-grigio: #c9bfb5;
+  --sito-focus: #ffe08a;
+  --sito-oro-chiaro: #e2c579;
+  --sito-oro-hover: #dcbd6e;
+  --sito-oro-testo: #8a6a1f;
+  --sito-notte: #140c0b;
+  --sito-notte-2: #1e1311;
+  --sito-notte-3: #281916;
+  --sito-bordo: #4a2e27;
+  --sito-vino: #8f1d1a;
+  --sito-vino-hover: #a8241f;
+  --sito-vino-copertina: #6e1212;
+  --sito-vino-scuro: #5a0f0f;
+  --sito-vino-notte: #3f0909;
+  --carta-bianca: #fffaf0;
+  --carta-50: #f7eedd;
+  --carta-100: #efe3c9;
+  --carta-150: #efe2c8;
+  --carta-200: #e2d3b3;
+  --carta-300: #d6c39d;
+  --carta-testo-2: #5e4a40;
+  --carta-testo: #3a2620;
+  --verde-700: #2f6b3a;
+  --verde-300: #7ed08b;
+
   /* Ruoli dei colori (tema chiaro) */
   --c-sfondo: var(--crema-100);
   --c-superficie: #fffcf7;

@@ -1,14 +1,14 @@
 /* Fascia rosso vino, sempre (anche nel tema chiaro): testi crema */
 .footer-sito {
-  --f-testo: #fbf3e6;
-  --f-testo-2: #e9d6c3;
-  --f-oro: #e2c579;
-  --c-focus: #ffe08a; /* focus giallo chiaro, visibile sul rosso */
+  --f-testo: var(--sito-crema-chiaro);
+  --f-testo-2: var(--sito-crema-scuro);
+  --f-oro: var(--sito-oro-chiaro);
+  --c-focus: var(--sito-focus); /* focus giallo chiaro, visibile sul rosso */
 
   position: relative;
   background:
     radial-gradient(circle at 50% 0%, rgb(201 162 58 / 0.18), transparent 60%),
-    #5a0f0f;
+    var(--sito-vino-scuro);
   color: var(--f-testo-2);
 }
 

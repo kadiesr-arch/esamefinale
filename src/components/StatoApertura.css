@@ -34,9 +34,9 @@
 .stato-apertura--chiara {
   border-color: rgb(251 243 230 / 0.5);
   background: rgb(30 18 14 / 0.55);
-  color: #fbf3e6;
+  color: var(--sito-crema-chiaro);
 }
 
 .stato-apertura--chiara.stato-apertura--aperto .stato-apertura__punto {
-  background: #7ed08b;
+  background: var(--verde-300);
 }
