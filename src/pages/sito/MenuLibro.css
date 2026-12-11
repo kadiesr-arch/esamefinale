@@ -3,6 +3,8 @@
    ========================================================= */
 
 .libro {
+  /* Grana leggera della carta (rumore SVG), usata sulle pagine */
+  --grana-carta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   display: grid;
   justify-items: center;
   gap: var(--sp-3);
@@ -49,21 +51,172 @@
 /* Il "palco" con la luce calda dietro il libro */
 .libro__palco {
   width: 100%;
-  padding: var(--sp-4) var(--sp-2);
+  padding: var(--sp-4) var(--sp-2) 64px; /* spazio per l'ombra e il nastrino sotto il libro */
   background: radial-gradient(ellipse at 50% 45%, rgb(201 162 58 / 0.16), transparent 65%);
-}
-
-.libro__palco {
   scroll-margin-top: 76px; /* resta sotto l'intestazione */
+  /* La pagina che gira non esce sopra o sotto il palco (e non copre le frecce) */
+  overflow-x: visible;
+  overflow-y: clip;
 }
 
 /* Il libro occupa la larghezza disponibile ma non è mai più alto dello schermo:
    pagine 460×640 (rapporto 1,39), due affiancate da 768 px in su */
-.libro__contenitore {
+.libro__volume {
+  position: relative;
   width: 100%;
   max-width: min(1120px, calc((100svh - 230px) / 1.39 * 2));
   margin-inline: auto;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Libro chiuso: la copertina (o il retro) sta al centro, non su metà libro vuota */
+.libro__volume[data-chiuso='inizio'] {
+  transform: translateX(calc(var(--meta-pagina) * -1));
+}
+
+.libro__volume[data-chiuso='fine'] {
+  transform: translateX(var(--meta-pagina));
+}
+
+.libro__contenitore {
+  width: 100%;
   filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
+}
+
+/* ---------- Spessore delle pagine sui bordi esterni ----------
+   Strisce color carta sotto le pagine: a destra le pagine ancora da leggere, a sinistra quelle girate */
+.libro--doppio .stf__item.--right {
+  --strati: calc(1 - var(--letto));
+  box-shadow:
+    calc(var(--strati) * 2px) 1px 0 -1px #efe3c9,
+    calc(var(--strati) * 4px) 2px 0 -1px #e2d3b3,
+    calc(var(--strati) * 6px) 3px 0 -1px #efe3c9,
+    calc(var(--strati) * 8px) 4px 0 -1px #d6c39d;
+}
+
+.libro--doppio .stf__item.--left {
+  --strati: var(--letto);
+  box-shadow:
+    calc(var(--strati) * -2px) 1px 0 -1px #efe3c9,
+    calc(var(--strati) * -4px) 2px 0 -1px #e2d3b3,
+    calc(var(--strati) * -6px) 3px 0 -1px #efe3c9,
+    calc(var(--strati) * -8px) 4px 0 -1px #d6c39d;
+}
+
+/* ---------- Segnalibri a nastro ----------
+   Solo su schermi larghi con due pagine affiancate: lì il libro lascia spazio ai lati per i nastri.
+   Su tablet e telefono restano i pulsanti sopra il libro. */
+.libro__nastri {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .libro--doppio .libro__capitoli {
+    display: none;
+  }
+
+  .libro--doppio .libro__volume {
+    max-width: min(1120px, calc((100svh - 230px) / 1.39 * 2), calc(100% - 320px));
+  }
+
+  .libro--doppio .libro__nastri {
+    display: grid;
+  }
+}
+
+.libro__nastri {
+  position: absolute;
+  top: 8%;
+  left: 100%;
+  gap: 6px;
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Libro chiuso sul retro: i nastri escono dal bordo del retro, a metà */
+.libro__volume[data-chiuso='fine'] .libro__nastri {
+  left: 50%;
+}
+
+.libro__nastro {
+  --colore: #7a1414;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 46px;
+  min-height: var(--tocco-min);
+  padding: 4px 10px 4px 12px;
+  overflow: hidden;
+  border: none;
+  border-radius: 0 var(--r-s) var(--r-s) 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 30%), var(--colore);
+  box-shadow: 2px 3px 6px rgb(0 0 0 / 0.35);
+  color: #fbf3e6;
+  font-weight: 700;
+  white-space: nowrap;
+  transform-origin: left center;
+  transition: width 0.25s ease;
+}
+
+.libro__nastro img {
+  flex: none;
+}
+
+.libro__nastro span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.libro__nastro:hover,
+.libro__nastro:focus-visible,
+.libro__nastro[aria-current='true'] {
+  width: 150px;
+}
+
+.libro__nastro:hover span,
+.libro__nastro:focus-visible span,
+.libro__nastro[aria-current='true'] span {
+  opacity: 1;
+}
+
+.libro__nastro--vino { --colore: #7a1414; }
+.libro__nastro--oro { --colore: #8a6a1f; }
+.libro__nastro--salvia { --colore: #4f6b45; }
+.libro__nastro--bruno { --colore: #5a3a2c; }
+.libro__nastro--rosa { --colore: #8c3b4a; }
+.libro__nastro--blu { --colore: #2f4f6b; }
+
+/* ---------- Nastrino di stoffa che pende dalla piega ---------- */
+.libro__segnalibro {
+  display: none;
+}
+
+.libro--doppio .libro__segnalibro {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: calc(50% + 18px);
+  display: block;
+  width: 14px;
+  height: 56px;
+  background: linear-gradient(90deg, #5a0f0f, #8c1d1d 45%, #6e1212);
+  box-shadow: 1px 2px 4px rgb(0 0 0 / 0.4);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  pointer-events: none;
+}
+
+/* Il suono si attiva solo su richiesta */
+.libro__suono {
+  display: grid;
+  place-items: center;
+  width: var(--tocco-min);
+  height: var(--tocco-min);
+  border: 1px solid var(--c-bordo);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-accento-testo);
+}
+
+.libro__suono[aria-pressed='true'] {
+  border-color: var(--c-accento);
 }
 
 .stf__wrapper {
@@ -72,6 +225,8 @@
 }
 
 .libro__comandi {
+  position: relative;
+  z-index: 2; /* sopra una pagina che si sta girando */
   display: flex;
   align-items: center;
   gap: var(--sp-4);
@@ -124,13 +279,36 @@
   word-spacing: normal;
 }
 
-/* Ombra della piega centrale (a destra sulle pagine pari, a sinistra sulle dispari) */
+/* Grana leggera della carta e ombra della piega centrale */
 .foglio::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(60 30 20 / 0.12), transparent 8%, transparent 92%, rgb(60 30 20 / 0.12));
+  background:
+    var(--grana-carta),
+    linear-gradient(90deg, rgb(60 30 20 / 0.12), transparent 8%, transparent 92%, rgb(60 30 20 / 0.12));
+}
+
+/* La piega è più scura verso il centro del libro: pagina di sinistra a destra, pagina di destra a sinistra */
+.foglio.--left::after {
+  background:
+    var(--grana-carta),
+    linear-gradient(270deg, rgb(60 30 20 / 0.3), rgb(60 30 20 / 0.1) 3%, transparent 12%),
+    linear-gradient(90deg, rgb(60 30 20 / 0.08), transparent 4%);
+}
+
+.foglio.--right::after {
+  background:
+    var(--grana-carta),
+    linear-gradient(90deg, rgb(60 30 20 / 0.3), rgb(60 30 20 / 0.1) 3%, transparent 12%),
+    linear-gradient(270deg, rgb(60 30 20 / 0.08), transparent 4%);
+}
+
+/* Copertina e retro sono di cartone: niente piega */
+.foglio--copertina::after,
+.foglio--retro::after {
+  display: none;
 }
 
 /* Selettore più forte: nel tema scuro del sito i titoli sono crema, ma sulla carta restano rosso vino */
@@ -271,6 +449,8 @@
   width: 100%;
   height: 58%;
   object-fit: cover;
+  /* La foto sfuma nella carta prima dell'icona e del titolo, senza taglio netto */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 .foglio__apertura-testi {
@@ -288,13 +468,6 @@
   font-style: italic;
   color: #5e4a40;
   text-align: center;
-}
-
-.foglio__icona {
-  width: 4.6em;
-  height: 4.6em;
-  margin-top: -3.4em;
-  filter: drop-shadow(0 4px 8px rgb(60 30 20 / 0.3));
 }
 
 .foglio__apertura-testi h2 {
@@ -348,7 +521,6 @@
   margin-top: 1.5em;
   font-style: italic;
   color: #e2c579;
-  animation: invito-pulsa 2s ease-in-out infinite;
 }
 
 .foglio__copertina--retro .foglio__nota {
@@ -356,14 +528,11 @@
   color: #e9d6c3;
 }
 
-@keyframes invito-pulsa {
-  50% {
-    opacity: 0.45;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .foglio__invito {
-    animation: none;
+  .libro__volume,
+  .libro__nastri,
+  .libro__nastro,
+  .libro__nastro span {
+    transition: none;
   }
 }
