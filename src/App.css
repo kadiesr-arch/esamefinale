@@ -1,0 +1,115 @@
+/* Stili della sola pagina di prova (Step 1): verranno rimossi nello Step 2 */
+.prova-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--c-superficie);
+  border-bottom: 1px solid var(--c-bordo);
+}
+.prova-marchio {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--c-primario-testo);
+}
+.prova {
+  display: grid;
+  gap: var(--sp-6);
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+}
+.prova section {
+  display: grid;
+  gap: var(--sp-3);
+}
+.prova-hero {
+  grid-template-columns: 1fr;
+  justify-items: start;
+  padding: var(--sp-5);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-l);
+  box-shadow: var(--ombra-1);
+}
+.prova-hero img {
+  width: 140px;
+  height: auto;
+}
+.logo-scuro { display: none; }
+[data-tema='scuro'] .logo-scuro { display: block; }
+[data-tema='scuro'] .logo-chiaro { display: none; }
+.occhiello {
+  color: var(--c-accento-testo);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+.campioni,
+.stati,
+.conteggi {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+.campioni li {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+.campione {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-m);
+  border: 1px solid var(--c-bordo);
+}
+.stato {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.stato--inviata { color: var(--c-inviata); background: var(--c-inviata-bg); }
+.stato--preparazione { color: var(--c-preparazione); background: var(--c-preparazione-bg); }
+.stato--pronta { color: var(--c-pronta); background: var(--c-pronta-bg); }
+.stato--servita { color: var(--c-servita); background: var(--c-servita-bg); }
+.conteggi li {
+  display: grid;
+  min-width: 150px;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+}
+.conteggi span {
+  color: var(--c-testo-2);
+  font-size: 0.9rem;
+}
+.messaggio {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-m);
+  font-weight: 700;
+}
+.messaggio--ok { color: var(--c-pronta); background: var(--c-pronta-bg); }
+.messaggio--errore { color: var(--c-errore); background: var(--c-errore-bg); }
+
+@media (min-width: 640px) {
+  .prova-hero {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+}

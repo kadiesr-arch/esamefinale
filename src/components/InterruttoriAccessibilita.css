@@ -1,0 +1,28 @@
+.interruttori {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.interruttore {
+  display: grid;
+  place-items: center;
+  width: var(--tocco-min);
+  height: var(--tocco-min);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+  color: var(--c-primario-testo);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.interruttore:hover {
+  border-color: var(--c-accento);
+}
+
+/* Stato attivo ben visibile (non solo colore: anche il bordo spesso) */
+.interruttore[aria-pressed='true'] {
+  background: var(--c-primario);
+  border-color: var(--c-primario);
+  color: var(--c-su-primario);
+  box-shadow: inset 0 0 0 2px var(--c-accento);
+}

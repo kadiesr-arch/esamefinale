@@ -1,0 +1,126 @@
+/* =========================================================
+   Token di design – Er Forno
+   Colori presi dal logo: rosso vino, oro, crema.
+   Niente bianco puro (#fff) né nero puro (#000).
+   ========================================================= */
+
+:root {
+  /* Font */
+  --font-titoli: 'Playfair Display', Georgia, serif;
+  --font-testo: 'Lato', system-ui, sans-serif;
+
+  /* Palette di marca */
+  --vino-900: #4e0c0c;
+  --vino-700: #7a1414;
+  --vino-500: #9b2c24;
+  --vino-300: #d98b80;
+  --oro-600: #8a6a1f;   /* oro per testi: contrasto sufficiente su crema */
+  --oro-500: #c9a23a;   /* oro decorativo */
+  --oro-200: #e9d29a;
+  --crema-50: #fbf8f3;
+  --crema-100: #faf6ef;
+  --crema-200: #f4ecdf;
+  --crema-300: #e7dcc6;
+  --bruno-900: #2b1a17;
+  --bruno-700: #4a2420;
+  --bruno-500: #6e5a4e;
+
+  /* Ruoli dei colori (tema chiaro) */
+  --c-sfondo: var(--crema-100);
+  --c-superficie: #fffcf7;
+  --c-superficie-2: var(--crema-200);
+  --c-bordo: var(--crema-300);
+  --c-testo: var(--bruno-900);
+  --c-testo-2: var(--bruno-500);
+  --c-primario: var(--vino-700);
+  --c-primario-hover: var(--vino-900);
+  --c-su-primario: #fbf3e6;
+  --c-primario-testo: var(--vino-700); /* titoli, link e icone in colore */
+  --c-accento: var(--oro-500);
+  --c-accento-testo: var(--oro-600);
+  --c-focus: #1f5fa8;
+
+  /* Stati delle comande e messaggi */
+  --c-inviata: #2f5d8a;
+  --c-inviata-bg: #e3edf7;
+  --c-preparazione: #8a5a00;
+  --c-preparazione-bg: #fbedd0;
+  --c-pronta: #2f6b3a;
+  --c-pronta-bg: #e1f0e2;
+  --c-servita: #5f5a55;
+  --c-servita-bg: #ebe7e2;
+  --c-errore: #a32020;
+  --c-errore-bg: #f8e1de;
+
+  /* Forme, spazi, ombre */
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-pill: 999px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --ombra-1: 0 1px 2px rgb(60 30 20 / 0.06), 0 6px 18px rgb(60 30 20 / 0.06);
+  --ombra-2: 0 2px 4px rgb(60 30 20 / 0.08), 0 12px 32px rgb(60 30 20 / 0.12);
+
+  /* Testo */
+  --interlinea: 1.5;
+  --spaziatura-lettere: normal;
+  --spaziatura-parole: normal;
+
+  /* Area minima per i tocchi (pollice) */
+  --tocco-min: 44px;
+
+  color-scheme: light;
+}
+
+/* ---------- Tema scuro: bruno caldo, non nero ---------- */
+[data-tema='scuro'] {
+  --c-sfondo: #1e1614;
+  --c-superficie: #2a201d;
+  --c-superficie-2: #33271f;
+  --c-bordo: #4a3a32;
+  --c-testo: #f1e7da;
+  --c-testo-2: #c7b6a6;
+  --c-primario: #b8463b;
+  --c-primario-hover: #cc5a4e;
+  --c-su-primario: #fbf3e6;
+  --c-primario-testo: #ec9a8f;
+  --c-accento: #d4b05a;
+  --c-accento-testo: #e2c579;
+  --c-focus: #8cc4ff;
+
+  --c-inviata: #9cc3ea;
+  --c-inviata-bg: #22323f;
+  --c-preparazione: #f0c46a;
+  --c-preparazione-bg: #3d2f17;
+  --c-pronta: #94d29e;
+  --c-pronta-bg: #1f3424;
+  --c-servita: #c2bbb4;
+  --c-servita-bg: #35302c;
+  --c-errore: #f2a097;
+  --c-errore-bg: #4a1f1b;
+
+  --ombra-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
+  --ombra-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.35);
+
+  color-scheme: dark;
+}
+
+/* ---------- Modalità lettura facilitata / dislessia ---------- */
+.dyslexia-mode {
+  --font-titoli: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-testo: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --interlinea: 1.8;
+  --spaziatura-lettere: 0.05em;
+  --spaziatura-parole: 0.12em;
+}
+
+/* Sfondo avorio tenue in tema chiaro per ridurre l'abbagliamento */
+.dyslexia-mode:not([data-tema='scuro']) {
+  --c-sfondo: #faf8f5;
+  --c-superficie: #fdfbf7;
+}
