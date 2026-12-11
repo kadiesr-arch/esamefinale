@@ -329,7 +329,7 @@ export default function MenuLibro() {
   }
 
   return (
-    <div className={`libro${doppia ? ' libro--doppio' : ''}${chiuso ? ' libro--chiuso' : ''}`}>
+    <div className={`libro${doppia ? ' libro--doppio' : ''}`}>
       <nav className="libro__capitoli" aria-label="Vai a una categoria del menu">
         {menu.categorie.map((c) => (
           <button
@@ -352,9 +352,6 @@ export default function MenuLibro() {
         >
           {/* Qui la libreria costruisce il libro */}
           <div ref={rifContenitore} className="libro__contenitore" aria-label="Menu da sfogliare" role="region" />
-
-          {/* Nastrino di stoffa che pende dal libro: solo decorazione */}
-          <span className="libro__segnalibro" aria-hidden="true" />
         </div>
       </div>
 

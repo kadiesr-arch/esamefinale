@@ -51,7 +51,7 @@
 /* Il "palco" con la luce calda dietro il libro */
 .libro__palco {
   width: 100%;
-  padding: var(--sp-4) var(--sp-2) 64px; /* spazio per l'ombra e il nastrino sotto il libro */
+  padding: var(--sp-4) var(--sp-2) 64px; /* spazio per l'ombra sotto il libro */
   background: radial-gradient(ellipse at 50% 45%, rgb(201 162 58 / 0.16), transparent 65%);
   scroll-margin-top: 76px; /* resta sotto l'intestazione */
   /* La pagina che gira non esce sopra o sotto il palco (e non copre le frecce) */
@@ -101,24 +101,6 @@
     calc(var(--strati) * -4px) 2px 0 -1px #e2d3b3,
     calc(var(--strati) * -6px) 3px 0 -1px #efe3c9,
     calc(var(--strati) * -8px) 4px 0 -1px #d6c39d;
-}
-
-/* ---------- Nastrino di stoffa che pende dalla piega ---------- */
-.libro__segnalibro {
-  display: none;
-}
-
-.libro--doppio:not(.libro--chiuso) .libro__segnalibro {
-  position: absolute;
-  top: calc(100% - 6px);
-  left: calc(50% + 18px);
-  display: block;
-  width: 14px;
-  height: 56px;
-  background: linear-gradient(90deg, #5a0f0f, #8c1d1d 45%, #6e1212);
-  box-shadow: 1px 2px 4px rgb(0 0 0 / 0.4);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
-  pointer-events: none;
 }
 
 /* Il suono si attiva solo su richiesta */
