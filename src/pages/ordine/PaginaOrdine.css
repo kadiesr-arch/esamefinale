@@ -1,3 +1,10 @@
+/* Pulsante della lingua: la sigla al posto dell'icona */
+.pulsante-lingua {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 /* Spazio in basso per non finire sotto la barra azioni fissa */
 .ordine {
   min-height: 100dvh;

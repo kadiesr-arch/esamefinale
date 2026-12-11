@@ -45,6 +45,13 @@
   color: var(--c-primario-testo);
 }
 
+.barra-categorie__illustrazione {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
 .barra-categorie__voce:hover {
   border-color: var(--c-accento);
 }
@@ -109,6 +116,12 @@
   .barra-categorie__voce svg {
     width: 26px;
     height: 26px;
+  }
+
+  .barra-categorie__illustrazione {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 2px 3px rgb(60 30 20 / 0.18));
   }
 
   .barra-categorie__nome {

@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Languages } from 'lucide-react'
 import Avviso from '../../components/Avviso.jsx'
 import BarraAzioni from '../../components/BarraAzioni.jsx'
 import BarraCategorie from '../../components/BarraCategorie.jsx'
@@ -113,7 +112,7 @@ function Ordine({ contesto, tavolo, cliente }) {
       <a className="salta-contenuto" href="#contenuto">Salta al menu</a>
       <Intestazione sottotitolo={sottotitolo} linkHome={contesto !== 'tablet'}>
         <button type="button" className="interruttore" onClick={() => setPannello('lingua')} aria-label="Lingua: italiano. Cambia lingua">
-          <Languages aria-hidden="true" size={20} strokeWidth={1.8} />
+          <span className="pulsante-lingua" aria-hidden="true">IT</span>
         </button>
       </Intestazione>
 

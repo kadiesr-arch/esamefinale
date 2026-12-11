@@ -45,6 +45,7 @@ Vincoli: mobile-first, dark mode con persistenza, switch lettura facilitata/disl
 - Layout: categorie a sinistra con icone a linea sottile, piatti a destra in schede con foto a tutta larghezza, in alto logo + ruolo + opzioni, in basso barra azioni (Filtra, Cameriere, I miei ordini, Lingua, Tavolo, Preconto, Ordine). Su telefono le categorie diventano una fila scorrevole.
 - Niente tovaglia a quadri: sfondo crema tinta unita. Rosso vino, oro, crema. Playfair Display per i titoli.
 - Tema scuro: **grigio antracite** neutro (sfondo `#1C1C1E`, schede `#262628`), non più bruno; rosso vino e oro restano come accenti.
+- Login del personale e accesso al tavolo: foto del **Colosseo al tramonto** (Pexels 38963109, licenza Pexels, già sfocata in `src/assets/sfondi/colosseo-tramonto.webp`, 22 KB) sotto un velo rosso vino; al centro scheda crema con doppio filo oro, logo medaglione, "Benvenuto", titolo e filetto oro (`SchermataBenvenuto`). Sfondo del menu: resta tinta unita.
 - Foto: una per ogni piatto, prese da Unsplash/Pexels (e/o fornite) e uniformate con stesso taglio e filtro caldo.
 - Logo: il medaglione (ottimizzato + variante con bordo oro per il tema scuro). Favicon: corona grande dal 32px in su, versione disegnata a mano a 16px.
 
@@ -85,6 +86,14 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
   - **Basi:** antipasti e secondi usano la stessa foto base dei primi; i dolci una variante con piatto vuoto, tazzina e chicchi di caffè sullo sfondo; le bevande un bancone bar moderno in marmo chiaro, inquadratura ravvicinata, con etichetta "Er Forno" (logo + nome) su ogni bottiglia e sulla tazzina del caffè. Foto delle bevande ritagliate strette sulla bevanda.
   - **Menu:** BE-03 rinominata "Cola 33cl" e BE-06 "Gassosa al limone 33cl" (niente marchi di altri, come nelle foto).
+- **Foto piccole:** per ogni foto c'è una copia da 480 px in `public/foto/480/` (circa 20 KB), usata dal browser sul telefono e nelle schede del menu.
+  Dopo aver aggiunto o cambiato una foto: `python3 scripts/foto-piccole.py`.
+- **Prezzi, totali e tastierino del PIN** in Lato (numeri tutti alti); Playfair resta per titoli e nomi dei piatti. Pulsante lingua con la sigla "IT".
+- **Icone delle categorie (da fare, le crea l'utente con Nano Banana):** 6 illustrazioni nello stile del vecchio progetto
+  (`FINALE/stile/`): pizza, antipasti, primi, secondi, dolci, bevande. PNG o WebP **quadrate 256×256 con fondo trasparente**,
+  da mettere in `public/icone/` (`pizze.webp`, `antipasti.webp`, `primi.webp`, `secondi.webp`, `dolci.webp`, `bevande.webp`)
+  e collegare in `menu.json` aggiungendo a ogni categoria `"icona": "/icone/pizze.webp"`. Il codice è già pronto:
+  se il campo c'è usa l'illustrazione, altrimenti l'icona a linea.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).

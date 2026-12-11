@@ -13,10 +13,9 @@
   border-radius: var(--r-l);
   background: var(--c-superficie);
   color: var(--c-testo);
-  font-family: var(--font-titoli);
+  font-family: var(--font-testo); /* Lato: cifre tutte della stessa altezza */
   font-size: 1.6rem;
   font-weight: 700;
-  font-variant-numeric: lining-nums;
   box-shadow: var(--ombra-1);
   transition: background-color 0.1s ease, transform 0.1s ease;
 }

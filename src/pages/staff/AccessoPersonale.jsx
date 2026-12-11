@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import Intestazione from '../../components/Intestazione.jsx'
+import SchermataBenvenuto from '../../components/SchermataBenvenuto.jsx'
 import Tastierino from '../../components/Tastierino.jsx'
 import { ruoliSenzaPin } from '../../config/pin.js'
 import { useSessioneStaff } from '../../hooks/useSessioneStaff.js'
@@ -81,11 +81,9 @@ export default function AccessoPersonale() {
   if (ruolo) return <Navigate to={`/staff/${ruolo.id}`} replace />
 
   return (
-    <>
-      <Intestazione sottotitolo="Area personale" />
-      <main id="contenuto" className="accesso-staff">
-        <h1>Inserisci il PIN</h1>
-        <p>Ogni ruolo ha il suo PIN di 4 cifre. Puoi usare anche la tastiera del computer.</p>
+    <SchermataBenvenuto sottotitolo="Area personale" titolo="Inserisci il tuo PIN">
+      <div className="accesso-staff">
+        <p className="accesso-staff__aiuto">Ogni ruolo ha il suo PIN di 4 cifre. Puoi usare anche la tastiera del computer.</p>
 
         {mancanti.length > 0 && (
           <p className="messaggio messaggio--errore" role="alert">
@@ -107,7 +105,7 @@ export default function AccessoPersonale() {
         </p>
 
         <Tastierino onCifra={cifra} onCancella={cancella} disabilitato={bloccato} />
-      </main>
-    </>
+      </div>
+    </SchermataBenvenuto>
   )
 }

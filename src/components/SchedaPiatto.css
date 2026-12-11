@@ -87,10 +87,10 @@
 }
 
 .scheda-piatto__prezzo {
-  font-family: var(--font-titoli);
+  font-family: var(--font-testo); /* Lato: numeri tutti alti, più leggibili */
   font-size: 1.1rem;
   font-weight: 700;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: tabular-nums;
   color: var(--c-primario-testo);
   white-space: nowrap;
 }
