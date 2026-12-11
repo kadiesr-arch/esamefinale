@@ -83,7 +83,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Fatto anche Step 2 · pezzo 3: il sito vetrina** (stessa app del gestionale, caricato a pezzi con `React.lazy`).
   - Pagine in `src/pages/sito/` con `LayoutSito` (intestazione con menu ☰ su telefono + `FooterSito`):
     `/` Home (foto grande, aperto ora, Ordina d'asporto / Prenota, come vuoi mangiare, specialità, chi siamo, galleria, orari),
-    `/menu` (tutto il menu in sola lettura con indice delle categorie), `/chi-siamo`, `/galleria` (43 foto, filtri, foto grande con ← →),
+    `/menu` (libro 3D da sfogliare oppure elenco), `/chi-siamo`, `/galleria` (43 foto, filtri, foto grande con ← →),
     `/contatti` (orari con oggi evidenziato, aperto ora, indirizzo, telefono, email, link Google Maps, come arrivare),
     `/prenota` (giorno, persone, orari prenotabili secondo gli orari del locale, nome, telefono, email, note; conferma simulata con codice).
   - **Dati del locale di fantasia** in `src/data/locale.json` (indirizzo, telefono, email, orari, piatti in evidenza): l'utente li può
@@ -91,8 +91,22 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Foto del locale (Pexels) in `public/sito/`: `home-forno` (Pexels 905847, **provvisoria**: l'utente la migliora con Nano Banana),
     `chi-siamo-pizzaiolo` (Pexels 6605184), `sala` (Pexels 19965093), ognuna con versione `-piccola` per il telefono.
   - Il personale entra dal link "Area personale" nel footer.
-  - **Animazioni:** da aggiungere più avanti, prendendo spunto da un sito che l'utente sceglierà.
+  - **Stile del sito diverso dal gestionale (deciso l'11/12):** "elegante scuro" (bruno-vino quasi nero, oro, crema), ispirato
+    a pizzium.com (pizza enorme in apertura, pulsanti grandi impilati, sezioni divise foto|testo, mosaico di foto, footer a fascia
+    colorata con logo grande al centro). Il sito ha un **tema suo** (`erforno:tema-sito`, scuro all'inizio), separato da quello
+    del gestionale (`erforno:tema`): `useTema('sito')` e `<InterruttoriAccessibilita area="sito" />`.
+  - **Intestazione del sito:** logo al centro e voci ai lati (da 1100 px), trasparente sopra la foto della Home e piena scorrendo;
+    su telefono ☰ apre un menu a tutto schermo (`<dialog>`).
+  - **Animazioni:** comparsa allo scorrimento (`Rivela` + `useRivela`), foto della Home che si muove (`useParallasse`) con zoom lento,
+    nastro di parole che scorre, testi dell'apertura in sequenza. Tutte spente con "riduci movimento".
+  - **Menu da sfogliare in 3D** (`MenuLibro.jsx`, libreria **`page-flip`** MIT, ~12 KB compressi, caricata solo nella pagina Menu):
+    copertina vino e oro, indice, per ogni categoria una pagina con foto grande + pagine con i piatti (miniatura, puntini, prezzo);
+    18 pagine, capitoli, frecce e tasti ← →. C'è anche la vista **Elenco** (accessibile; scelta in automatico con "riduci movimento").
 - **Prossimo passo: Step 3**, logica e dati (archivio sincronizzato tra le schede, flussi d'ordine, reparti, mappa tavoli, cassa, prenotazioni alla Sala).
+- **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
+  quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
+- **Strumenti di Claude (in `.claude/`):** skill `controlli` ("lancia i controlli", prima di ogni commit) e agente `revisore`
+  (fine step, non modifica). Regole anti-conflitto nella sezione 5 di `CLAUDE.md`: partire da `main` aggiornato, una sessione alla volta.
 - **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
   - **Fatte tutte (40):** pizze `PZ-01…PZ-10`, antipasti `AN-01…AN-03`, primi `PR-01…PR-04`, secondi `SE-01…SE-03`, dolci `DO-01…DO-10`, bevande `BE-01…BE-10`, in `public/foto/` (WebP 1008×756) e collegate in `menu.json` (`"foto": "/foto/PZ-01.webp"`).
   - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
