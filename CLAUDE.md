@@ -12,6 +12,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - L'utente non è esperta: spiega le scelte in modo semplice.
 - **Non cancellare nulla in `FINALE/`** (materiale del vecchio progetto) finché l'utente non conferma che tutto funziona.
 
+## 1b. Risparmio crediti
+- Risposte brevi e semplici, senza ripetere cose già dette.
+- Niente sotto-agenti (Agent/Task): fai tutto direttamente.
+- Leggi solo i file e le parti che servono al compito.
+- Prima di un lavoro lungo (molti file, step interi) avvisa e aspetta l'ok.
+
 ## 2. Contesto e dominio
 - Pizzeria e trattoria romana **"Er Forno"** (Trastevere). Sito pubblico + gestionale.
 - Ordini da **tablet al tavolo**, da **QR** sul telefono (cliente agganciato al tavolo con codice di 4 cifre dato dalla Sala) e da **asporto** (senza coperto).
