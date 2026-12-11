@@ -1,5 +1,5 @@
-// Pagina provvisoria di ogni ruolo del personale (Step 2).
-// Le schermate vere (comande, mappa tavoli, cassa) arrivano nello Step 3.
+// Pagina di ogni ruolo del personale: intestazione comune, schede della Cassa
+// e il contenuto del ruolo (Sala, reparti). La Cassa è ancora provvisoria.
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Hourglass, LogOut } from 'lucide-react'
 import Intestazione from '../../components/Intestazione.jsx'
@@ -7,25 +7,12 @@ import { RUOLI_STAFF } from '../../config/pin.js'
 import { useSessioneStaff } from '../../hooks/useSessioneStaff.js'
 import { puoAprire } from '../../data/accesso.js'
 import NonTrovata from '../NonTrovata.jsx'
+import PaginaReparto from './PaginaReparto.jsx'
+import PaginaSala from './PaginaSala.jsx'
 import './PaginaRuolo.css'
 
-const INFO = {
-  cassa: {
-    cosa: ['Conti aperti di tavoli, asporto e banco', 'Sconti in € o %, omaggi e annulli', 'Divisione alla romana, contanti e carta con resto', 'Report e chiusura di fine giornata'],
-  },
-  sala: {
-    cosa: ['Mappa dei tavoli a forma di pizza', 'Aprire un tavolo con coperti e codice', 'Confermare gli ordini e mandarli ai reparti', 'Avvisi: chiamate del cliente e piatti pronti'],
-  },
-  pizza: {
-    cosa: ['Comande delle pizze, a colonne per stato', 'Avviso sonoro a ogni nuova comanda', 'Segnare un piatto come esaurito'],
-  },
-  cucina: {
-    cosa: ['Comande di antipasti, primi e secondi, a colonne per stato', 'Avviso sonoro a ogni nuova comanda', 'Segnare un piatto come esaurito'],
-  },
-  bar: {
-    cosa: ['Comande di bevande e dolci', 'Conto "banco" per chi consuma senza sedersi', 'Segnare un prodotto come esaurito'],
-  },
-}
+// Cosa farà la Cassa (schermata in arrivo)
+const COSA_CASSA = ['Conti aperti di tavoli, asporto e banco', 'Sconti in € o %, omaggi e annulli', 'Divisione alla romana, contanti e carta con resto', 'Report e chiusura di fine giornata']
 
 export default function PaginaRuolo() {
   const { ruolo: idPagina } = useParams()
@@ -36,8 +23,6 @@ export default function PaginaRuolo() {
   // Non entrato, o ruolo senza permesso (es. la Pizzeria che apre la Cassa) → torna al PIN
   if (!ruolo) return <Navigate to="/staff" replace />
   if (!puoAprire(ruolo, pagina.id)) return <Navigate to={`/staff/${ruolo.id}`} replace />
-
-  const { cosa } = INFO[pagina.id]
 
   return (
     <>
@@ -65,26 +50,36 @@ export default function PaginaRuolo() {
         </nav>
       )}
 
-      <main id="contenuto" className="pagina-ruolo">
+      <main id="contenuto" className={`pagina-ruolo${pagina.id === 'cassa' ? '' : ' pagina-ruolo--larga'}`}>
         <div className="pagina-ruolo__titolo">
           <img className="pagina-ruolo__icona" src={pagina.icona} alt="" width="88" height="88" />
           <h1>{pagina.nome}</h1>
         </div>
 
-        <div className="pagina-ruolo__arrivo" role="status">
-          <Hourglass aria-hidden="true" size={22} strokeWidth={1.6} />
-          <p>Questa schermata è in arrivo nello Step 3.</p>
-        </div>
-
-        <section aria-labelledby="titolo-cosa">
-          <h2 id="titolo-cosa">Cosa farà</h2>
-          <ul className="pagina-ruolo__elenco">
-            {cosa.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </section>
+        {pagina.id === 'sala' && <PaginaSala />}
+        {['pizza', 'cucina', 'bar'].includes(pagina.id) && <PaginaReparto key={pagina.id} reparto={pagina.id} />}
+        {pagina.id === 'cassa' && <CassaInArrivo />}
       </main>
+    </>
+  )
+}
+
+/** Segnaposto della Cassa: la schermata vera arriva in un prossimo pezzo dello Step 3. */
+function CassaInArrivo() {
+  return (
+    <>
+      <div className="pagina-ruolo__arrivo" role="status">
+        <Hourglass aria-hidden="true" size={22} strokeWidth={1.6} />
+        <p>La schermata della Cassa è in arrivo.</p>
+      </div>
+      <section aria-labelledby="titolo-cosa">
+        <h2 id="titolo-cosa">Cosa farà</h2>
+        <ul className="pagina-ruolo__elenco">
+          {COSA_CASSA.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      </section>
     </>
   )
 }

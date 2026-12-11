@@ -56,7 +56,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
 2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito vetrina ✅
-3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
+3. **Logica e dati** (pezzo 1 ✅) — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
 ## Stato attuale e prossimi passi (per riprendere in una nuova chat)
@@ -102,7 +102,19 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - **Menu da sfogliare in 3D** (`MenuLibro.jsx`, libreria **`page-flip`** MIT, ~12 KB compressi, caricata solo nella pagina Menu):
     copertina vino e oro, indice, per ogni categoria una pagina con foto grande + pagine con i piatti (miniatura, puntini, prezzo);
     18 pagine, capitoli, frecce e tasti ← →. C'è anche la vista **Elenco** (accessibile; scelta in automatico con "riduci movimento").
-- **Prossimo passo: Step 3**, logica e dati (archivio sincronizzato tra le schede, flussi d'ordine, reparti, mappa tavoli, cassa, prenotazioni alla Sala).
+- **Step 3 · ordine dei pezzi (deciso con l'utente):** 1) archivio + Sala conferma + reparti ✅ · 2) mappa tavoli a pizza (apri tavolo con coperti e codice veri) ·
+  3) asporto (nome, telefono, pagamento) e banco bar · 4) Cassa e report. Poi: prenotazioni del sito alla Sala (elenco del giorno, "arrivati")
+  e forse la pagina "Demo per l'esame" nel footer (costa poco: chiedere conferma alla fine del pezzo 4).
+- **Fatto Step 3 · pezzo 1: ordini veri tra le schede.**
+  - Archivio condiviso in `src/data/archivio.js` (`localStorage`, chiave `erforno:archivio`, sincronizzato tra le schede con l'evento
+    `storage`; hook `useArchivio`). Regole in `src/data/ordini.js`: giri d'ordine, comande per reparto, chiamate, piatti esauriti.
+    Dati solo della scheda (nome del cliente QR, carrello, chi ordina d'asporto) in `src/data/sessione.js` (`sessionStorage`).
+  - Tavolo: il cliente invia un giro → "Da confermare" → la **Sala** conferma (o annulla, con seconda conferma) → una comanda per reparto.
+    Asporto: va subito ai reparti. "I miei ordini" e il preconto leggono i giri veri del tavolo, con lo stato aggiornato da solo.
+  - Cameriere e "Chiedi il conto" arrivano alla Sala come chiamate (niente doppioni) e si chiudono con "Fatto".
+  - **Reparti** (`PaginaReparto`): colonne Nuove → In preparazione → Pronte; pulsante "Attiva suono" (din-don creato dal browser);
+    "Piatti esauriti": il piatto sparisce subito dal menu dei clienti. La Sala porta i piatti pronti ("Servito" / "Consegnato").
+  - Ancora finti (pezzo 2): coperti del tavolo (2) e codice del QR (qualsiasi 4 cifre), in `src/data/demo.js`. Cassa ancora segnaposto.
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
   Quella sessione aveva anche realizzato il suo sito (stile crema): l'utente ha visto le anteprime affiancate e ha confermato

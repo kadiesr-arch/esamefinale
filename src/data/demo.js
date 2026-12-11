@@ -1,5 +1,5 @@
-// Dati finti per il mockup (Step 2).
-// Nello Step 3 saranno sostituiti dall'archivio sincronizzato tra le schede.
+// Dati provvisori ancora finti: coperti e codice del tavolo.
+// Nel prossimo pezzo dello Step 3 la Sala apre il tavolo (coperti e codice veri).
 
 /** Numero di tavoli della sala. */
 export const NUMERO_TAVOLI = 20

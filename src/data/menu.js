@@ -12,12 +12,20 @@ export async function caricaMenu() {
   return datiMenu
 }
 
-/** Piatti visibili ai clienti: quelli segnati come esauriti spariscono. */
-export function piattiDisponibili(menu) {
-  return menu.piatti.filter((p) => p.disponibile !== false)
+/**
+ * Piatti visibili ai clienti: spariscono quelli esauriti
+ * (nel file JSON, oppure segnati dai reparti durante il servizio).
+ */
+export function piattiDisponibili(menu, esauriti = []) {
+  return menu.piatti.filter((p) => p.disponibile !== false && !esauriti.includes(p.codice))
 }
 
 /** Cerca un piatto per codice (es. "PZ-01"). */
 export function trovaPiatto(menu, codice) {
   return menu.piatti.find((p) => p.codice === codice) ?? null
+}
+
+/** Reparto che prepara il piatto (pizza, cucina o bar), deciso dalla sua categoria. */
+export function repartoDi(menu, piatto) {
+  return menu.categorie.find((c) => c.id === piatto.categoria)?.reparto ?? 'cucina'
 }

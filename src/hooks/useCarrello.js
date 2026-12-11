@@ -1,13 +1,29 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { leggiSessione, scriviSessione } from '../data/sessione.js'
 
-// Carrello dell'ordine in corso. Nello Step 2 vive solo nella pagina:
-// ricaricando si svuota. Nello Step 3 passerà all'archivio sincronizzato.
+// Carrello dell'ordine in corso, ancora da inviare.
+// Resta salvato nella scheda (src/data/sessione.js, chiave `erforno:carrello:<dove>`):
+// ricaricando la pagina non si perde. Gli ordini inviati vanno invece nell'archivio condiviso.
+
+function leggiSalvato(chiave) {
+  try {
+    const righe = JSON.parse(leggiSessione(chiave) ?? '[]')
+    return Array.isArray(righe) ? righe : []
+  } catch {
+    return []
+  }
+}
 
 /** Lo stesso piatto con note diverse è una riga diversa (es. "senza basilico"). */
 const chiaveRiga = (codice, note) => `${codice}|${note.trim().toLowerCase()}`
 
-export function useCarrello(menu) {
-  const [righe, setRighe] = useState([])
+export function useCarrello(menu, dove) {
+  const chiaveSalvataggio = `erforno:carrello:${dove}`
+  const [righe, setRighe] = useState(() => leggiSalvato(chiaveSalvataggio))
+
+  useEffect(() => {
+    scriviSessione(chiaveSalvataggio, JSON.stringify(righe))
+  }, [chiaveSalvataggio, righe])
 
   const aggiungi = useCallback((codice, quantita = 1, note = '') => {
     const chiave = chiaveRiga(codice, note)

@@ -245,6 +245,9 @@ a {
 .stato--preparazione { color: var(--c-preparazione); background: var(--c-preparazione-bg); }
 .stato--pronta { color: var(--c-pronta); background: var(--c-pronta-bg); }
 .stato--servita { color: var(--c-servita); background: var(--c-servita-bg); }
+/* Prima della conferma della Sala, e ordini annullati: bordo tratteggiato, stessi colori neutri */
+.stato--attesa { color: var(--c-testo); background: var(--c-superficie); border: 1px dashed var(--c-accento); }
+.stato--annullato { color: var(--c-errore); background: var(--c-errore-bg); text-decoration: line-through; }
 
 /* Messaggi brevi (conferme ed errori) */
 .messaggio {

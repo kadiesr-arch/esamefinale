@@ -1,0 +1,71 @@
+.comanda {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-1);
+}
+
+/* Comanda appena arrivata: bordo oro a sinistra */
+.comanda--nuova {
+  border-left: 6px solid var(--c-accento);
+}
+
+.comanda__testa {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--sp-2);
+}
+
+.comanda__testa img {
+  grid-row: span 2;
+}
+
+.comanda__testa h3 {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.comanda__ora {
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.comanda__righe {
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+  list-style: none;
+  font-size: 1.1rem;
+}
+
+.comanda__righe li {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.comanda__qta {
+  min-width: 2.2em;
+  color: var(--c-primario-testo);
+}
+
+.comanda__nota {
+  display: block;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--c-testo-2);
+}
+
+.comanda__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.comanda__azioni .pulsante {
+  flex: 1 1 8rem;
+}

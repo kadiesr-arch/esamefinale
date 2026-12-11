@@ -6,16 +6,17 @@ import './Pannelli.css'
 /** Preconto del tavolo: coperti + tutti i piatti inviati. Non è uno scontrino. */
 export default function PannelloPreconto({ aperto, onChiudi, tavolo, coperto, giri, onChiediConto }) {
   // Somma per piatto di tutti i giri d'ordine
+  // (gli ordini annullati dalla Sala non si pagano)
   const perPiatto = new Map()
-  for (const giro of giri) {
+  for (const giro of giri.filter((g) => !g.annullato)) {
     for (const r of giro.righe) {
       const prima = perPiatto.get(r.codice)
-      perPiatto.set(r.codice, { piatto: r.piatto, quantita: (prima?.quantita ?? 0) + r.quantita })
+      perPiatto.set(r.codice, { codice: r.codice, nome: r.nome, prezzo: r.prezzo, quantita: (prima?.quantita ?? 0) + r.quantita })
     }
   }
   const righe = [...perPiatto.values()]
   const totaleCoperti = tavolo.coperti * coperto
-  const totale = totaleCoperti + righe.reduce((s, r) => s + r.piatto.prezzo * r.quantita, 0)
+  const totale = totaleCoperti + righe.reduce((s, r) => s + r.prezzo * r.quantita, 0)
 
   return (
     <Pannello
@@ -43,11 +44,11 @@ export default function PannelloPreconto({ aperto, onChiudi, tavolo, coperto, gi
           <span>{euro(totaleCoperti)}</span>
         </li>
         {righe.map((r) => (
-          <li key={r.piatto.codice}>
+          <li key={r.codice}>
             <span>
-              {r.quantita} × {r.piatto.nome}
+              {r.quantita} × {r.nome}
             </span>
-            <span>{euro(r.piatto.prezzo * r.quantita)}</span>
+            <span>{euro(r.prezzo * r.quantita)}</span>
           </li>
         ))}
       </ul>

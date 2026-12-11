@@ -9,7 +9,11 @@ import MessaggioStato from '../../components/MessaggioStato.jsx'
 import SchedaPiatto from '../../components/SchedaPiatto.jsx'
 import { ICONE_ORDINE } from '../../config/icone.js'
 import { COPERTI_DEMO, NUMERO_TAVOLI } from '../../data/demo.js'
-import { piattiDisponibili } from '../../data/menu.js'
+import { nuovoId } from '../../data/archivio.js'
+import { piattiDisponibili, repartoDi } from '../../data/menu.js'
+import { chiamaSala, giriDelTavolo, inviaGiro } from '../../data/ordini.js'
+import { leggiSessione, scriviSessione } from '../../data/sessione.js'
+import { useArchivio } from '../../hooks/useArchivio.js'
 import { useCarrello } from '../../hooks/useCarrello.js'
 import { useMenu } from '../../hooks/useMenu.js'
 import NonTrovata from '../NonTrovata.jsx'
@@ -35,14 +39,20 @@ export default function PaginaOrdine({ contesto }) {
   const numeroTavolo = Number(numero)
   const tavoloValido = !alTavolo || (Number.isInteger(numeroTavolo) && numeroTavolo >= 1 && numeroTavolo <= NUMERO_TAVOLI)
 
-  // Nome del cliente agganciato con il QR (nel mockup resta solo in questa pagina)
-  const [cliente, setCliente] = useState(null)
+  // Nome del cliente agganciato con il QR: resta nella scheda anche ricaricando
+  const chiaveCliente = `erforno:cliente:${numero}`
+  const [cliente, setCliente] = useState(() => (contesto === 'tavolo' ? leggiSessione(chiaveCliente) : null))
+
+  function entra(nome) {
+    scriviSessione(chiaveCliente, nome)
+    setCliente(nome)
+  }
 
   if (!tavoloValido) {
     return <NonTrovata messaggio={`Il tavolo ${numero} non esiste. I tavoli vanno da 1 a ${NUMERO_TAVOLI}.`} />
   }
   if (contesto === 'tavolo' && !cliente) {
-    return <AccessoTavolo numero={numeroTavolo} onEntra={setCliente} />
+    return <AccessoTavolo numero={numeroTavolo} onEntra={entra} />
   }
 
   return <Ordine contesto={contesto} tavolo={alTavolo ? { numero: numeroTavolo, coperti: COPERTI_DEMO } : null} cliente={cliente} />
@@ -51,13 +61,21 @@ export default function PaginaOrdine({ contesto }) {
 function Ordine({ contesto, tavolo, cliente }) {
   const alTavolo = Boolean(tavolo)
   const { fase, menu, riprova } = useMenu()
-  const carrello = useCarrello(menu)
+  const archivio = useArchivio()
+  const carrello = useCarrello(menu, alTavolo ? `tavolo-${tavolo.numero}` : 'asporto')
+  // Chi ordina d'asporto da questa scheda: serve a ritrovare i suoi ordini
+  const [sessioneAsporto] = useState(() => {
+    const salvata = leggiSessione('erforno:asporto')
+    if (salvata) return salvata
+    const nuova = nuovoId()
+    scriviSessione('erforno:asporto', nuova)
+    return nuova
+  })
 
   const [categoria, setCategoria] = useState('pizze')
   const [filtri, setFiltri] = useState(FILTRI_VUOTI)
   const [pannello, setPannello] = useState(null) // quale finestra è aperta
   const [piattoAperto, setPiattoAperto] = useState(null)
-  const [giri, setGiri] = useState([]) // ordini già inviati (finti)
   const [avviso, setAvviso] = useState(null)
 
   const mostraAvviso = useCallback((testo) => setAvviso({ id: Date.now(), testo }), [])
@@ -66,9 +84,14 @@ function Ordine({ contesto, tavolo, cliente }) {
 
   // Piatti visibili con i filtri attivi, e quanti per categoria
   const visibili = useMemo(
-    () => (menu ? piattiDisponibili(menu).filter((p) => passaFiltri(p, filtri)) : []),
-    [menu, filtri],
+    () => (menu ? piattiDisponibili(menu, archivio.esauriti).filter((p) => passaFiltri(p, filtri)) : []),
+    [menu, archivio.esauriti, filtri],
   )
+
+  // Ordini già inviati: tutti quelli del tavolo, oppure quelli d'asporto di questa scheda
+  const giri = alTavolo
+    ? giriDelTavolo(archivio, tavolo.numero)
+    : archivio.giri.filter((g) => g.tipo === 'asporto' && g.sessione === sessioneAsporto && !g.chiuso)
   const conteggi = useMemo(() => {
     const c = {}
     for (const p of visibili) c[p.categoria] = (c[p.categoria] ?? 0) + 1
@@ -89,8 +112,26 @@ function Ordine({ contesto, tavolo, cliente }) {
   }
 
   function inviaOrdine() {
-    const ora = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
-    setGiri((g) => [...g, { id: Date.now(), ora, stato: 'inviata', righe: carrello.righe }])
+    // Un piatto può essere finito mentre il cliente sceglieva
+    const finiti = carrello.righe.filter((r) => archivio.esauriti.includes(r.codice) || r.piatto.disponibile === false)
+    if (finiti.length > 0) {
+      mostraAvviso(`${finiti[0].piatto.nome} è appena finito: toglilo dall’ordine`)
+      return
+    }
+    inviaGiro({
+      tipo: alTavolo ? 'tavolo' : 'asporto',
+      tavolo: alTavolo ? tavolo.numero : null,
+      cliente,
+      sessione: alTavolo ? null : sessioneAsporto,
+      righe: carrello.righe.map((r) => ({
+        codice: r.codice,
+        nome: r.piatto.nome,
+        prezzo: r.piatto.prezzo,
+        quantita: r.quantita,
+        note: r.note,
+        reparto: repartoDi(menu, r.piatto),
+      })),
+    })
     carrello.svuota()
     setPannello(null)
     mostraAvviso(alTavolo ? 'Ordine inviato: il cameriere lo conferma a breve' : 'Ordine ricevuto, grazie!')
@@ -98,6 +139,7 @@ function Ordine({ contesto, tavolo, cliente }) {
 
   function azione(id) {
     if (id === 'cameriere') {
+      chiamaSala(tavolo.numero, 'cameriere')
       mostraAvviso('Il cameriere sta arrivando')
       return
     }
@@ -206,7 +248,7 @@ function Ordine({ contesto, tavolo, cliente }) {
             alTavolo={alTavolo}
             onInvia={inviaOrdine}
           />
-          <PannelloOrdini aperto={pannello === 'ordini'} onChiudi={chiudiPannello} giri={giri} />
+          <PannelloOrdini aperto={pannello === 'ordini'} onChiudi={chiudiPannello} giri={giri} comande={archivio.comande} />
           {alTavolo && (
             <PannelloPreconto
               aperto={pannello === 'preconto'}
@@ -215,6 +257,7 @@ function Ordine({ contesto, tavolo, cliente }) {
               coperto={menu.coperto}
               giri={giri}
               onChiediConto={() => {
+                chiamaSala(tavolo.numero, 'conto')
                 setPannello(null)
                 mostraAvviso('Conto richiesto: il cameriere arriva al tavolo')
               }}
@@ -244,3 +287,4 @@ function Scheletro() {
     </div>
   )
 }
+
