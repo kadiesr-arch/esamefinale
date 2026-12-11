@@ -88,19 +88,19 @@
 .libro--doppio .stf__item.--right {
   --strati: calc(1 - var(--letto));
   box-shadow:
-    calc(var(--strati) * 2px) 1px 0 -1px #efe3c9,
-    calc(var(--strati) * 4px) 2px 0 -1px #e2d3b3,
-    calc(var(--strati) * 6px) 3px 0 -1px #efe3c9,
-    calc(var(--strati) * 8px) 4px 0 -1px #d6c39d;
+    calc(var(--strati) * 2px) 1px 0 -1px var(--carta-100),
+    calc(var(--strati) * 4px) 2px 0 -1px var(--carta-200),
+    calc(var(--strati) * 6px) 3px 0 -1px var(--carta-100),
+    calc(var(--strati) * 8px) 4px 0 -1px var(--carta-300);
 }
 
 .libro--doppio .stf__item.--left {
   --strati: var(--letto);
   box-shadow:
-    calc(var(--strati) * -2px) 1px 0 -1px #efe3c9,
-    calc(var(--strati) * -4px) 2px 0 -1px #e2d3b3,
-    calc(var(--strati) * -6px) 3px 0 -1px #efe3c9,
-    calc(var(--strati) * -8px) 4px 0 -1px #d6c39d;
+    calc(var(--strati) * -2px) 1px 0 -1px var(--carta-100),
+    calc(var(--strati) * -4px) 2px 0 -1px var(--carta-200),
+    calc(var(--strati) * -6px) 3px 0 -1px var(--carta-100),
+    calc(var(--strati) * -8px) 4px 0 -1px var(--carta-300);
 }
 
 /* Il suono si attiva solo su richiesta */
@@ -151,7 +151,7 @@
 
 .libro__freccia:hover:not(:disabled) {
   background: var(--c-accento);
-  color: #2b1a17;
+  color: var(--bruno-900);
 }
 
 .libro__freccia:disabled {
@@ -175,8 +175,8 @@
   /* carta: crema con una leggera sfumatura verso la piega */
   background:
     radial-gradient(ellipse at 30% 20%, rgb(255 252 244 / 0.9), transparent 70%),
-    linear-gradient(135deg, #f7eedd, #efe2c8);
-  color: #3a2620;
+    linear-gradient(135deg, var(--carta-50), var(--carta-150));
+  color: var(--carta-testo);
   font-family: var(--font-testo);
   letter-spacing: normal;
   word-spacing: normal;
@@ -218,7 +218,7 @@
 .sito .foglio h2,
 [data-tema] .sito .foglio h2 {
   font-family: 'Playfair Display', Georgia, serif;
-  color: #5a0f0f;
+  color: var(--sito-vino-scuro);
 }
 
 .foglio__testo {
@@ -240,7 +240,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8a6a1f;
+  color: var(--sito-oro-testo);
 }
 
 .foglio__occhiello span {
@@ -274,7 +274,7 @@
 .foglio__nota {
   margin-top: auto;
   font-size: 0.85em;
-  color: #6e5a4e;
+  color: var(--bruno-500);
 }
 
 .foglio__piatti {
@@ -294,7 +294,7 @@
 .foglio__piatti img {
   width: 4.8em;
   height: 3.6em; /* 4:3 come le foto: si vede tutta la scena, anche bottiglie e bicchieri */
-  border: 2px solid #fffaf0;
+  border: 2px solid var(--carta-bianca);
   border-radius: 0.6em;
   box-shadow: 0 2px 6px rgb(60 30 20 / 0.25);
   object-fit: cover;
@@ -304,31 +304,31 @@
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.2em;
   font-weight: 700;
-  color: #3a2620;
+  color: var(--carta-testo);
 }
 
 .foglio__prezzo {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #5a0f0f;
+  color: var(--sito-vino-scuro);
   white-space: nowrap;
 }
 
 .foglio__ingredienti {
   font-style: italic;
-  color: #5e4a40;
+  color: var(--carta-testo-2);
 }
 
 .foglio__etichette {
   font-style: normal;
   font-weight: 700;
-  color: #2f6b3a;
+  color: var(--verde-700);
 }
 
 .foglio__codice {
   font-size: 0.75em;
   letter-spacing: 0.1em;
-  color: #8a6a1f;
+  color: var(--sito-oro-testo);
 }
 
 .foglio__numero {
@@ -338,7 +338,7 @@
   transform: translateX(-50%);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 12px;
-  color: #8a6a1f;
+  color: var(--sito-oro-testo);
 }
 
 /* Pagina che apre una categoria: foto grande + titolo */
@@ -353,7 +353,7 @@
   height: 58%;
   object-fit: cover;
   /* La foto sfuma nella carta prima dell'icona e del titolo, senza taglio netto */
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
 
 .foglio__apertura-testi {
@@ -369,7 +369,7 @@
 
 .foglio__apertura-testi p {
   font-style: italic;
-  color: #5e4a40;
+  color: var(--carta-testo-2);
   text-align: center;
 }
 
@@ -382,8 +382,8 @@
 .foglio--retro {
   background:
     radial-gradient(circle at 50% 35%, rgb(201 162 58 / 0.25), transparent 60%),
-    linear-gradient(135deg, #6e1212, #3f0909);
-  color: #f3e3c4;
+    linear-gradient(135deg, var(--sito-vino-copertina), var(--sito-vino-notte));
+  color: var(--sito-crema-oro);
 }
 
 .foglio__copertina {
@@ -411,7 +411,7 @@
   font-size: 3.4em;
   font-style: italic;
   font-weight: 700;
-  color: #e2c579;
+  color: var(--sito-oro-chiaro);
 }
 
 .foglio__sotto {
@@ -423,12 +423,12 @@
 .foglio__invito {
   margin-top: 1.5em;
   font-style: italic;
-  color: #e2c579;
+  color: var(--sito-oro-chiaro);
 }
 
 .foglio__copertina--retro .foglio__nota {
   margin-top: 2em;
-  color: #e9d6c3;
+  color: var(--sito-crema-scuro);
 }
 
 @media (prefers-reduced-motion: reduce) {

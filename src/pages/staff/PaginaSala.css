@@ -64,7 +64,7 @@
 }
 
 .chiamata--conto {
-  border-left-color: var(--c-primario);
+  border-left-color: var(--c-indicatore);
 }
 
 .chiamata svg {

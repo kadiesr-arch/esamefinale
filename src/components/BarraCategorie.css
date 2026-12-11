@@ -58,7 +58,7 @@
 }
 
 .barra-categorie__voce[aria-current='true'] {
-  border-color: var(--c-primario);
+  border-color: var(--c-indicatore);
   background: var(--c-primario);
   color: var(--c-su-primario);
 }

@@ -121,7 +121,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
     con fondo trasparente, 256×256 WebP: `public/icone/tavolo-libero.webp` e `tavolo-occupato.webp` (`ICONE_TAVOLO` in `src/config/icone.js`).
     Ferme; ruotano appena al passaggio del mouse (spento con "riduci movimento"). Numero grande in un bollino vino sul bordo.
   - **Suono in Sala** (pulsante "Suono avvisi", stesso din-don dei reparti): suona per nuova chiamata, ordine da confermare o piatto pronto.
-  - **Da fare al computer:** lanciare `npm run lint` e `npm run build` (la sessione dello Step 3 · pezzo 2 non aveva rete, quindi non sono stati provati).
+  - Lint e build provati l'11/12: tutto verde.
   - Tocco sul tavolo libero → coperti (1–20) → "Apri": nasce un **codice di 4 cifre a caso** (diverso da quelli già in uso).
     Tavolo aperto → codice grande, ora di apertura, ordini, coperti modificabili, "Libera il tavolo" (con seconda conferma).
   - **Liberare** chiude i giri del tavolo (`chiuso: true`) e le sue chiamate; le comande già ai reparti restano.
@@ -167,4 +167,6 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
+- **Colori:** tutti i colori stanno in `src/styles/tokens.css` (palette `--sito-*` per la vetrina, `--carta-*` per il menu da sfogliare); nei `.css` dei componenti si usano solo variabili (11/12).
+- **Tema scuro unico (11/12):** gestionale e ordini usano gli stessi colori scuri della vetrina (bruno-vino, oro, crema); i colori degli stati delle comande restano blu/giallo/verde/grigio.
 - La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.
