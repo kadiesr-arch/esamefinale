@@ -118,7 +118,7 @@ function Ordine({ contesto, tavolo, cliente }) {
       mostraAvviso(`${finiti[0].piatto.nome} è appena finito: toglilo dall’ordine`)
       return
     }
-    inviaGiro({
+    const inviato = inviaGiro({
       tipo: alTavolo ? 'tavolo' : 'asporto',
       tavolo: alTavolo ? tavolo.numero : null,
       cliente,
@@ -132,6 +132,10 @@ function Ordine({ contesto, tavolo, cliente }) {
         reparto: repartoDi(menu, r.piatto),
       })),
     })
+    if (!inviato) {
+      mostraAvviso('Ordine non inviato: riprova o chiama il cameriere')
+      return
+    }
     carrello.svuota()
     setPannello(null)
     mostraAvviso(alTavolo ? 'Ordine inviato: il cameriere lo conferma a breve' : 'Ordine ricevuto, grazie!')
@@ -287,4 +291,3 @@ function Scheletro() {
     </div>
   )
 }
-

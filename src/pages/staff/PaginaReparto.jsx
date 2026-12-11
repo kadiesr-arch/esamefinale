@@ -57,11 +57,12 @@ export default function PaginaReparto({ reparto }) {
       <div className="reparto__comandi">
         <button
           type="button"
-          className={`pulsante${suonoAttivo ? '' : ' pulsante--primario'}`}
+          className={`pulsante${suonoAttivo ? ' pulsante--primario' : ''}`}
+          aria-pressed={suonoAttivo}
           onClick={cambiaSuono}
         >
           {suonoAttivo ? <Volume2 aria-hidden="true" size={20} /> : <VolumeX aria-hidden="true" size={20} />}
-          {suonoAttivo ? 'Suono attivo' : 'Attiva suono'}
+          Suono nuove comande
         </button>
         <button type="button" className="pulsante" onClick={() => setApertoEsauriti(true)}>
           <Ban aria-hidden="true" size={20} />
@@ -73,7 +74,12 @@ export default function PaginaReparto({ reparto }) {
         {COLONNE.map((col) => {
           const elenco = comande.filter((c) => c.stato === col.stato)
           return (
-            <section key={col.stato} className="reparto__colonna" aria-labelledby={`col-${col.stato}`}>
+            <section
+              key={col.stato}
+              className="reparto__colonna"
+              aria-labelledby={`col-${col.stato}`}
+              aria-live={col.stato === 'inviata' ? 'polite' : undefined}
+            >
               <h2 id={`col-${col.stato}`}>
                 <span className={`stato stato--${col.stato}`}>{col.titolo}</span>
                 <span className="reparto__conta">{elenco.length}</span>
@@ -81,7 +87,7 @@ export default function PaginaReparto({ reparto }) {
               {elenco.length === 0 ? (
                 <p className="reparto__vuoto">{col.vuoto}</p>
               ) : (
-                <ul className="reparto__elenco" aria-live={col.stato === 'inviata' ? 'polite' : undefined}>
+                <ul className="reparto__elenco">
                   {elenco.map((c) => (
                     <li key={c.id}>
                       <SchedaComanda ordine={c} adesso={adesso} nuova={c.stato === 'inviata'}>

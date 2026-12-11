@@ -31,11 +31,21 @@ export function leggiArchivio() {
   return ultimoValore
 }
 
-/** Cambia l'archivio: `modifica` riceve i dati attuali e restituisce quelli nuovi. */
+/**
+ * Cambia l'archivio: `modifica` riceve i dati attuali e restituisce quelli nuovi.
+ * Restituisce false se il browser non lascia salvare (spazio pieno, bloccato…).
+ * Limite noto: se due schede scrivono nello stesso istante, una modifica può perdersi
+ * (con Supabase si risolve sul server).
+ */
 export function aggiornaArchivio(modifica) {
   const nuovo = { ...modifica(leggiArchivio()), versione: VERSIONE }
-  localStorage.setItem(CHIAVE, JSON.stringify(nuovo))
+  try {
+    localStorage.setItem(CHIAVE, JSON.stringify(nuovo))
+  } catch {
+    return false
+  }
   avvisa()
+  return true
 }
 
 /** Avvisa quando l'archivio cambia (in questa scheda o in un'altra). Restituisce la funzione per smettere. */

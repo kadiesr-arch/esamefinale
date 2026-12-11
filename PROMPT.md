@@ -75,7 +75,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - `/staff`: tastierino del PIN (anche da tastiera del computer); alla 4ª cifra controlla da solo.
     PIN sbagliato → pallini che "scuotono" e tentativi rimasti; dopo 5 errori il tastierino si blocca per 30 secondi.
     Se nel `.env` manca qualche PIN compare un avviso.
-  - `/staff/:ruolo` (cassa, sala, pizza, cucina, bar): pagina segnaposto con "in arrivo nello Step 3" e l'elenco di cosa farà.
+  - `/staff/:ruolo` (cassa, sala, pizza, cucina, bar): nello Step 3 · pezzo 1 Sala e reparti sono diventati veri; la Cassa è ancora segnaposto.
     Senza PIN si torna a `/staff`; ogni ruolo apre solo la sua pagina, la **Cassa (superuser)** le apre tutte con le schede in alto.
   - Sessione in `sessionStorage` (`erforno:staff`): resta ricaricando, finisce chiudendo la scheda o con "Esci".
   - Codice: `src/data/accesso.js` (unico punto da cambiare con Supabase), `src/context/SessioneStaff.jsx`,
@@ -114,6 +114,8 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Cameriere e "Chiedi il conto" arrivano alla Sala come chiamate (niente doppioni) e si chiudono con "Fatto".
   - **Reparti** (`PaginaReparto`): colonne Nuove → In preparazione → Pronte; pulsante "Attiva suono" (din-don creato dal browser);
     "Piatti esauriti": il piatto sparisce subito dal menu dei clienti. La Sala porta i piatti pronti ("Servito" / "Consegnato").
+  - **Da fare nel pezzo 2:** il campo `chiuso` dei giri oggi non diventa mai vero, quindi chi si siede dopo vede gli ordini
+    di prima. Chiudere i giri quando la Sala libera/riapre il tavolo (poi la Cassa nel pezzo 4).
   - Ancora finti (pezzo 2): coperti del tavolo (2) e codice del QR (qualsiasi 4 cifre), in `src/data/demo.js`. Cassa ancora segnaposto.
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
@@ -121,7 +123,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   **la vetrina scura** (11/12). Il sito crema resta solo nella cronologia Git (commit `d04aaa9`, ramo `claude/fervent-carson-yldsvt`).
 - **Gestionale e sito sono già collegati:** "Ordina" / "Ordina d'asporto" porta a `/asporto`; nel footer c'è "Area personale" (`/staff`).
   `/tablet/:numero` e `/tavolo/:numero` si raggiungono solo dal tablet o dal QR (nessun link dal sito, è corretto così).
-  L'integrazione vera (ordini che arrivano a Sala, reparti e Cassa) è lo **Step 3**.
+  Gli ordini arrivano già a Sala e reparti (Step 3 · pezzo 1); la Cassa arriva nel pezzo 4.
 - **Da decidere (domanda aperta):** aggiungere nel footer una piccola pagina "Demo per l'esame" con i link al tablet e al QR del
   tavolo 5, utile durante la presentazione? Chiedere all'utente all'inizio dello Step 3.
 - **Strumenti di Claude (in `.claude/`):** skill `controlli` ("lancia i controlli", prima di ogni commit) e agente `revisore`

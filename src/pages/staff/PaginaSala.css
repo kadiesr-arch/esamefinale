@@ -81,12 +81,6 @@
   font-weight: 700;
 }
 
-.pulsante--pericolo {
-  border-color: var(--c-errore);
-  background: var(--c-errore-bg);
-  color: var(--c-errore);
-}
-
 @media (min-width: 900px) {
   .sala {
     grid-template-columns: repeat(3, 1fr);

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 // Avviso sonoro per le nuove comande. I browser lasciano suonare una pagina
 // solo dopo un tocco: per questo c'è il pulsante "Attiva suono".
@@ -7,6 +7,9 @@ import { useCallback, useRef, useState } from 'react'
 export function useSuono() {
   const [attivo, setAttivo] = useState(false)
   const contesto = useRef(null)
+
+  // Uscendo dalla pagina il suono del browser si chiude (tablet acceso tutta la sera)
+  useEffect(() => () => contesto.current?.close(), [])
 
   const suona = useCallback(() => {
     const ctx = contesto.current

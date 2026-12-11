@@ -151,6 +151,13 @@ a {
   background: var(--c-primario-hover);
 }
 
+/* Azione che non si può annullare (es. annullare un ordine) */
+.pulsante--pericolo {
+  border-color: var(--c-errore);
+  background: var(--c-errore-bg);
+  color: var(--c-errore);
+}
+
 .pulsante--largo {
   width: 100%;
 }

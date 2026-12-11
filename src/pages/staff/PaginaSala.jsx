@@ -23,14 +23,14 @@ export default function PaginaSala() {
 
   return (
     <div className="sala">
-      <section className="sala__sezione" aria-labelledby="titolo-chiamate">
+      <section className="sala__sezione" aria-live="polite" aria-labelledby="titolo-chiamate">
         <h2 id="titolo-chiamate">
           Chiamate <span className="sala__conta">{chiamate.length}</span>
         </h2>
         {chiamate.length === 0 ? (
           <p className="sala__vuoto">Nessun tavolo chiama.</p>
         ) : (
-          <ul className="sala__elenco" aria-live="polite">
+          <ul className="sala__elenco">
             {chiamate.map((c) => {
               const Icona = c.tipo === 'conto' ? Receipt : BellRing
               return (
@@ -52,14 +52,14 @@ export default function PaginaSala() {
         )}
       </section>
 
-      <section className="sala__sezione" aria-labelledby="titolo-confermare">
+      <section className="sala__sezione" aria-live="polite" aria-labelledby="titolo-confermare">
         <h2 id="titolo-confermare">
           Da confermare <span className="sala__conta">{daConfermare.length}</span>
         </h2>
         {daConfermare.length === 0 ? (
           <p className="sala__vuoto">Nessun ordine in attesa.</p>
         ) : (
-          <ul className="sala__elenco" aria-live="polite">
+          <ul className="sala__elenco">
             {daConfermare.map((g) => (
               <li key={g.id}>
                 <SchedaComanda ordine={g} adesso={adesso} nuova>
@@ -71,14 +71,14 @@ export default function PaginaSala() {
         )}
       </section>
 
-      <section className="sala__sezione" aria-labelledby="titolo-pronte">
+      <section className="sala__sezione" aria-live="polite" aria-labelledby="titolo-pronte">
         <h2 id="titolo-pronte">
           Pronti da portare <span className="sala__conta">{pronte.length}</span>
         </h2>
         {pronte.length === 0 ? (
           <p className="sala__vuoto">Niente di pronto.</p>
         ) : (
-          <ul className="sala__elenco" aria-live="polite">
+          <ul className="sala__elenco">
             {pronte.map((c) => (
               <li key={c.id}>
                 <SchedaComanda ordine={c} adesso={adesso}>

@@ -42,6 +42,7 @@ function creaComande(giro) {
 /**
  * Il cliente invia un giro d'ordine.
  * `righe`: [{ codice, nome, prezzo, quantita, note, reparto }]
+ * Restituisce l'id del giro, oppure null se non è stato possibile salvarlo.
  */
 export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null, righe }) {
   const giro = {
@@ -56,12 +57,12 @@ export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null
     chiuso: false, // diventerà vero quando la Cassa chiude il conto
     righe: righe.map((r) => ({ ...r, id: nuovoId() })),
   }
-  aggiornaArchivio((a) => ({
+  const salvato = aggiornaArchivio((a) => ({
     ...a,
     giri: [...a.giri, giro],
     comande: giro.confermato ? [...a.comande, ...creaComande(giro)] : a.comande,
   }))
-  return giro.id
+  return salvato ? giro.id : null
 }
 
 /** La Sala conferma un giro: parte una comanda per ogni reparto. */
