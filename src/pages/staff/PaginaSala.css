@@ -1,0 +1,88 @@
+/* Su telefono le sezioni sono una sotto l'altra; da tablet affiancate */
+.sala {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.sala__sezione h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  font-size: 1.25rem;
+}
+
+.sala__conta {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.8em;
+  height: 1.8em;
+  border-radius: var(--r-pill);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
+  font-family: var(--font-testo);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sala__elenco {
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.sala__vuoto {
+  padding: var(--sp-4);
+  border: 1px dashed var(--c-bordo);
+  border-radius: var(--r-m);
+  color: var(--c-testo-2);
+}
+
+.chiamata {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-left: 6px solid var(--c-accento);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+}
+
+.chiamata--conto {
+  border-left-color: var(--c-primario);
+}
+
+.chiamata svg {
+  flex: none;
+  color: var(--c-primario-testo);
+}
+
+.chiamata p {
+  display: grid;
+  flex: 1;
+}
+
+.chiamata strong {
+  font-size: 1.1rem;
+}
+
+.sala__reparto {
+  align-self: center;
+  flex: 1 1 100%;
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+.sala__domanda {
+  flex: 1 1 100%;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .sala {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

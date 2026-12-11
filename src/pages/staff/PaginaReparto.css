@@ -1,0 +1,82 @@
+.reparto {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.reparto__comandi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* Su telefono le colonne sono una sotto l'altra; da tablet affiancate */
+.reparto__colonne {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.reparto__colonna h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  font-size: 1.1rem;
+}
+
+.reparto__colonna h2 .stato {
+  font-size: 1rem;
+}
+
+.reparto__conta {
+  font-family: var(--font-testo);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-testo-2);
+}
+
+.reparto__elenco {
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.reparto__vuoto {
+  padding: var(--sp-4);
+  border: 1px dashed var(--c-bordo);
+  border-radius: var(--r-m);
+  color: var(--c-testo-2);
+}
+
+.reparto__esauriti {
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  list-style: none;
+}
+
+.reparto__esauriti li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--c-bordo);
+}
+
+.reparto__esauriti .pulsante {
+  flex: none;
+  min-width: 8.5rem;
+}
+
+.reparto__codice {
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+
+@media (min-width: 900px) {
+  .reparto__colonne {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
