@@ -118,10 +118,7 @@ export default function Home() {
       {/* ---------- Il menu: foto a sinistra, testo a destra ---------- */}
       <section id="scopri" className="divisa" aria-labelledby="t-menu-home">
         <Rivela className="divisa__foto" effetto="sinistra">
-          <picture>
-            <source media="(max-width: 700px)" srcSet="/sito/forno-pala-piccola.webp" />
-            <img src="/sito/forno-pala.webp" alt="Una pizza appena sfornata sulla pala, davanti al fuoco del forno a legna" width="1600" height="1068" loading="lazy" />
-          </picture>
+          <img src="/foto/PZ-08.webp" alt="Pizza carbonara con guanciale, uovo e pecorino" width="1008" height="756" loading="lazy" />
         </Rivela>
         <Rivela className="divisa__testo" ritardo={150}>
           <TitoloSezione id="t-menu-home" occhiello="Il menu" allineamento="sinistra">
