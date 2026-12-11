@@ -45,6 +45,7 @@ Vincoli: mobile-first, dark mode con persistenza, switch lettura facilitata/disl
 - Layout: categorie a sinistra con icone a linea sottile, piatti a destra in schede con foto a tutta larghezza, in alto logo + ruolo + opzioni, in basso barra azioni (Filtra, Cameriere, I miei ordini, Lingua, Tavolo, Preconto, Ordine). Su telefono le categorie diventano una fila scorrevole.
 - Niente tovaglia a quadri: sfondo crema tinta unita. Rosso vino, oro, crema. Playfair Display per i titoli.
 - Tema scuro: **grigio antracite** neutro (sfondo `#1C1C1E`, schede `#262628`), non più bruno; rosso vino e oro restano come accenti.
+- Login del personale e accesso al tavolo: foto del **Colosseo al tramonto** (Pexels 38963109, licenza Pexels, già sfocata in `src/assets/sfondi/colosseo-tramonto.webp`, 22 KB) sotto un velo rosso vino; al centro scheda crema con doppio filo oro, logo medaglione, "Benvenuto", titolo e filetto oro (`SchermataBenvenuto`). Sfondo del menu: resta tinta unita.
 - Foto: una per ogni piatto, prese da Unsplash/Pexels (e/o fornite) e uniformate con stesso taglio e filtro caldo.
 - Logo: il medaglione (ottimizzato + variante con bordo oro per il tema scuro). Favicon: corona grande dal 32px in su, versione disegnata a mano a 16px.
 

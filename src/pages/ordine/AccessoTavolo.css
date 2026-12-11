@@ -1,27 +1,19 @@
+/* Contenuto della scheda di benvenuto al tavolo: aiuto + modulo codice e nome */
 .accesso {
   display: grid;
-  justify-items: center;
-  gap: var(--sp-3);
-  max-width: 26rem;
-  margin-inline: auto;
-  padding: var(--sp-5) var(--sp-4) var(--sp-6);
-  text-align: center;
+  gap: var(--sp-4);
+  width: 100%;
 }
 
-.accesso p {
+.accesso__aiuto {
+  font-size: 0.95rem;
+  color: var(--c-testo-2);
   text-align: center;
 }
 
 .accesso__modulo {
   display: grid;
   gap: var(--sp-4);
-  width: 100%;
-  margin-top: var(--sp-3);
-  padding: var(--sp-4);
-  border: 1px solid var(--c-bordo);
-  border-radius: var(--r-l);
-  background: var(--c-superficie);
-  box-shadow: var(--ombra-1);
   text-align: left;
 }
 

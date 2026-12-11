@@ -1,0 +1,88 @@
+.benvenuto {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Foto sfocata + velo rosso vino (più scuro in basso, dove sta il tastierino) */
+.benvenuto__sfondo {
+  --velo: linear-gradient(rgb(122 20 20 / 0.5), rgb(60 10 10 / 0.82));
+
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  align-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-3) var(--sp-4);
+  background:
+    var(--velo),
+    url('../assets/sfondi/colosseo-tramonto.webp') center 30% / cover no-repeat,
+    var(--vino-900);
+}
+
+[data-tema='scuro'] .benvenuto__sfondo {
+  --velo: linear-gradient(rgb(40 10 10 / 0.7), rgb(20 18 20 / 0.92));
+}
+
+/* Scheda crema con doppio filo oro */
+.benvenuto__scheda {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  width: min(100%, 400px);
+  padding: var(--sp-5) var(--sp-4);
+  border: 1px solid var(--c-accento);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  outline: 1px solid var(--c-accento);
+  outline-offset: -8px;
+  box-shadow: 0 20px 50px rgb(20 5 5 / 0.45);
+  text-align: center;
+}
+
+.benvenuto__scheda p {
+  text-align: center;
+}
+
+.benvenuto__logo {
+  margin-bottom: var(--sp-1);
+  filter: drop-shadow(0 4px 10px rgb(60 20 20 / 0.2));
+}
+
+.benvenuto__occhiello {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--c-accento-testo);
+}
+
+.benvenuto__scheda h1 {
+  font-size: clamp(1.6rem, 1.3rem + 1.5vw, 2.1rem);
+  color: var(--c-primario-testo);
+}
+
+.benvenuto__filetto {
+  margin-block: var(--sp-1) var(--sp-2);
+  fill: var(--c-accento);
+  stroke: var(--c-accento);
+  stroke-width: 1.2;
+}
+
+.benvenuto__credito {
+  font-size: 0.75rem;
+  color: rgb(251 243 230 / 0.8);
+}
+
+/* Lettura facilitata: niente maiuscolo spaziato, più difficile da leggere */
+.dyslexia-mode .benvenuto__occhiello {
+  letter-spacing: 0.1em;
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  .benvenuto__scheda {
+    padding: var(--sp-6) var(--sp-5);
+  }
+}

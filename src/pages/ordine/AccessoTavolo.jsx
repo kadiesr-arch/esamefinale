@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import Intestazione from '../../components/Intestazione.jsx'
+import SchermataBenvenuto from '../../components/SchermataBenvenuto.jsx'
 import { codiceTavoloValido } from '../../data/demo.js'
-import marchio from '../../assets/logo/logo-er-forno.svg'
-import marchioScuro from '../../assets/logo/logo-er-forno-scuro.svg'
 import './AccessoTavolo.css'
 
 /**
@@ -25,13 +23,9 @@ export default function AccessoTavolo({ numero, onEntra }) {
   }
 
   return (
-    <>
-      <Intestazione sottotitolo={`Tavolo ${numero}`} />
-      <main id="contenuto" className="accesso">
-        <img className="accesso__logo logo-chiaro" src={marchio} alt="" width="120" height="120" />
-        <img className="accesso__logo logo-scuro" src={marchioScuro} alt="" width="120" height="120" />
-        <h1>Benvenuti al tavolo {numero}</h1>
-        <p>Inserisci il codice che ti ha dato il cameriere e il tuo nome: poi ordini dal telefono.</p>
+    <SchermataBenvenuto sottotitolo={`Tavolo ${numero}`} titolo={`Tavolo ${numero}`}>
+      <div className="accesso">
+        <p className="accesso__aiuto">Inserisci il codice che ti ha dato il cameriere e il tuo nome: poi ordini dal telefono.</p>
 
         <form className="accesso__modulo" onSubmit={invia} noValidate>
           <div className="campo">
@@ -73,7 +67,7 @@ export default function AccessoTavolo({ numero, onEntra }) {
             Entra e ordina
           </button>
         </form>
-      </main>
-    </>
+      </div>
+    </SchermataBenvenuto>
   )
 }
