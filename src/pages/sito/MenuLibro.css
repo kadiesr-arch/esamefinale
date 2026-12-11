@@ -470,13 +470,6 @@
   text-align: center;
 }
 
-.foglio__icona {
-  width: 4.6em;
-  height: 4.6em;
-  margin-top: -3.4em;
-  filter: drop-shadow(0 4px 8px rgb(60 30 20 / 0.3));
-}
-
 .foglio__apertura-testi h2 {
   font-size: 2.6em;
 }

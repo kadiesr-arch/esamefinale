@@ -127,7 +127,6 @@ function Pagina({ pagina, numero }) {
             return p ? <img src={p.foto} alt="" width="1008" height="756" loading="lazy" /> : null
           })()}
           <div className="foglio__apertura-testi">
-            {pagina.categoria.icona && <img className="foglio__icona" src={pagina.categoria.icona} alt="" width="72" height="72" />}
             <h2>{pagina.categoria.nome}</h2>
             <p>{pagina.categoria.descrizione}</p>
           </div>
