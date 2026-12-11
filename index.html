@@ -19,8 +19,10 @@
     <!-- Applica tema e lettura facilitata prima del disegno della pagina (evita il "lampo" chiaro) -->
     <script>
       try {
-        var t = localStorage.getItem('erforno:tema')
-        if (t !== 'chiaro' && t !== 'scuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro'
+        // Sito vetrina (tutto tranne ordini e personale): tema suo, scuro all'inizio
+        var gestionale = /^\/(tablet|tavolo|asporto|staff)(\/|$)/.test(location.pathname)
+        var t = localStorage.getItem(gestionale ? 'erforno:tema' : 'erforno:tema-sito')
+        if (t !== 'chiaro' && t !== 'scuro') t = gestionale ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro') : 'scuro'
         document.documentElement.dataset.tema = t
         if (localStorage.getItem('erforno:dislessia') === '1') document.documentElement.classList.add('dyslexia-mode')
       } catch (e) {}

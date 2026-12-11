@@ -1,0 +1,42 @@
+.stato-apertura {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie);
+  color: var(--c-testo-2);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.stato-apertura__punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-servita);
+}
+
+.stato-apertura--aperto {
+  border-color: var(--c-pronta);
+  background: var(--c-pronta-bg);
+  color: var(--c-pronta);
+}
+
+.stato-apertura--aperto .stato-apertura__punto {
+  background: var(--c-pronta);
+  box-shadow: 0 0 0 3px rgb(47 107 58 / 0.25);
+}
+
+/* Versione su foto scura (Home) */
+.stato-apertura--chiara {
+  border-color: rgb(251 243 230 / 0.5);
+  background: rgb(30 18 14 / 0.55);
+  color: #fbf3e6;
+}
+
+.stato-apertura--chiara.stato-apertura--aperto .stato-apertura__punto {
+  background: #7ed08b;
+}

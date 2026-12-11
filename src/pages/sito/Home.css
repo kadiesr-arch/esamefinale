@@ -1,218 +1,405 @@
-/* ---------- Foto grande con velo scuro ---------- */
-.home-eroe {
+/* =========================================================
+   Home del sito vetrina
+   ========================================================= */
+
+/* ---------- Apertura a tutto schermo ---------- */
+.apertura {
   position: relative;
   display: grid;
-  align-items: end;
-  min-height: min(78dvh, 560px);
+  place-items: center;
+  min-height: 100svh;
   overflow: hidden;
-  background: var(--vino-900); /* si vede finché la foto non arriva */
-  color: var(--c-su-primario);
-  isolation: isolate;
+  background: #140c0b;
+  color: #fbf3e6;
+  text-align: center;
 }
 
-.home-eroe__foto {
+/* La foto è più alta del riquadro: così scorrendo si muove (parallasse) senza lasciare buchi */
+.apertura__foto {
   position: absolute;
-  inset: 0;
-  z-index: -2;
+  inset: -10% 0 -25%;
+  will-change: transform;
+}
+
+.apertura__foto img {
   width: 100%;
   height: 100%;
-  max-width: none;
   object-fit: cover;
-  filter: saturate(1.05) sepia(0.08); /* filtro caldo, come le altre foto */
+  object-position: center 60%;
+  animation: lento-zoom 22s ease-out both;
 }
 
-.home-eroe::before {
+@keyframes lento-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+/* Velo: scuro ai bordi, più chiaro al centro, come una luce di candela */
+.apertura::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: var(--velo-foto);
+  background:
+    radial-gradient(ellipse at 50% 55%, rgb(20 8 6 / 0.35), rgb(20 8 6 / 0.85) 75%),
+    linear-gradient(180deg, rgb(20 8 6 / 0.6), transparent 25%, transparent 70%, #140c0b);
 }
 
-.home-eroe__testi {
+.apertura__testi {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  max-width: 820px;
+  padding: 110px var(--sp-4) 90px;
+}
+
+.apertura__testi p {
+  text-align: center;
+}
+
+.apertura h1 {
+  font-size: clamp(2.6rem, 1.7rem + 5vw, 5.6rem);
+  line-height: 1.02;
+  color: #fbf3e6;
+  text-shadow: 0 4px 30px rgb(0 0 0 / 0.5);
+}
+
+.apertura h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  color: #e2c579;
+}
+
+.apertura__sotto {
+  max-width: 34rem;
+  font-size: 1.1rem;
+  color: #efe2d2;
+}
+
+.apertura__azioni {
   display: grid;
   gap: var(--sp-3);
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: var(--sp-6) var(--sp-4) var(--sp-5);
-}
-
-.home-eroe__occhiello {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--oro-200);
-}
-
-.home-eroe h1 {
-  display: grid;
-  gap: var(--sp-1);
-  color: var(--c-su-primario);
-  font-size: clamp(2.6rem, 2rem + 4vw, 4.5rem);
-  text-shadow: 0 2px 12px rgb(30 12 10 / 0.45);
-}
-
-.home-eroe__slogan {
-  font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem);
-  font-weight: 600;
-  font-style: italic;
-}
-
-/* Filetto oro sotto il titolo */
-.home-eroe__slogan::after {
-  content: '';
-  display: block;
-  width: 64px;
-  height: 2px;
-  margin-top: var(--sp-3);
-  background: var(--oro-500);
-}
-
-.home-eroe__frase {
-  max-width: 34rem;
-  font-size: 1.05rem;
-}
-
-.home-eroe__azioni {
-  display: grid;
-  gap: var(--sp-2);
+  width: min(100%, 320px);
   margin-top: var(--sp-2);
 }
 
-.home-eroe__pulsante {
-  min-height: 52px;
+/* Entrata in sequenza dei testi all'apertura della pagina */
+.apertura__entra {
+  animation: entra-su 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 140ms + 200ms);
+}
+
+@keyframes entra-su {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.apertura__scorri {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--tocco-min);
+  height: var(--tocco-min);
+  margin-left: calc(var(--tocco-min) / -2);
+  border: 1px solid rgb(251 243 230 / 0.4);
+  border-radius: 50%;
+  color: #fbf3e6;
+  animation: rimbalza 2.2s ease-in-out infinite;
+}
+
+@keyframes rimbalza {
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* Pulsante oro (azione principale sulle foto scure) */
+.pulsante--oro {
+  border-color: #c9a23a;
+  background: #c9a23a;
+  color: #2b1a17;
+}
+
+.pulsante--oro:hover {
+  border-color: #dcbd6e;
+  background: #dcbd6e;
+}
+
+/* ---------- Nastro di parole che scorre ---------- */
+.nastro {
+  overflow: hidden;
+  border-block: 1px solid rgb(201 162 58 / 0.5);
+  background: #5a0f0f;
+  color: #f3e3c4;
+}
+
+.nastro__binario {
+  display: flex;
+  width: max-content;
+  animation: nastro-scorre 40s linear infinite;
+}
+
+.nastro__gruppo {
+  display: flex;
+  flex: none;
+}
+
+.nastro__gruppo > span {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) 0;
+  font-family: var(--font-titoli);
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.nastro__stella {
+  font-style: normal;
+  color: #c9a23a;
+}
+
+@keyframes nastro-scorre {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Sezioni divise a metà (foto | testo) ---------- */
+.divisa {
+  display: grid;
+  align-items: center;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.divisa__foto {
+  overflow: hidden;
+}
+
+.divisa__foto img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  max-height: 640px;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.divisa__foto:hover img {
+  transform: scale(1.04);
+}
+
+.divisa__testo {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-4);
+}
+
+.divisa__testo .titolo-sezione {
+  margin-bottom: 0;
+}
+
+.divisa__testo p {
+  max-width: 34rem;
+  color: var(--c-testo-2);
   font-size: 1.05rem;
 }
 
-/* "Guarda il menu": crema su foto, contorno oro */
-.home-eroe__pulsante--chiaro {
-  border-color: var(--oro-500);
-  background: var(--crema-50);
-  color: var(--vino-700);
-}
-
-.home-eroe__pulsante--chiaro:hover {
-  background: var(--crema-200);
-}
-
-/* Nel tema scuro il rosso del pulsante principale resta il vino del logo */
-[data-tema='scuro'] .home-eroe .pulsante--primario {
-  border-color: var(--oro-500);
-}
-
-@media (min-width: 560px) {
-  .home-eroe__azioni {
-    grid-auto-flow: column;
-    justify-content: start;
-  }
-
-  .home-eroe__pulsante {
-    padding-inline: var(--sp-5);
-  }
-}
-
-@media (min-width: 768px) {
-  .home-eroe__testi {
-    padding: var(--sp-6) var(--sp-5);
-  }
-}
-
-/* Focus da tastiera ben visibile anche sopra la foto scura */
-.home-eroe :focus-visible {
-  outline-color: var(--oro-200);
-}
-
-/* ---------- Piatti consigliati ---------- */
-.home-consigliati {
+/* ---------- Specialità ---------- */
+.specialita {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--sp-3);
-  margin-top: var(--sp-4);
   padding: 0;
   list-style: none;
 }
 
-.home-consigliati > li {
-  display: grid;
-}
-
-.home-scheletro {
-  height: 240px;
+.specialita__voce {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--r-l);
-  background: var(--c-superficie-2);
-  animation: home-pulsa 1.2s ease-in-out infinite alternate;
+  aspect-ratio: 3 / 4;
 }
 
-@keyframes home-pulsa {
-  to {
-    opacity: 0.5;
+.specialita__voce img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.specialita__voce:hover img {
+  transform: scale(1.06);
+}
+
+.specialita__testi {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: var(--sp-6) var(--sp-3) var(--sp-3);
+  background: linear-gradient(transparent, rgb(20 8 6 / 0.92));
+  color: #fbf3e6;
+}
+
+.specialita__testi h3 {
+  font-size: 1.15rem;
+  color: #fbf3e6;
+}
+
+.specialita__testi p {
+  font-weight: 700;
+  color: #e2c579;
+}
+
+/* ---------- Come vuoi mangiare ---------- */
+.modi {
+  display: grid;
+  gap: var(--sp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.modi__voce {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+}
+
+.modi__voce p {
+  max-width: 22rem;
+  color: var(--c-testo-2);
+  text-align: center;
+}
+
+.modi__voce img {
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.35));
+}
+
+/* ---------- Invito a prenotare sopra la foto della sala ---------- */
+.invito {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 70svh;
+  overflow: hidden;
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+}
+
+.invito picture,
+.invito__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.invito::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(20 8 6 / 0.7);
+}
+
+.invito__testi {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  max-width: 40rem;
+}
+
+.invito__testi p {
+  text-align: center;
+}
+
+.invito h2 {
+  font-size: clamp(1.9rem, 1.4rem + 2.6vw, 3.4rem);
+  color: #fbf3e6;
+}
+
+/* ---------- Mosaico di foto (tipo Instagram) ---------- */
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.mosaico__voce {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.mosaico__voce img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.mosaico__voce:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+}
+
+/* ---------- Da tablet in su ---------- */
+@media (min-width: 700px) {
+  .apertura__azioni {
+    grid-template-columns: repeat(3, auto);
+    width: auto;
+  }
+
+  .specialita {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .modi {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mosaico {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (min-width: 900px) {
-  .home-consigliati {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--sp-4);
-  }
-}
-
-.home-tutto-menu {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: var(--tocco-min);
-  margin-top: var(--sp-3);
-  font-weight: 700;
-}
-
-/* ---------- Orari, dove siamo, prenotazioni ---------- */
-.home-info {
-  display: grid;
-  gap: var(--sp-4);
-  padding-top: 0;
-}
-
-.home-riquadro {
-  display: grid;
-  align-content: start;
-  gap: var(--sp-3);
-  padding: var(--sp-4);
-  border: 1px solid var(--c-bordo);
-  border-radius: var(--r-l);
-  background: var(--c-superficie);
-  box-shadow: var(--ombra-1);
-}
-
-.home-riquadro h2 {
-  font-size: 1.5rem;
-}
-
-.home-indirizzo {
-  font-size: 1.1rem;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.home-arrivare {
-  color: var(--c-testo-2);
-}
-
-.home-prenota__titolo {
-  margin-top: var(--sp-3);
-  padding-top: var(--sp-4);
-  border-top: 1px dashed var(--c-bordo);
-  color: var(--c-primario-testo);
-}
-
-@media (min-width: 768px) {
-  .home-info {
+  .divisa {
     grid-template-columns: 1fr 1fr;
-    gap: var(--sp-5);
   }
 
-  .home-riquadro {
-    padding: var(--sp-5);
+  .divisa--inversa .divisa__foto {
+    order: 2;
+  }
+
+  .divisa__testo {
+    padding: var(--sp-6) calc(var(--sp-6) * 1.5);
+  }
+}
+
+/* Con "riduci movimento" niente zoom, nastro fermo, niente rimbalzo */
+@media (prefers-reduced-motion: reduce) {
+  .apertura__foto img,
+  .apertura__entra,
+  .apertura__scorri,
+  .nastro__binario {
+    animation: none;
   }
 }

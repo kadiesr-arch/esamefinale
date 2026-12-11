@@ -1,0 +1,20 @@
+.caricamento {
+  display: grid;
+  place-items: center;
+  min-height: 60dvh;
+}
+
+.caricamento__ruota {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--c-bordo);
+  border-top-color: var(--c-primario);
+  border-radius: 50%;
+  animation: caricamento-gira 0.8s linear infinite;
+}
+
+@keyframes caricamento-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}

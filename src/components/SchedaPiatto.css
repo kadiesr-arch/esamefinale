@@ -133,8 +133,3 @@
   font-weight: 700;
   line-height: 18px;
 }
-
-/* Senza il "+" (menu pubblico) il prezzo ha la stessa altezza della versione con il pulsante */
-.scheda-piatto__piede:has(> :only-child) {
-  min-height: calc(var(--tocco-min) + 6px);
-}

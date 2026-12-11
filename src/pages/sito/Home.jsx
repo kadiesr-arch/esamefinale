@@ -1,152 +1,222 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Phone, ShoppingBag, UtensilsCrossed } from 'lucide-react'
-import InfoPiatto from '../../components/InfoPiatto.jsx'
-import LayoutSito from '../../components/LayoutSito.jsx'
-import MessaggioStato from '../../components/MessaggioStato.jsx'
-import Orari from '../../components/Orari.jsx'
-import SchedaPiatto from '../../components/SchedaPiatto.jsx'
-import { CONSIGLIATI, FOTO_HOME, LOCALE, linkMappa } from '../../config/locale.js'
-import { piattiDisponibili, trovaPiatto } from '../../data/menu.js'
-import { useMenu } from '../../hooks/useMenu.js'
-import { useTitolo } from '../../hooks/useTitolo.js'
+import { ArrowRight, BookOpen, CalendarDays, ChevronDown, ShoppingBag } from 'lucide-react'
+import Rivela from '../../components/Rivela.jsx'
+import StatoApertura from '../../components/StatoApertura.jsx'
+import TitoloSezione from '../../components/TitoloSezione.jsx'
+import { ICONE_ORDINE } from '../../config/icone.js'
+import locale from '../../data/locale.js'
+import menu from '../../data/menu.json'
+import { useParallasse } from '../../hooks/useParallasse.js'
+import { euro } from '../../utils/formato.js'
+import OrariEContatti from './OrariEContatti.jsx'
 import './Home.css'
 
-/** Home del sito pubblico: foto grande, piatti consigliati, orari, dove siamo e telefono. */
-export default function Home() {
-  useTitolo(null)
-  const { fase, menu, riprova } = useMenu()
-  const [piattoAperto, setPiattoAperto] = useState(null)
+const MODI = [
+  { icona: ICONE_ORDINE.tavolo, titolo: 'Al tavolo', testo: 'Dal tablet sul tavolo o dal tuo telefono con il QR: la comanda arriva subito al forno.' },
+  { icona: ICONE_ORDINE.asporto, titolo: 'D’asporto', testo: 'Ordini online, paghi subito o al ritiro e passi a prenderla calda. Niente coperto.' },
+  { icona: ICONE_ORDINE.banco, titolo: 'Al banco', testo: 'Un caffè, un dolce o una birra al volo al bancone del bar, senza sederti.' },
+]
 
-  const fotoHome = menu ? trovaPiatto(menu, FOTO_HOME) : null
-  // Solo i consigliati ancora disponibili (un piatto esaurito sparisce anche qui)
-  const consigliati = menu ? piattiDisponibili(menu).filter((p) => CONSIGLIATI.includes(p.codice)) : []
+const PAROLE_NASTRO = ['Pizza romana', 'Forno a legna', 'Impasto 48 ore', 'Trastevere', 'Cucina di casa', 'Scrocchiarella']
+const MOSAICO = ['PZ-04', 'AN-01', 'PR-03', 'DO-02', 'PZ-06', 'SE-01', 'PR-02', 'BE-08']
+
+const piatto = (codice) => menu.piatti.find((p) => p.codice === codice)
+
+/** Home del sito vetrina: foto grande che si muove, nastro di parole, sezioni divise a metà, mosaico, orari. */
+export default function Home() {
+  const rifFoto = useParallasse(0.35)
+  const specialita = locale.inEvidenza.map(piatto).filter(Boolean)
 
   return (
-    <LayoutSito>
-      {/* ---------- Foto grande con velo scuro ---------- */}
-      <section className="home-eroe" aria-labelledby="titolo-home">
-        {fotoHome?.foto && (
-          <img
-            className="home-eroe__foto"
-            src={fotoHome.foto}
-            srcSet={`${fotoHome.foto.replace('/foto/', '/foto/480/')} 480w, ${fotoHome.foto} 1008w`}
-            sizes="100vw"
-            alt={`Pizza ${fotoHome.nome} appena sfornata${fotoHome.descrizione ? `: ${fotoHome.descrizione.toLowerCase()}` : ''}`}
-            width="1008"
-            height="756"
-            fetchPriority="high"
-          />
-        )}
-        <div className="home-eroe__testi">
-          <p className="home-eroe__occhiello">Dal {LOCALE.apertura} · {LOCALE.citta}</p>
-          <h1 id="titolo-home">
-            {LOCALE.nome}
-            <span className="home-eroe__slogan">{LOCALE.slogan}</span>
-          </h1>
-          <p className="home-eroe__frase">
-            Pizza romana sottile e scrocchiarella, supplì e la pasta della tradizione, come a casa.
+    <>
+      {/* ---------- Apertura a tutto schermo ---------- */}
+      <section className="apertura" aria-labelledby="titolo-home">
+        <div className="apertura__foto" ref={rifFoto}>
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/sito/home-forno-piccola.webp" />
+            <img
+              src="/sito/home-forno.webp"
+              alt="Una pizza appena sfornata sulla pala, davanti al fuoco del forno a legna"
+              width="1920"
+              height="1281"
+              fetchPriority="high"
+            />
+          </picture>
+        </div>
+
+        <div className="apertura__testi">
+          <p className="occhiello occhiello--chiaro apertura__entra" style={{ '--i': 0 }}>
+            {locale.sottotitolo} · {locale.indirizzo.quartiere}
           </p>
-          <div className="home-eroe__azioni">
-            <Link to="/asporto" className="pulsante pulsante--primario home-eroe__pulsante">
-              <ShoppingBag aria-hidden="true" size={20} strokeWidth={1.8} />
-              Ordina d’asporto
+          <h1 id="titolo-home" className="apertura__entra" style={{ '--i': 1 }}>
+            La pizza romana,
+            <em> scrocchiarella.</em>
+          </h1>
+          <p className="apertura__sotto apertura__entra" style={{ '--i': 2 }}>
+            Forno a legna, impasto che riposa 48 ore e la cucina di casa, in un vicolo di {locale.indirizzo.quartiere}.
+          </p>
+          <div className="apertura__entra" style={{ '--i': 3 }}>
+            <StatoApertura chiara />
+          </div>
+          <div className="apertura__azioni apertura__entra" style={{ '--i': 4 }}>
+            <Link to="/prenota" className="pulsante pulsante--primario pulsante--grande">
+              <CalendarDays aria-hidden="true" size={20} strokeWidth={1.8} /> Prenota un tavolo
             </Link>
-            <Link to="/menu" className="pulsante home-eroe__pulsante home-eroe__pulsante--chiaro">
-              <UtensilsCrossed aria-hidden="true" size={20} strokeWidth={1.8} />
-              Guarda il menu
+            <Link to="/asporto" className="pulsante pulsante--oro pulsante--grande">
+              <ShoppingBag aria-hidden="true" size={20} strokeWidth={1.8} /> Ordina d’asporto
+            </Link>
+            <Link to="/menu" className="pulsante pulsante--chiaro pulsante--grande">
+              <BookOpen aria-hidden="true" size={20} strokeWidth={1.8} /> Sfoglia il menu
             </Link>
           </div>
         </div>
+
+        <a href="#scopri" className="apertura__scorri" aria-label="Scorri giù per scoprire di più">
+          <ChevronDown aria-hidden="true" size={28} strokeWidth={1.5} />
+        </a>
       </section>
 
-      {/* ---------- Piatti consigliati ---------- */}
-      <section className="sezione" aria-labelledby="titolo-consigliati">
-        <p className="sezione__occhiello">Dalla nostra cucina</p>
-        <h2 id="titolo-consigliati" className="sezione__titolo">I piatti consigliati</h2>
-
-        {fase === 'caricamento' && (
-          <ul className="home-consigliati" aria-busy="true">
-            <li className="solo-sr" role="status">Caricamento dei piatti…</li>
-            {CONSIGLIATI.map((c) => (
-              <li key={c} className="home-scheletro" aria-hidden="true" />
-            ))}
-          </ul>
-        )}
-
-        {fase === 'errore' && (
-          <MessaggioStato
-            tipo="errore"
-            titolo="Non riusciamo a mostrare i piatti"
-            azione={<button type="button" className="pulsante pulsante--primario" onClick={riprova}>Riprova</button>}
-          >
-            Controlla la connessione e riprova.
-          </MessaggioStato>
-        )}
-
-        {fase === 'pronto' && consigliati.length === 0 && (
-          <MessaggioStato titolo="Oggi i consigliati sono finiti">Dai un’occhiata al menu completo.</MessaggioStato>
-        )}
-
-        {fase === 'pronto' && consigliati.length > 0 && (
-          <ul className="home-consigliati">
-            {consigliati.map((p) => (
-              <li key={p.codice}>
-                <SchedaPiatto piatto={p} livelloTitolo={3} onApri={() => setPiattoAperto(p)} />
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <Link to="/menu" className="home-tutto-menu">
-          Tutto il menu
-          <ArrowRight aria-hidden="true" size={18} strokeWidth={1.8} />
-        </Link>
-      </section>
-
-      {/* ---------- Orari, dove siamo, prenotazioni ---------- */}
-      <div className="sezione home-info">
-        <section className="home-riquadro" aria-labelledby="titolo-orari">
-          <h2 id="titolo-orari" className="sezione__titolo">Orari</h2>
-          <Orari />
-        </section>
-
-        <section className="home-riquadro" aria-labelledby="titolo-dove">
-          <h2 id="titolo-dove" className="sezione__titolo">Dove siamo</h2>
-          <address className="home-indirizzo">
-            {LOCALE.indirizzo}
-            <br />
-            {LOCALE.cap} {LOCALE.citta} · {LOCALE.quartiere}
-          </address>
-          <p className="home-arrivare">{LOCALE.comeArrivare}</p>
-          <a className="pulsante pulsante--largo" href={linkMappa()} target="_blank" rel="noopener noreferrer">
-            <MapPin aria-hidden="true" size={20} strokeWidth={1.8} />
-            Apri in Google Maps
-            <span className="solo-sr"> (si apre in una nuova scheda)</span>
-          </a>
-
-          <h2 className="home-prenota__titolo">Prenota un tavolo</h2>
-          <p>Le prenotazioni si fanno per telefono: rispondiamo negli orari di apertura.</p>
-          <a className="pulsante pulsante--primario pulsante--largo" href={`tel:${LOCALE.telefonoLink}`}>
-            <Phone aria-hidden="true" size={20} strokeWidth={1.8} />
-            Chiama per prenotare · {LOCALE.telefono}
-          </a>
-        </section>
+      {/* ---------- Nastro di parole che scorre ---------- */}
+      <div className="nastro" aria-hidden="true">
+        <div className="nastro__binario">
+          {[0, 1].map((copia) => (
+            <span key={copia} className="nastro__gruppo">
+              {PAROLE_NASTRO.map((p) => (
+                <span key={p}>
+                  {p}
+                  <span className="nastro__stella">✦</span>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
 
-      {menu && (
-        <InfoPiatto
-          piatto={piattoAperto}
-          nomiAllergeni={menu.allergeni}
-          onChiudi={() => setPiattoAperto(null)}
-          azione={
-            <Link to="/asporto" className="pulsante pulsante--primario pulsante--largo">
-              <ShoppingBag aria-hidden="true" size={20} strokeWidth={1.8} />
-              Ordina d’asporto
-            </Link>
-          }
-        />
-      )}
-    </LayoutSito>
+      {/* ---------- Il menu: foto a sinistra, testo a destra ---------- */}
+      <section id="scopri" className="divisa" aria-labelledby="t-menu-home">
+        <Rivela className="divisa__foto" effetto="sinistra">
+          <img src="/foto/PZ-08.webp" alt="Pizza carbonara con guanciale, uovo e pecorino" width="1008" height="756" loading="lazy" />
+        </Rivela>
+        <Rivela className="divisa__testo" ritardo={150}>
+          <TitoloSezione id="t-menu-home" occhiello="Il menu" allineamento="sinistra">
+            Scopri il nostro menu
+          </TitoloSezione>
+          <p>
+            Dieci pizze romane, i primi della tradizione, i secondi di casa e dolci fatti da noi. Sfoglialo come un vero
+            menu di carta.
+          </p>
+          <Link to="/menu" className="pulsante pulsante--primario pulsante--grande">
+            <BookOpen aria-hidden="true" size={20} strokeWidth={1.8} /> Sfoglia il menu
+          </Link>
+        </Rivela>
+      </section>
+
+      {/* ---------- Specialità ---------- */}
+      <section className="sezione contenitore" aria-labelledby="t-specialita">
+        <Rivela>
+          <TitoloSezione id="t-specialita" occhiello="Dal nostro forno">Le specialità della casa</TitoloSezione>
+        </Rivela>
+        <ul className="specialita">
+          {specialita.map((p, i) => (
+            <Rivela key={p.codice} come="li" className="specialita__voce" ritardo={i * 120}>
+              <img src={p.foto.replace('/foto/', '/foto/480/')} alt={`${p.nome}: ${p.descrizione}`} width="480" height="360" loading="lazy" />
+              <div className="specialita__testi">
+                <h3>{p.nome}</h3>
+                <p>{euro(p.prezzo)}</p>
+              </div>
+            </Rivela>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Chi siamo: testo a sinistra, foto a destra ---------- */}
+      <section className="divisa divisa--inversa" aria-labelledby="t-chi">
+        <Rivela className="divisa__foto" effetto="destra">
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/sito/chi-siamo-pizzaiolo-piccola.webp" />
+            <img src="/sito/chi-siamo-pizzaiolo.webp" alt="Il pizzaiolo fa volteggiare l’impasto in aria" width="1400" height="934" loading="lazy" />
+          </picture>
+        </Rivela>
+        <Rivela className="divisa__testo" ritardo={150}>
+          <TitoloSezione id="t-chi" occhiello="Chi siamo" allineamento="sinistra">
+            Impasto lento, forno a legna, ricette di casa
+          </TitoloSezione>
+          <p>
+            La pizza romana come si fa a Roma: bassa, sottile e scrocchiarella. L’impasto riposa 48 ore, il forno va a
+            legna e in cucina si fanno i piatti di sempre, dalla carbonara alla coda alla vaccinara.
+          </p>
+          <Link to="/chi-siamo" className="link-freccia">
+            La nostra storia <ArrowRight aria-hidden="true" size={16} />
+          </Link>
+        </Rivela>
+      </section>
+
+      {/* ---------- Come vuoi mangiare ---------- */}
+      <section className="sezione contenitore" aria-labelledby="t-modi">
+        <Rivela>
+          <TitoloSezione id="t-modi" occhiello="Da Er Forno">Come vuoi mangiare?</TitoloSezione>
+        </Rivela>
+        <ul className="modi">
+          {MODI.map((m, i) => (
+            <Rivela key={m.titolo} come="li" className="modi__voce" ritardo={i * 120}>
+              <img src={m.icona} alt="" width="104" height="104" loading="lazy" />
+              <h3>{m.titolo}</h3>
+              <p>{m.testo}</p>
+            </Rivela>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Prenota: foto della sala e invito ---------- */}
+      <section className="invito" aria-labelledby="t-invito">
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/sito/sala-piccola.webp" />
+          <img className="invito__foto" src="/sito/sala.webp" alt="" width="1000" height="1333" loading="lazy" />
+        </picture>
+        <Rivela className="invito__testi" effetto="zoom">
+          <p className="occhiello occhiello--chiaro">Ti aspettiamo</p>
+          <h2 id="t-invito">Prenota un tavolo nella nostra sala in pietra</h2>
+          <Link to="/prenota" className="pulsante pulsante--oro pulsante--grande">
+            <CalendarDays aria-hidden="true" size={20} strokeWidth={1.8} /> Prenota ora
+          </Link>
+        </Rivela>
+      </section>
+
+      {/* ---------- Mosaico di foto ---------- */}
+      <section className="sezione" aria-labelledby="t-mosaico">
+        <div className="contenitore">
+          <Rivela>
+            <TitoloSezione id="t-mosaico" occhiello="Galleria">Chi ama la pizza, ci segue</TitoloSezione>
+          </Rivela>
+        </div>
+        <ul className="mosaico">
+          {MOSAICO.map((c, i) => {
+            const p = piatto(c)
+            return (
+              <Rivela key={c} come="li" effetto="zoom" ritardo={(i % 4) * 90}>
+                <Link to="/galleria" className="mosaico__voce">
+                  <img src={p.foto.replace('/foto/', '/foto/480/')} alt={p.nome} width="480" height="360" loading="lazy" />
+                </Link>
+              </Rivela>
+            )
+          })}
+        </ul>
+        <p className="sezione__azioni">
+          <Link to="/galleria" className="pulsante">
+            Apri la galleria <ArrowRight aria-hidden="true" size={18} />
+          </Link>
+        </p>
+      </section>
+
+      {/* ---------- Orari e dove siamo ---------- */}
+      <section className="sezione contenitore" aria-labelledby="t-orari">
+        <Rivela>
+          <TitoloSezione id="t-orari" occhiello="Vieni a trovarci">Orari e dove siamo</TitoloSezione>
+        </Rivela>
+        <Rivela ritardo={100}>
+          <OrariEContatti />
+        </Rivela>
+      </section>
+    </>
   )
 }

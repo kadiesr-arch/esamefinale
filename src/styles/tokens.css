@@ -14,7 +14,7 @@
   --vino-700: #7a1414;
   --vino-500: #9b2c24;
   --vino-300: #d98b80;
-  --oro-600: #8a6a1f;   /* oro per testi: contrasto sufficiente su crema */
+  --oro-600: #7a5c18;   /* oro per testi: contrasto ≥ 4.5 anche sulle fasce crema più scure */
   --oro-500: #c9a23a;   /* oro decorativo */
   --oro-200: #e9d29a;
   --crema-50: #fbf8f3;
@@ -73,9 +73,6 @@
 
   /* Area minima per i tocchi (pollice) */
   --tocco-min: 44px;
-
-  /* Velo scuro sopra le foto con testo crema (Home): resta scuro in entrambi i temi */
-  --velo-foto: linear-gradient(180deg, rgb(30 12 10 / 0.35) 0%, rgb(30 12 10 / 0.72) 100%);
 
   /* Altezze delle barre fisse */
   --alt-intestazione: 60px;
