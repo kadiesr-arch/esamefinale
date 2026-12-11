@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Pannello from '../../components/Pannello.jsx'
 import Quantita from '../../components/Quantita.jsx'
 import { COPERTI_MAX, NUMERO_TAVOLI, apriTavolo, cambiaCoperti, liberaTavolo, tavoloAperto } from '../../data/tavoli.js'
+import { ICONE_TAVOLO } from '../../config/icone.js'
 import { ora } from '../../utils/formato.js'
 import './MappaTavoli.css'
 
@@ -29,7 +30,7 @@ function situazione(archivio, numero) {
 }
 
 /**
- * Mappa della sala: una pizza per tavolo.
+ * Mappa della sala: una pizza per tavolo (foto in public/icone/tavolo-*.webp).
  * Impasto senza condimento = libero, pizza condita = occupato.
  * L'anello colorato dice cosa c'è da fare (con la scritta sotto, non solo il colore).
  */
@@ -55,7 +56,14 @@ export default function MappaTavoli({ archivio }) {
               }${t.stato ? `, ${STATI[t.stato].toLowerCase()}` : ''}`}
             >
               <span className="tavolo__pizza">
-                <Pizza condita={Boolean(t.tavolo)} />
+                <img
+                  className="tavolo__foto"
+                  src={t.tavolo ? ICONE_TAVOLO.occupato : ICONE_TAVOLO.libero}
+                  alt=""
+                  width="96"
+                  height="96"
+                  decoding="async"
+                />
                 <span className="tavolo__numero" aria-hidden="true">{t.numero}</span>
               </span>
               <span className="tavolo__info" aria-hidden="true">
@@ -74,29 +82,6 @@ export default function MappaTavoli({ archivio }) {
         onChiudi={() => setScelto(null)}
       />
     </section>
-  )
-}
-
-/** Disegno della pizza: solo impasto (libero) oppure condita (occupato). */
-function Pizza({ condita }) {
-  return (
-    <svg className="pizza" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-      <circle className="pizza__anello" cx="50" cy="50" r="47" />
-      <circle className="pizza__cornicione" cx="50" cy="50" r="41" />
-      <circle className="pizza__impasto" cx="50" cy="50" r="34" />
-      {condita && (
-        <g>
-          <circle className="pizza__pomodoro" cx="50" cy="50" r="33" />
-          <circle className="pizza__mozzarella" cx="38" cy="38" r="7" />
-          <circle className="pizza__mozzarella" cx="62" cy="40" r="6" />
-          <circle className="pizza__mozzarella" cx="42" cy="64" r="6.5" />
-          <circle className="pizza__mozzarella" cx="64" cy="62" r="5.5" />
-          <ellipse className="pizza__basilico" cx="52" cy="30" rx="5" ry="2.6" transform="rotate(-30 52 30)" />
-          <ellipse className="pizza__basilico" cx="29" cy="54" rx="5" ry="2.6" transform="rotate(40 29 54)" />
-          <ellipse className="pizza__basilico" cx="70" cy="51" rx="5" ry="2.6" transform="rotate(70 70 51)" />
-        </g>
-      )}
-    </svg>
   )
 }
 

@@ -1,13 +1,4 @@
 /* Mappa dei tavoli: una pizza per tavolo, 3 colonne su telefono, 5 da tablet */
-.mappa {
-  /* Colori del disegno della pizza (uguali nei due temi: è un'illustrazione) */
-  --pizza-cornicione: #d9a35a;
-  --pizza-impasto: #f1dcaa;
-  --pizza-pomodoro: #b8321f;
-  --pizza-mozzarella: #fbf5e6;
-  --pizza-basilico: #3f7a3a;
-}
-
 .mappa h2 {
   display: flex;
   align-items: center;
@@ -55,76 +46,64 @@
   display: block;
   width: 100%;
   max-width: 96px;
+  margin-top: var(--sp-2);
 }
 
-.pizza {
+/* Foto della pizza: ferma, ruota appena quando ci si passa sopra */
+.tavolo__foto {
   display: block;
   width: 100%;
-  max-width: 96px;
   height: auto;
+  border-radius: 50%;
 }
 
-.pizza__anello {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 5;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tavolo__foto {
+    transition: transform 0.35s ease;
+  }
+
+  .tavolo:hover .tavolo__foto {
+    transform: rotate(12deg);
+  }
 }
 
-.pizza__cornicione {
-  fill: var(--pizza-cornicione);
+/* Tavolo libero: impasto leggermente più tenue */
+.tavolo:not(.tavolo--occupato) .tavolo__foto {
+  opacity: 0.85;
 }
 
-.pizza__impasto {
-  fill: var(--pizza-impasto);
+/* Anello colorato per lo stato, attorno alla foto */
+.tavolo--confermare .tavolo__foto {
+  box-shadow: 0 0 0 4px var(--c-inviata);
 }
 
-.pizza__pomodoro {
-  fill: var(--pizza-pomodoro);
+.tavolo--pronti .tavolo__foto {
+  box-shadow: 0 0 0 4px var(--c-pronta);
 }
 
-.pizza__mozzarella {
-  fill: var(--pizza-mozzarella);
+.tavolo--conto .tavolo__foto {
+  box-shadow: 0 0 0 4px var(--c-primario-testo);
 }
 
-.pizza__basilico {
-  fill: var(--pizza-basilico);
-}
-
-/* Tavolo libero: impasto più tenue */
-.tavolo:not(.tavolo--occupato) .pizza {
-  opacity: 0.75;
-}
-
-/* Anello colorato per lo stato */
-.tavolo--confermare .pizza__anello {
-  stroke: var(--c-inviata);
-}
-
-.tavolo--pronti .pizza__anello {
-  stroke: var(--c-pronta);
-}
-
-.tavolo--conto .pizza__anello {
-  stroke: var(--c-primario-testo);
-}
-
-/* Numero del tavolo al centro della pizza, su un disco crema leggibile */
+/* Numero del tavolo grande, in un bollino sul bordo che entra un po' nella pizza */
 .tavolo__numero {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: -8px;
+  left: -8px;
   display: grid;
   place-items: center;
-  width: 2.2em;
-  height: 2.2em;
-  border-radius: 50%;
-  background: var(--pizza-mozzarella);
-  color: #3a2a1e;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 var(--sp-1);
+  border: 2px solid var(--c-superficie);
+  border-radius: var(--r-pill);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
   font-family: var(--font-testo);
-  font-size: 1.05rem;
+  font-size: 1.35rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  transform: translate(-50%, -50%);
+  line-height: 1;
 }
 
 .tavolo__info {

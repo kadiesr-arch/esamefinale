@@ -117,6 +117,9 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Fatto Step 3 · pezzo 2: mappa dei tavoli a pizza** (`src/pages/staff/MappaTavoli.jsx`, in cima alla pagina Sala).
   - Griglia di 20 pizze (3 colonne su telefono, 5 da 600 px): impasto = libero, pizza condita = occupato; anello colorato
     + scritta per lo stato (in ordine di urgenza: chiede il conto → da confermare → piatti pronti).
+  - Pizze: **foto realistiche** fatte con Nano Banana dall'utente (impasto vuoto e Margherita ordinata), ritagliate a cerchio
+    con fondo trasparente, 256×256 WebP: `public/icone/tavolo-libero.webp` e `tavolo-occupato.webp` (`ICONE_TAVOLO` in `src/config/icone.js`).
+    Ferme; ruotano appena al passaggio del mouse (spento con "riduci movimento"). Numero grande in un bollino vino sul bordo.
   - Tocco sul tavolo libero → coperti (1–20) → "Apri": nasce un **codice di 4 cifre a caso** (diverso da quelli già in uso).
     Tavolo aperto → codice grande, ora di apertura, ordini, coperti modificabili, "Libera il tavolo" (con seconda conferma).
   - **Liberare** chiude i giri del tavolo (`chiuso: true`) e le sue chiamate; le comande già ai reparti restano.
