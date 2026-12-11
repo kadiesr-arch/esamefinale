@@ -1,0 +1,710 @@
+{
+  "locale": {
+    "nome": "Er Forno",
+    "sottotitolo": "Pizzeria · Trattoria",
+    "citta": "Roma",
+    "quartiere": "Trastevere"
+  },
+  "coperto": 2.0,
+  "valuta": "EUR",
+  "reparti": {
+    "pizza": "Pizzeria",
+    "cucina": "Cucina",
+    "bar": "Bar"
+  },
+  "allergeni": {
+    "glutine": "Glutine",
+    "crostacei": "Crostacei",
+    "uova": "Uova",
+    "pesce": "Pesce",
+    "arachidi": "Arachidi",
+    "soia": "Soia",
+    "latte": "Latte",
+    "frutta_guscio": "Frutta a guscio",
+    "sedano": "Sedano",
+    "senape": "Senape",
+    "sesamo": "Sesamo",
+    "solfiti": "Solfiti",
+    "lupini": "Lupini",
+    "molluschi": "Molluschi"
+  },
+  "categorie": [
+    {
+      "id": "pizze",
+      "nome": "Pizze",
+      "descrizione": "Pizza romana, sottile e scrocchiarella",
+      "reparto": "pizza"
+    },
+    {
+      "id": "antipasti",
+      "nome": "Antipasti",
+      "descrizione": "Fritti e sfizi della tradizione romana",
+      "reparto": "cucina"
+    },
+    {
+      "id": "primi",
+      "nome": "Primi",
+      "descrizione": "La pasta romana, quella vera",
+      "reparto": "cucina"
+    },
+    {
+      "id": "secondi",
+      "nome": "Secondi",
+      "descrizione": "Carne e piatti della cucina di casa",
+      "reparto": "cucina"
+    },
+    {
+      "id": "dolci",
+      "nome": "Dolci",
+      "descrizione": "Fatti in casa ogni giorno",
+      "reparto": "bar"
+    },
+    {
+      "id": "bevande",
+      "nome": "Bevande",
+      "descrizione": "Acqua, bibite, birra, vino e caffè",
+      "reparto": "bar"
+    }
+  ],
+  "piatti": [
+    {
+      "codice": "PZ-01",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Margherita",
+      "descrizione": "Pomodoro, mozzarella fior di latte, basilico",
+      "prezzo": 8,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-02",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Marinara",
+      "descrizione": "Pomodoro, aglio, origano, olio EVO",
+      "prezzo": 7,
+      "allergeni": [
+        "glutine"
+      ],
+      "etichette": [
+        "vegetariano",
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-03",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Capricciosa",
+      "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive, uovo sodo",
+      "prezzo": 11,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-04",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Diavola",
+      "descrizione": "Pomodoro, mozzarella, salame piccante",
+      "prezzo": 10,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [
+        "piccante"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-05",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Napoli",
+      "descrizione": "Pomodoro, mozzarella, alici, origano",
+      "prezzo": 9,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "pesce"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-06",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Fiori di Zucca e Alici",
+      "descrizione": "Mozzarella, fiori di zucca, alici (bianca)",
+      "prezzo": 11,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "pesce"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-07",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Patate e Rosmarino",
+      "descrizione": "Mozzarella, patate, rosmarino (bianca)",
+      "prezzo": 9,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-08",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Carbonara",
+      "descrizione": "Mozzarella, guanciale, uovo, pecorino romano, pepe nero (bianca)",
+      "prezzo": 12,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-09",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Cacio e Pepe",
+      "descrizione": "Mozzarella, crema di pecorino romano, pepe nero (bianca)",
+      "prezzo": 10,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PZ-10",
+      "categoria": "pizze",
+      "reparto": "pizza",
+      "nome": "Boscaiola",
+      "descrizione": "Mozzarella, salsiccia, funghi porcini (bianca)",
+      "prezzo": 11,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "AN-01",
+      "categoria": "antipasti",
+      "reparto": "cucina",
+      "nome": "Supplì al telefono (2 pz)",
+      "descrizione": "Riso al ragù con cuore di mozzarella filante",
+      "prezzo": 5,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova",
+        "sedano"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "AN-02",
+      "categoria": "antipasti",
+      "reparto": "cucina",
+      "nome": "Fiori di zucca fritti (3 pz)",
+      "descrizione": "Ripieni di mozzarella e alici",
+      "prezzo": 7,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "pesce"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "AN-03",
+      "categoria": "antipasti",
+      "reparto": "cucina",
+      "nome": "Carciofi alla giudia",
+      "descrizione": "Carciofo romanesco fritto",
+      "prezzo": 8,
+      "allergeni": [],
+      "etichette": [
+        "vegetariano",
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PR-01",
+      "categoria": "primi",
+      "reparto": "cucina",
+      "nome": "Spaghetti alla Carbonara",
+      "descrizione": "Guanciale, uovo, pecorino romano, pepe nero",
+      "prezzo": 13,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PR-02",
+      "categoria": "primi",
+      "reparto": "cucina",
+      "nome": "Tonnarelli Cacio e Pepe",
+      "descrizione": "Pecorino romano DOP e pepe nero",
+      "prezzo": 12,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PR-03",
+      "categoria": "primi",
+      "reparto": "cucina",
+      "nome": "Bucatini all'Amatriciana",
+      "descrizione": "Guanciale, pomodoro, pecorino romano",
+      "prezzo": 13,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "PR-04",
+      "categoria": "primi",
+      "reparto": "cucina",
+      "nome": "Rigatoni alla Gricia",
+      "descrizione": "Guanciale croccante, pecorino romano, pepe",
+      "prezzo": 12,
+      "allergeni": [
+        "glutine",
+        "latte"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "SE-01",
+      "categoria": "secondi",
+      "reparto": "cucina",
+      "nome": "Saltimbocca alla Romana",
+      "descrizione": "Vitello, prosciutto crudo, salvia, vino bianco",
+      "prezzo": 16,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "solfiti"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "SE-02",
+      "categoria": "secondi",
+      "reparto": "cucina",
+      "nome": "Coda alla Vaccinara",
+      "descrizione": "Coda di manzo stufata con sedano e pomodoro",
+      "prezzo": 18,
+      "allergeni": [
+        "sedano",
+        "solfiti"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "SE-03",
+      "categoria": "secondi",
+      "reparto": "cucina",
+      "nome": "Polpette al sugo",
+      "descrizione": "Polpette di manzo al sugo di pomodoro",
+      "prezzo": 13,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-01",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Maritozzo con la panna",
+      "descrizione": "Brioche romana farcita di panna montata",
+      "prezzo": 5,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-02",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Tiramisù",
+      "descrizione": "Savoiardi al caffè, crema al mascarpone, cacao",
+      "prezzo": 6,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-03",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Profiterole",
+      "descrizione": "Bignè ripieni di crema, coperti di cioccolato",
+      "prezzo": 6,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-04",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Panna cotta ai frutti di bosco",
+      "descrizione": "Panna cotta con salsa ai frutti di bosco",
+      "prezzo": 5,
+      "allergeni": [
+        "latte"
+      ],
+      "etichette": [],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-05",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Torta della nonna",
+      "descrizione": "Pasta frolla, crema pasticcera e pinoli",
+      "prezzo": 5,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova",
+        "frutta_guscio"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-06",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Zuppa inglese",
+      "descrizione": "Pan di Spagna all'alchermes, crema e cioccolato",
+      "prezzo": 6,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-07",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Gelato artigianale",
+      "descrizione": "Due gusti a scelta, chiedi quelli del giorno",
+      "prezzo": 5,
+      "allergeni": [
+        "latte"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-08",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Cheesecake ai frutti di bosco",
+      "descrizione": "Base di biscotto, crema di formaggio, frutti di bosco",
+      "prezzo": 6,
+      "allergeni": [
+        "glutine",
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-09",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Mousse al cioccolato",
+      "descrizione": "Cioccolato fondente, soffice e cremosa",
+      "prezzo": 5,
+      "allergeni": [
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "DO-10",
+      "categoria": "dolci",
+      "reparto": "bar",
+      "nome": "Crème caramel",
+      "descrizione": "Budino all'uovo con caramello",
+      "prezzo": 5,
+      "allergeni": [
+        "latte",
+        "uova"
+      ],
+      "etichette": [
+        "vegetariano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-01",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Acqua naturale 75cl",
+      "descrizione": "Acqua minerale naturale in bottiglia di vetro",
+      "prezzo": 2.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-02",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Acqua frizzante 75cl",
+      "descrizione": "Acqua minerale frizzante in bottiglia di vetro",
+      "prezzo": 2.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-03",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Coca-Cola 33cl",
+      "descrizione": "In bottiglia di vetro",
+      "prezzo": 3.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-04",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Aranciata 33cl",
+      "descrizione": "In bottiglia di vetro",
+      "prezzo": 3.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-05",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Tè alla pesca 33cl",
+      "descrizione": "In bottiglia di vetro",
+      "prezzo": 3.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-06",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Sprite 33cl",
+      "descrizione": "In bottiglia di vetro",
+      "prezzo": 3.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-07",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Birra artigianale laziale 33cl",
+      "descrizione": "Birra chiara artigianale del Lazio",
+      "prezzo": 6.5,
+      "allergeni": [
+        "glutine"
+      ],
+      "etichette": [
+        "alcolico"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-08",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Cesanese del Piglio DOCG (bottiglia)",
+      "descrizione": "Vino rosso del Lazio, bottiglia da 75cl",
+      "prezzo": 26,
+      "allergeni": [
+        "solfiti"
+      ],
+      "etichette": [
+        "alcolico"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-09",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Limoncello",
+      "descrizione": "Liquore di limoni, servito ghiacciato",
+      "prezzo": 4,
+      "allergeni": [],
+      "etichette": [
+        "alcolico"
+      ],
+      "foto": null,
+      "disponibile": true
+    },
+    {
+      "codice": "BE-10",
+      "categoria": "bevande",
+      "reparto": "bar",
+      "nome": "Caffè espresso",
+      "descrizione": "Miscela arabica e robusta",
+      "prezzo": 1.5,
+      "allergeni": [],
+      "etichette": [
+        "vegano"
+      ],
+      "foto": null,
+      "disponibile": true
+    }
+  ]
+}

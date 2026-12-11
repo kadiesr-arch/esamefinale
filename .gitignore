@@ -1,0 +1,23 @@
+# Dipendenze e build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Variabili d'ambiente (contengono i PIN): mai su Git
+.env
+.env.*
+!.env.example
+
+# Log
+logs
+*.log
+npm-debug.log*
+
+# Editor e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.sw?
