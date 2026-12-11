@@ -81,6 +81,24 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Codice: `src/data/accesso.js` (unico punto da cambiare con Supabase), `src/context/SessioneStaff.jsx`,
     `src/hooks/useSessioneStaff.js`, `src/components/Tastierino.jsx`, `src/pages/staff/`.
 - **Da fare ora:** Step 2 · **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
+  **Requisiti già decisi con l'utente (11 dicembre 2026), piano approvato: manca solo il "procedi" per scrivere il codice.**
+  - **Pagine separate:** `/` Home, `/menu`, `/chi-siamo`, `/contatti`, più `/demo` ("Demo per l'esame" con i link di prova
+    di oggi: tablet tavolo 5, QR tavolo 5, asporto, area personale).
+  - **Home:** foto grande di una pizza del menu con velo scuro, titolo "Er Forno · Pizzeria e trattoria a Trastevere",
+    pulsanti "Ordina d'asporto" (→ `/asporto`) e "Guarda il menu" (→ `/menu`); sotto 3–4 piatti consigliati, orari,
+    "Dove siamo" e "Chiama per prenotare".
+  - **Menu pubblico:** stesse categorie e schede del menu d'ordine (foto, prezzo, allergeni) ma senza carrello; pulsante fisso
+    "Ordina d'asporto". Dati sempre da `src/data/menu.js`, niente duplicati.
+  - **Chi siamo / Contatti:** dati di fantasia verosimili in Trastevere (dichiarati come tali nel footer); al posto della mappa
+    incorporata un pulsante "Apri in Google Maps". Dati del locale in un unico file `src/config/locale.js`.
+  - **Prenotazioni:** solo "Chiama per prenotare" (link `tel:`), nessun modulo.
+  - **Navigazione:** in alto, pulsante ☰ su telefono e link in fila da tablet in su; restano gli interruttori tema/dislessia.
+    Footer con "Area personale" e "Demo per l'esame".
+  - **Lingua:** solo italiano (l'inglese arriva nello Step 4).
+  - **Non toccare:** schermata d'ordine, area personale, `FINALE/`.
+  - **Alla fine:** aggiornare questo file, skill `controlli`, agente `revisore`, un commit.
+- **Strumenti di Claude (in `.claude/`):** skill `controlli` ("lancia i controlli", prima di ogni commit) e agente `revisore`
+  (fine step, non modifica). Regole anti-conflitto nella sezione 5 di `CLAUDE.md`: partire da `main` aggiornato, una sessione alla volta.
 - **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
   - **Fatte tutte (40):** pizze `PZ-01…PZ-10`, antipasti `AN-01…AN-03`, primi `PR-01…PR-04`, secondi `SE-01…SE-03`, dolci `DO-01…DO-10`, bevande `BE-01…BE-10`, in `public/foto/` (WebP 1008×756) e collegate in `menu.json` (`"foto": "/foto/PZ-01.webp"`).
   - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
