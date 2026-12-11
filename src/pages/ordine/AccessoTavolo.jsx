@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import SchermataBenvenuto from '../../components/SchermataBenvenuto.jsx'
+import { ICONE_ORDINE } from '../../config/icone.js'
 import { codiceTavoloValido } from '../../data/demo.js'
 import './AccessoTavolo.css'
 
@@ -23,7 +24,7 @@ export default function AccessoTavolo({ numero, onEntra }) {
   }
 
   return (
-    <SchermataBenvenuto sottotitolo={`Tavolo ${numero}`} titolo={`Tavolo ${numero}`}>
+    <SchermataBenvenuto contesto={{ icona: ICONE_ORDINE.tavolo, titolo: `Tavolo ${numero}` }} titolo={`Tavolo ${numero}`}>
       <div className="accesso">
         <p className="accesso__aiuto">Inserisci il codice che ti ha dato il cameriere e il tuo nome: poi ordini dal telefono.</p>
 

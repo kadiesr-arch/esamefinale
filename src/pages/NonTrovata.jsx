@@ -13,6 +13,7 @@ export default function NonTrovata({ messaggio = 'Questo indirizzo non esiste o 
         <MessaggioStato
           tipo="errore"
           titolo="Pagina non trovata"
+          titoloPagina
           azione={<Link to="/" className="pulsante pulsante--primario">Torna alla home</Link>}
         >
           {messaggio}

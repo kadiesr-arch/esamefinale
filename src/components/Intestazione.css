@@ -25,7 +25,7 @@
   text-decoration: none;
 }
 
-.intestazione__marchio img {
+.intestazione__marchio .marchio {
   flex: none;
 }
 
@@ -50,6 +50,65 @@
   text-overflow: ellipsis;
 }
 
+.intestazione__sinistra {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+/* Riquadro del contesto (tavolo, asporto, ruolo): grande e leggibile da lontano */
+.intestazione__contesto {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: 2px var(--sp-3) 2px 2px;
+  border: 1px solid var(--c-accento);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie-2);
+}
+
+.intestazione__contesto img {
+  flex: none;
+}
+
+.intestazione__contesto-testi {
+  display: grid;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.intestazione__contesto strong {
+  font-family: var(--font-titoli);
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums;
+  color: var(--c-primario-testo);
+  white-space: nowrap;
+}
+
+.intestazione__contesto-testi span {
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--c-testo-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Telefono: con il riquadro del contesto la scritta "Er Forno" lascia il posto (resta il disco) */
+@media (max-width: 559px) {
+  .intestazione--con-contesto .intestazione__nomi {
+    display: none;
+  }
+}
+
+/* Telefoni molto stretti (320 px): conta di più il numero del tavolo del disco "ER" */
+@media (max-width: 359px) {
+  .intestazione--con-contesto .intestazione__marchio {
+    display: none;
+  }
+}
+
 .intestazione__azioni {
   display: flex;
   flex: none;
@@ -60,5 +119,13 @@
 @media (min-width: 768px) {
   .intestazione {
     padding-inline: var(--sp-4);
+  }
+
+  .intestazione__sinistra {
+    gap: var(--sp-4);
+  }
+
+  .intestazione__contesto strong {
+    font-size: 1.3rem;
   }
 }

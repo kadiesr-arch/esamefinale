@@ -9,10 +9,10 @@ import './SchermataBenvenuto.css'
  * e al centro una scheda crema con logo, "Benvenuto", titolo e filetto oro.
  * La foto è già sfocata nel file (src/assets/sfondi/), così il browser non deve farlo.
  */
-export default function SchermataBenvenuto({ sottotitolo, occhiello = 'Benvenuto', titolo, children }) {
+export default function SchermataBenvenuto({ sottotitolo, contesto, occhiello = 'Benvenuto', titolo, children }) {
   return (
     <div className="benvenuto">
-      <Intestazione sottotitolo={sottotitolo} />
+      <Intestazione sottotitolo={sottotitolo} contesto={contesto} />
       <main id="contenuto" className="benvenuto__sfondo">
         <div className="benvenuto__scheda">
           <img className="benvenuto__logo logo-chiaro" src={logo} alt="Er Forno, pizzeria e trattoria a Roma" width="132" height="132" />

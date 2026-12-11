@@ -89,11 +89,19 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Foto piccole:** per ogni foto c'è una copia da 480 px in `public/foto/480/` (circa 20 KB), usata dal browser sul telefono e nelle schede del menu.
   Dopo aver aggiunto o cambiato una foto: `python3 scripts/foto-piccole.py`.
 - **Prezzi, totali e tastierino del PIN** in Lato (numeri tutti alti); Playfair resta per titoli e nomi dei piatti. Pulsante lingua con la sigla "IT".
-- **Icone delle categorie (da fare, le crea l'utente con Nano Banana):** 6 illustrazioni nello stile del vecchio progetto
-  (`FINALE/stile/`): pizza, antipasti, primi, secondi, dolci, bevande. PNG o WebP **quadrate 256×256 con fondo trasparente**,
-  da mettere in `public/icone/` (`pizze.webp`, `antipasti.webp`, `primi.webp`, `secondi.webp`, `dolci.webp`, `bevande.webp`)
-  e collegare in `menu.json` aggiungendo a ogni categoria `"icona": "/icone/pizze.webp"`. Il codice è già pronto:
-  se il campo c'è usa l'illustrazione, altrimenti l'icona a linea.
+- **Icone delle categorie: fatte.** Illustrazioni create dall'utente con Nano Banana (un unico foglio con 6 icone),
+  ritagliate a cerchio con fondo trasparente, 256×256 WebP in `public/icone/` (`pizze`, `antipasti`, `primi`, `secondi`,
+  `dolci`, `bevande`) e collegate in `menu.json` con il campo `"icona"`. Senza quel campo si torna all'icona a linea.
+- **Icone dei ruoli: fatte.** 5 illustrazioni (Nano Banana) ritagliate come quelle delle categorie: `public/icone/ruolo-cassa|sala|pizza|cucina|bar.webp`,
+  collegate in `src/config/pin.js` (campo `icona`). Si vedono nel titolo della pagina del ruolo, accanto al ruolo nell'intestazione e nelle schede della Cassa.
+- **Icone dei tipi di ordine: fatte.** Tavolo, Asporto, Banco (`public/icone/ordine-*.webp`, elenco in `src/config/icone.js` → `ICONE_ORDINE`).
+  Oggi nell'intestazione della schermata d'ordine e nel riquadro del tavolo in basso; nello Step 3 servono nei conti della Cassa e del Bar.
+- **Intestazione:** accanto al logo c'è un riquadro grande con icona + "Tavolo 5" (sotto il nome del cliente o i coperti),
+  "Asporto" oppure il ruolo del personale (prop `contesto` di `Intestazione`). Su telefono sparisce la scritta "Er Forno"
+  (resta il disco ER); sotto i 360 px resta solo il riquadro.
+- **Logo piccolo dell'intestazione:** disco rosso vino con bordo crema, filo oro, "ER" crema in Playfair e nastrino tricolore
+  (`src/components/Marchio.jsx`, SVG dentro la pagina). Sostituisce il vecchio `marchio.svg` con l'alloro, poco leggibile a 40 px
+  (l'originale resta in `FINALE/`). Logo grande (medaglione) e favicon invariati.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).

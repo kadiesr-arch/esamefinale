@@ -30,14 +30,21 @@
 .pagina-ruolo__schede a {
   display: inline-flex;
   align-items: center;
+  gap: var(--sp-2);
   min-height: var(--tocco-min);
-  padding: 0 var(--sp-4);
+  padding: 0 var(--sp-3) 0 var(--sp-2);
   border: 1px solid transparent;
   border-radius: var(--r-m);
   color: var(--c-primario-testo);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.pagina-ruolo__schede img {
+  flex: none;
+  width: 28px;
+  height: 28px;
 }
 
 .pagina-ruolo__schede a:hover {
@@ -63,6 +70,11 @@
   align-items: center;
   gap: var(--sp-3);
   color: var(--c-primario-testo);
+}
+
+.pagina-ruolo__icona {
+  flex: none;
+  filter: drop-shadow(0 3px 6px rgb(60 30 20 / 0.18));
 }
 
 .pagina-ruolo__titolo h1 {

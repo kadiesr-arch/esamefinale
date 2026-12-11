@@ -1,4 +1,5 @@
-import { BellRing, ClipboardList, ReceiptText, ShoppingBag, SlidersHorizontal, Users } from 'lucide-react'
+import { BellRing, ClipboardList, ReceiptText, ShoppingBag, SlidersHorizontal } from 'lucide-react'
+import { ICONE_ORDINE } from '../config/icone.js'
 import { euro } from '../utils/formato.js'
 import './BarraAzioni.css'
 
@@ -41,7 +42,7 @@ export default function BarraAzioni({ alTavolo, tavolo, filtriAttivi, pezzi, tot
 
       {alTavolo && tavolo && (
         <div className="barra-azioni__tavolo">
-          <Users aria-hidden="true" size={20} strokeWidth={1.5} />
+          <img src={ICONE_ORDINE.tavolo} alt="" width="40" height="40" />
           <span>
             <strong>Tavolo {tavolo.numero}</strong>
             <span>{tavolo.coperti} coperti</span>

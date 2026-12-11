@@ -47,8 +47,9 @@
 
 .barra-categorie__illustrazione {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px; /* il cerchio dell'icona si appoggia al bordo arrotondato della voce */
   object-fit: contain;
 }
 
@@ -78,7 +79,7 @@
 }
 
 .barra-categorie__voce[aria-current='true'] .barra-categorie__conteggio {
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(0 0 0 / 0.28); /* più scuro del rosso: testo crema leggibile anche nel tema scuro */
   color: var(--c-su-primario);
 }
 
@@ -121,6 +122,7 @@
   .barra-categorie__illustrazione {
     width: 44px;
     height: 44px;
+    margin-left: 0;
     filter: drop-shadow(0 2px 3px rgb(60 30 20 / 0.18));
   }
 

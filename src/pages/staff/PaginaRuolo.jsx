@@ -1,7 +1,7 @@
 // Pagina provvisoria di ogni ruolo del personale (Step 2).
 // Le schermate vere (comande, mappa tavoli, cassa) arrivano nello Step 3.
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ChefHat, CookingPot, Hourglass, LogOut, Martini, Pizza, Wallet } from 'lucide-react'
+import { Hourglass, LogOut } from 'lucide-react'
 import Intestazione from '../../components/Intestazione.jsx'
 import { RUOLI_STAFF } from '../../config/pin.js'
 import { useSessioneStaff } from '../../hooks/useSessioneStaff.js'
@@ -11,23 +11,18 @@ import './PaginaRuolo.css'
 
 const INFO = {
   cassa: {
-    Icona: Wallet,
     cosa: ['Conti aperti di tavoli, asporto e banco', 'Sconti in € o %, omaggi e annulli', 'Divisione alla romana, contanti e carta con resto', 'Report e chiusura di fine giornata'],
   },
   sala: {
-    Icona: ChefHat,
     cosa: ['Mappa dei tavoli a forma di pizza', 'Aprire un tavolo con coperti e codice', 'Confermare gli ordini e mandarli ai reparti', 'Avvisi: chiamate del cliente e piatti pronti'],
   },
   pizza: {
-    Icona: Pizza,
     cosa: ['Comande delle pizze, a colonne per stato', 'Avviso sonoro a ogni nuova comanda', 'Segnare un piatto come esaurito'],
   },
   cucina: {
-    Icona: CookingPot,
     cosa: ['Comande di antipasti, primi e secondi, a colonne per stato', 'Avviso sonoro a ogni nuova comanda', 'Segnare un piatto come esaurito'],
   },
   bar: {
-    Icona: Martini,
     cosa: ['Comande di bevande e dolci', 'Conto "banco" per chi consuma senza sedersi', 'Segnare un prodotto come esaurito'],
   },
 }
@@ -42,12 +37,12 @@ export default function PaginaRuolo() {
   if (!ruolo) return <Navigate to="/staff" replace />
   if (!puoAprire(ruolo, pagina.id)) return <Navigate to={`/staff/${ruolo.id}`} replace />
 
-  const { Icona, cosa } = INFO[pagina.id]
-  const sottotitolo = ruolo.id === pagina.id ? pagina.nome : `${pagina.nome} · vista da ${ruolo.nome}`
+  const { cosa } = INFO[pagina.id]
 
   return (
     <>
-      <Intestazione sottotitolo={sottotitolo} linkHome={false}>
+      {/* In alto: chi è entrato (la pagina aperta si vede dal titolo e, per la Cassa, dalle schede) */}
+      <Intestazione contesto={{ icona: ruolo.icona, titolo: ruolo.nome }} linkHome={false}>
         <button type="button" className="pulsante pagina-ruolo__esci" onClick={esci}>
           <LogOut aria-hidden="true" size={18} strokeWidth={1.8} />
           <span>Esci</span>
@@ -61,6 +56,7 @@ export default function PaginaRuolo() {
             {RUOLI_STAFF.map((r) => (
               <li key={r.id}>
                 <Link to={`/staff/${r.id}`} aria-current={r.id === pagina.id ? 'page' : undefined}>
+                  <img src={r.icona} alt="" width="28" height="28" />
                   {r.nome}
                 </Link>
               </li>
@@ -71,7 +67,7 @@ export default function PaginaRuolo() {
 
       <main id="contenuto" className="pagina-ruolo">
         <div className="pagina-ruolo__titolo">
-          <Icona aria-hidden="true" size={40} strokeWidth={1.4} />
+          <img className="pagina-ruolo__icona" src={pagina.icona} alt="" width="88" height="88" />
           <h1>{pagina.nome}</h1>
         </div>
 
