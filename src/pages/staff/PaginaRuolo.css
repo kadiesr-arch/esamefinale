@@ -1,0 +1,111 @@
+/* Su telefono "Esci" mostra solo l'icona (il nome resta per i lettori di schermo) */
+.pagina-ruolo__esci {
+  padding-inline: var(--sp-3);
+}
+
+.pagina-ruolo__esci span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Schede dei ruoli (solo per la Cassa) */
+.pagina-ruolo__schede {
+  border-bottom: 1px solid var(--c-bordo);
+  background: var(--c-sfondo);
+}
+
+.pagina-ruolo__schede ul {
+  display: flex;
+  gap: var(--sp-1);
+  overflow-x: auto;
+  padding: var(--sp-2) var(--sp-3);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.pagina-ruolo__schede a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tocco-min);
+  padding: 0 var(--sp-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-m);
+  color: var(--c-primario-testo);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pagina-ruolo__schede a:hover {
+  border-color: var(--c-bordo);
+}
+
+.pagina-ruolo__schede a[aria-current='page'] {
+  border-color: var(--c-primario);
+  background: var(--c-superficie);
+  box-shadow: inset 0 -3px 0 var(--c-primario);
+}
+
+.pagina-ruolo {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+}
+
+.pagina-ruolo__titolo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--c-primario-testo);
+}
+
+.pagina-ruolo__titolo h1 {
+  color: var(--c-primario-testo);
+}
+
+.pagina-ruolo__arrivo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px dashed var(--c-accento);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+  font-weight: 700;
+}
+
+.pagina-ruolo__arrivo svg {
+  flex: none;
+  color: var(--c-accento-testo);
+}
+
+.pagina-ruolo h2 {
+  margin-bottom: var(--sp-2);
+  font-size: 1.25rem;
+}
+
+.pagina-ruolo__elenco {
+  display: grid;
+  gap: var(--sp-2);
+  padding-left: 1.2em;
+}
+
+.pagina-ruolo__elenco li::marker {
+  color: var(--c-accento-testo);
+}
+
+@media (min-width: 560px) {
+  .pagina-ruolo__esci span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}

@@ -1,0 +1,37 @@
+.accesso {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+  text-align: center;
+}
+
+.accesso p {
+  text-align: center;
+}
+
+.accesso__modulo {
+  display: grid;
+  gap: var(--sp-4);
+  width: 100%;
+  margin-top: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-1);
+  text-align: left;
+}
+
+.accesso__modulo p {
+  text-align: left;
+}
+
+.accesso__codice {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-align: center;
+}

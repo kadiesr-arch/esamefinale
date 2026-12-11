@@ -74,6 +74,10 @@
   /* Area minima per i tocchi (pollice) */
   --tocco-min: 44px;
 
+  /* Altezze delle barre fisse */
+  --alt-intestazione: 60px;
+  --alt-barra-azioni: 68px;
+
   color-scheme: light;
 }
 

@@ -53,22 +53,38 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 ## Roadmap
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
-2. **Mockup mobile-first** — struttura comune, schermata d'ordine, login PIN, sito pubblico.
+2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito pubblico.
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
-4. **Rifinitura** — 40 foto, stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
+4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
 ## Stato attuale e prossimi passi (per riprendere in una nuova chat)
 
-- **Fatto:** Step 1 (setup), sul branch `claude/inspiring-lamport-8xgxs1`. La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.
-- **Da fare ora:** Step 2, il mockup mobile-first con dati finti:
-  - struttura comune: intestazione con disco "ER" + ruolo + interruttori, categorie a sinistra (fila scorrevole su telefono), barra azioni in basso;
-  - schermata d'ordine cliente;
-  - login con PIN (tastierino, come il vecchio progetto);
-  - sito pubblico (Home, Menu, Chi siamo, Contatti).
-- **Nell'intestazione** il medaglione è troppo dettagliato a 40px: usare il disco "ER" con la corona (`FINALE/er-forno-logo-favicon/logo/marchio.svg`, da ottimizzare e copiare in `src/assets/logo/`).
-- **Foto dei piatti:** l'utente le genera con un generatore di immagini AI in un'altra chat. Quando arrivano vanno ritagliate tutte uguali (4:3), convertite in WebP, rinominate con il codice del piatto (`PZ-01.webp`…) e collegate al campo `foto` di `src/data/menu.json`. Fino ad allora usare segnaposto. All'esame va dichiarato che sono generate con l'AI.
+- **Fatto:** Step 1 (setup) e **Step 2 · pezzo 1**: struttura comune e schermata d'ordine con dati finti.
+  - Indirizzi: `/` (home provvisoria con i link di prova), `/tablet/:numero` (tablet fisso, si ordina subito),
+    `/tavolo/:numero` (QR: codice di 4 cifre + nome; nel mockup va bene qualsiasi codice), `/asporto`. Tavoli da 1 a 20; altrimenti pagina "non trovata".
+  - Componenti comuni in `src/components/`: Intestazione (disco "ER" + sottotitolo + interruttori), BarraCategorie
+    (fila scorrevole su telefono, colonna da 768px), SchedaPiatto, FotoPiatto, BarraAzioni, Pannello (`<dialog>`), Quantita, MessaggioStato, Avviso.
+  - Schermata d'ordine in `src/pages/ordine/`: scheda piatto con allergeni e note, filtri (dieta, escludi, senza allergeni),
+    carrello, "I miei ordini" con lo stato dei giri, preconto con coperto, lingua (inglese "in arrivo").
+    Stati gestiti: caricamento (scheletro), vuoto (nessun piatto coi filtri, ordine vuoto), errore (menu non caricato, con Riprova).
+  - Dati: il menu si legge solo da `src/data/menu.js`; i dati finti del mockup sono in `src/data/demo.js`.
+    Il carrello e gli ordini inviati vivono solo nella pagina (ricaricando si perdono): nello Step 3 passano all'archivio sincronizzato.
+- **Fatto anche Step 2 · pezzo 2**: accesso del personale.
+  - `/staff`: tastierino del PIN (anche da tastiera del computer); alla 4ª cifra controlla da solo.
+    PIN sbagliato → pallini che "scuotono" e tentativi rimasti; dopo 5 errori il tastierino si blocca per 30 secondi.
+    Se nel `.env` manca qualche PIN compare un avviso.
+  - `/staff/:ruolo` (cassa, sala, pizza, cucina, bar): pagina segnaposto con "in arrivo nello Step 3" e l'elenco di cosa farà.
+    Senza PIN si torna a `/staff`; ogni ruolo apre solo la sua pagina, la **Cassa (superuser)** le apre tutte con le schede in alto.
+  - Sessione in `sessionStorage` (`erforno:staff`): resta ricaricando, finisce chiudendo la scheda o con "Esci".
+  - Codice: `src/data/accesso.js` (unico punto da cambiare con Supabase), `src/context/SessioneStaff.jsx`,
+    `src/hooks/useSessioneStaff.js`, `src/components/Tastierino.jsx`, `src/pages/staff/`.
+- **Da fare ora:** Step 2 · **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
+- **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
   - **Fatte tutte (40):** pizze `PZ-01…PZ-10`, antipasti `AN-01…AN-03`, primi `PR-01…PR-04`, secondi `SE-01…SE-03`, dolci `DO-01…DO-10`, bevande `BE-01…BE-10`, in `public/foto/` (WebP 1008×756) e collegate in `menu.json` (`"foto": "/foto/PZ-01.webp"`).
   - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
   - **Basi:** antipasti e secondi usano la stessa foto base dei primi; i dolci una variante con piatto vuoto, tazzina e chicchi di caffè sullo sfondo; le bevande un bancone bar moderno in marmo chiaro, inquadratura ravvicinata, con etichetta "Er Forno" (logo + nome) su ogni bottiglia e sulla tazzina del caffè. Foto delle bevande ritagliate strette sulla bevanda.
   - **Menu:** BE-03 rinominata "Cola 33cl" e BE-06 "Gassosa al limone 33cl" (niente marchi di altri, come nelle foto).
 - **Allergeni** in `menu.json`: stime da verificare.
+- **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
+  ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
+- La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.

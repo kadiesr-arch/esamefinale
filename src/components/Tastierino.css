@@ -1,0 +1,43 @@
+.tastierino {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+  width: min(100%, 300px);
+}
+
+.tastierino__tasto {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  color: var(--c-testo);
+  font-family: var(--font-titoli);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  box-shadow: var(--ombra-1);
+  transition: background-color 0.1s ease, transform 0.1s ease;
+}
+
+.tastierino__tasto:hover:not(:disabled) {
+  border-color: var(--c-accento);
+}
+
+.tastierino__tasto:active:not(:disabled) {
+  background: var(--c-superficie-2);
+  transform: scale(0.96);
+}
+
+.tastierino__tasto:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.tastierino__tasto--cancella {
+  border-color: transparent;
+  background: transparent;
+  color: var(--c-primario-testo);
+  box-shadow: none;
+}

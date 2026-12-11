@@ -1,0 +1,45 @@
+.avviso-zona {
+  position: fixed;
+  right: var(--sp-3);
+  bottom: calc(var(--alt-barra-azioni) + var(--sp-3) + env(safe-area-inset-bottom));
+  left: var(--sp-3);
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.avviso {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 28rem;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--bruno-900);
+  color: var(--crema-100);
+  font-weight: 700;
+  box-shadow: var(--ombra-2);
+  animation: avviso-entra 0.2s ease-out;
+}
+
+.avviso svg {
+  flex: none;
+  color: var(--oro-500);
+}
+
+[data-tema='scuro'] .avviso {
+  background: var(--crema-200);
+  color: var(--bruno-900);
+}
+
+[data-tema='scuro'] .avviso svg {
+  color: var(--vino-700);
+}
+
+@keyframes avviso-entra {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}

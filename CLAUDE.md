@@ -17,7 +17,7 @@
 ## 3. Stack e struttura del progetto
 - **React 19 + Vite**, JavaScript (niente TypeScript). Router: `react-router-dom`. Icone: `lucide-react` (linea sottile). Font: `@fontsource` (Playfair Display, Lato, Atkinson Hyperlegible) ospitati nel progetto.
 - **Solo frontend** per la consegna: dati in `localStorage`, sincronizzati tra schede del browser. Tenere l'accesso ai dati in un unico modulo (`src/data/`) per poter passare a **Supabase** in seguito senza riscrivere l'interfaccia.
-- Cartelle: `src/components/`, `src/pages/`, `src/hooks/`, `src/context/`, `src/data/` (incluso `menu.json`), `src/config/`, `src/styles/`, `src/assets/`. File statici (favicon, manifest) in `public/`.
+- Cartelle: `src/components/`, `src/pages/`, `src/hooks/`, `src/context/`, `src/data/` (incluso `menu.json`), `src/config/`, `src/styles/`, `src/assets/`, `src/utils/` (formattazione prezzi e testi). File statici (favicon, manifest) in `public/`.
 - Stile: CSS puro con variabili in `src/styles/tokens.css` (niente librerie CSS). Un file `.css` accanto a ogni componente.
 - **PIN del personale solo da variabili d'ambiente** (`VITE_PIN_*` in `.env`, escluso da Git; modello in `.env.example`; istruzioni in `ISTRUZIONI-PIN.md`). Nessun PIN o chiave nel codice.
 - Comandi: `npm install`, `npm run dev` (o `npm run dev:rete` per provare da tablet/telefono in Wi-Fi), `npm run build`, `npm run lint`.

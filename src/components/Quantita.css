@@ -1,0 +1,33 @@
+.quantita {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie);
+}
+
+.quantita button {
+  display: grid;
+  place-items: center;
+  width: var(--tocco-min);
+  height: var(--tocco-min);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-primario-testo);
+}
+
+.quantita button:hover:not(:disabled) {
+  background: var(--c-superficie-2);
+}
+
+.quantita button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.quantita output {
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: center;
+}
