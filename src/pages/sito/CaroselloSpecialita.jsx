@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import './CaroselloSpecialita.css'
 
@@ -12,7 +12,14 @@ function distanza(i, posizione, totale) {
   return k
 }
 
-const riduciMovimento = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+// "Riduci movimento": segue l'impostazione anche se cambia con la pagina aperta
+const QUERY_MOVIMENTO = '(prefers-reduced-motion: reduce)'
+const leggiMovimento = () => window.matchMedia?.(QUERY_MOVIMENTO).matches ?? false
+const ascoltaMovimento = (avvisa) => {
+  const mq = window.matchMedia?.(QUERY_MOVIMENTO)
+  mq?.addEventListener('change', avvisa)
+  return () => mq?.removeEventListener('change', avvisa)
+}
 
 /**
  * Carosello a ruota 3D: la scheda centrale è dritta, le laterali inclinate.
@@ -25,7 +32,7 @@ export default function CaroselloSpecialita({ piatti }) {
   const [inPausa, setInPausa] = useState(false) // pausa scelta dall'utente
   const [sospeso, setSospeso] = useState(false) // mouse sopra, dito o focus dentro
   const [visibile, setVisibile] = useState(false)
-  const [fermo] = useState(riduciMovimento)
+  const fermo = useSyncExternalStore(ascoltaMovimento, leggiMovimento, () => false)
   const radice = useRef(null)
   const schede = useRef([])
   const pos = useRef(0) // posizione continua della ruota (in schede)
@@ -51,7 +58,7 @@ export default function CaroselloSpecialita({ piatti }) {
     const oss = new IntersectionObserver(([v]) => setVisibile(v.isIntersecting), { threshold: 0.2 })
     oss.observe(el)
     return () => oss.disconnect()
-  }, [])
+  }, [fermo]) // si riaggancia quando la ruota ricompare
 
   // Movimento continuo: un fotogramma alla volta, senza ridisegnare React
   const automatico = !inPausa && !sospeso
