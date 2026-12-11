@@ -1,4 +1,8 @@
-# CLAUDE.md — Er Forno · Sito + gestionale pizzeria
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# Er Forno · Sito + gestionale pizzeria
 
 ## 1. Regola di comportamento e blocco
 - Prima di proporre codice o creare file su un nuovo modulo o funzionalità, fai sempre le domande necessarie per chiarire i requisiti (flussi, ruoli, stati, dati).
@@ -20,7 +24,8 @@
 - Cartelle: `src/components/`, `src/pages/`, `src/hooks/`, `src/context/`, `src/data/` (incluso `menu.json`), `src/config/`, `src/styles/`, `src/assets/`. File statici (favicon, manifest) in `public/`.
 - Stile: CSS puro con variabili in `src/styles/tokens.css` (niente librerie CSS). Un file `.css` accanto a ogni componente.
 - **PIN del personale solo da variabili d'ambiente** (`VITE_PIN_*` in `.env`, escluso da Git; modello in `.env.example`; istruzioni in `ISTRUZIONI-PIN.md`). Nessun PIN o chiave nel codice.
-- Comandi: `npm install`, `npm run dev` (o `npm run dev:rete` per provare da tablet/telefono in Wi-Fi), `npm run build`, `npm run lint`.
+- Comandi: `npm install`, `npm run dev` (o `npm run dev:rete` per provare da tablet/telefono in Wi-Fi), `npm run build`, `npm run preview`, `npm run lint` (è **oxlint**, non ESLint; regole in `.oxlintrc.json`). Non ci sono test automatici: si verifica con build, lint e prova nel browser.
+- Dopo aver cambiato `.env` va riavviato `npm run dev` (Vite legge le variabili solo all'avvio).
 
 ## 4. Vincoli UI/UX e accessibilità
 - **Mobile-first:** progetta partendo da 375px fino a tablet e desktop; i controlli principali devono essere raggiungibili con il pollice e avere aree cliccabili di almeno 44px (`--tocco-min`).
@@ -28,3 +33,13 @@
 - **Dark mode:** attributo `data-tema="scuro"` su `<html>`, salvato in `localStorage` (`erforno:tema`). Niente bianco o nero puro; contrasto verificato (testi ≥ 4.5:1). Per testi e icone colorati usa `--c-primario-testo`, non `--c-primario`.
 - **Lettura facilitata / dislessia:** classe `.dyslexia-mode` su `<html>`, salvata in `localStorage` (`erforno:dislessia`): font Atkinson Hyperlegible, interlinea 1.8, spaziatura lettere 0.05em, testi a sinistra, sfondo avorio in tema chiaro.
 - **Accessibilità base:** `aria-label` sui pulsanti con sola icona (inclusi gli switch, con `aria-pressed`), `alt` descrittivi sulle immagini, `focus` visibile da tastiera, stati di caricamento, elenco vuoto ed errore.
+
+## 5. Architettura (cose che richiedono di leggere più file)
+- **Nomi in italiano** per file, componenti, funzioni, variabili CSS e chiavi (`useTema`, `ruoloDaPin`, `--c-sfondo`, `--tocco-min`…): mantieni la convenzione.
+- **Stato attuale:** finito lo Step 1. `src/App.jsx` è solo una pagina di prova del setup; nello Step 2 diventa il router. Lo stato della roadmap e i prossimi passi sono in fondo a `PROMPT.md`: aggiornalo quando chiudi uno step.
+- **Tema e dislessia** sono applicati in due punti che devono restare allineati: lo script inline in `index.html` (applica `data-tema`/`.dyslexia-mode` prima del primo disegno, evita il lampo chiaro) e `src/hooks/usePreferenze.js` (`useTema`, `useDislessia`, chiavi `erforno:tema` / `erforno:dislessia`). Se cambi chiavi o valori, cambiali in entrambi. `useTema` aggiorna anche `<meta name="theme-color">`.
+- **Token CSS** (`src/styles/tokens.css`): palette grezza (`--vino-*`, `--oro-*`, `--crema-*`, `--bruno-*`) → token semantici `--c-*` che i componenti devono usare; le sovrascritture stanno in `[data-tema='scuro']` e `.dyslexia-mode`. Colori degli stati comanda: `--c-inviata`, `--c-preparazione`, `--c-pronta`, `--c-servita` (+ `-bg`). Font e reset in `main.jsx` e `src/styles/base.css`.
+- **`src/data/menu.json`**: `locale`, `coperto`, `valuta`, `reparti` (pizza/cucina/bar), `allergeni` (14 UE), `categorie` (ognuna con il suo `reparto`) e `piatti`. Ogni piatto ha `codice` univoco (`PZ-01`, `BE-02`…), `categoria`, `reparto`, `prezzo`, `allergeni`, `etichette`, `foto` (per ora `null`; le foto saranno `<codice>.webp` 4:3) e `disponibile` (falso = esaurito, nascosto ai clienti). Il reparto decide su quale schermo arriva la comanda.
+- **PIN:** `src/config/pin.js` espone `RUOLI_STAFF` (cassa, sala, pizza, cucina, bar), `ruoloDaPin(pin)` e `ruoliSenzaPin()`, letti da `import.meta.env.VITE_PIN_*`.
+- Ordini, tavoli e conti non esistono ancora: andranno nel modulo unico `src/data/` (localStorage + sincronizzazione tra schede), come indicato nella sezione 3.
+- `FINALE/` contiene il vecchio progetto e materiale di riferimento (logo, `marchio.svg`, menu originale, stile): non fa parte della build.
