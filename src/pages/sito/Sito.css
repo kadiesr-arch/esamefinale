@@ -5,22 +5,6 @@
 /* I colori scuri del sito ora sono quelli comuni del tema scuro in tokens.css. */
 
 .sito {
-  --c-sfondo: var(--sito-notte);
-  --c-superficie: var(--sito-notte-2);
-  --c-superficie-2: var(--sito-notte-3);
-  --c-bordo: var(--sito-bordo);
-  --c-testo: var(--sito-crema-testo);
-  --c-testo-2: var(--sito-sabbia);
-  --c-primario: var(--sito-vino);
-  --c-primario-hover: var(--sito-vino-hover);
-  --c-su-primario: var(--sito-crema-chiaro);
-  --c-primario-testo: var(--sito-oro-chiaro); /* link e dettagli in oro */
-  --c-accento: var(--oro-500);
-  --c-accento-testo: var(--sito-oro-hover);
-  --c-focus: var(--sito-focus);
-}
-
-.sito {
   overflow-x: clip; /* le animazioni laterali non fanno scorrere la pagina di lato */
   min-height: 100dvh;
   background: var(--c-sfondo);
