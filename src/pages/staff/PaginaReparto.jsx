@@ -9,6 +9,7 @@ import { useAdesso } from '../../hooks/useAdesso.js'
 import { useArchivio } from '../../hooks/useArchivio.js'
 import { useMenu } from '../../hooks/useMenu.js'
 import { useSuono } from '../../hooks/useSuono.js'
+import ContiBanco from './ContiBanco.jsx'
 import SchedaComanda from './SchedaComanda.jsx'
 import './PaginaReparto.css'
 
@@ -69,6 +70,8 @@ export default function PaginaReparto({ reparto }) {
           Piatti esauriti{numeroEsauriti > 0 && ` (${numeroEsauriti})`}
         </button>
       </div>
+
+      {reparto === 'bar' && <ContiBanco archivio={archivio} menu={menu} adesso={adesso} />}
 
       <div className="reparto__colonne">
         {COLONNE.map((col) => {

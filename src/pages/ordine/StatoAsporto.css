@@ -1,0 +1,91 @@
+/* Pagina di stato dell'ordine d'asporto */
+.stato-asporto {
+  display: grid;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.stato-asporto__passi,
+.stato-asporto__riepilogo {
+  justify-self: stretch;
+  text-align: left;
+}
+
+.stato-asporto__numero {
+  font-size: 1.25rem;
+}
+
+.stato-asporto__numero strong {
+  font-family: var(--font-testo); /* numeri in Lato */
+  font-size: 2rem;
+  color: var(--c-primario-testo);
+}
+
+.stato-asporto__ritiro strong {
+  font-size: 1.25rem;
+}
+
+.stato-asporto__passi {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tocco-min);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  color: var(--c-testo-2);
+}
+
+.passo__segno {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.passo--fatto {
+  color: var(--c-testo);
+}
+
+.passo--attuale {
+  border-width: 2px;
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+.stato-asporto__riepilogo {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+}
+
+.stato-asporto__totale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .passo--attuale .passo__segno {
+    animation: passo-pulsa 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes passo-pulsa {
+  50% { transform: scale(1.12); }
+}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import Pannello from '../../components/Pannello.jsx'
 import { NOMI_STATI, statoGiro } from '../../data/ordini.js'
@@ -37,6 +38,11 @@ export default function PannelloOrdini({ aperto, onChiudi, giri, comande }) {
                     </li>
                   ))}
                 </ul>
+                {giro.asporto && (
+                  <Link className="pulsante pulsante--largo" to={`/asporto/ordine/${giro.id}`}>
+                    Ordine {giro.asporto.numero}: vedi lo stato
+                  </Link>
+                )}
               </li>
             )
           })}

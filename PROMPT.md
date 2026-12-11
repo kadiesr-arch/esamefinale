@@ -56,7 +56,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
 2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito vetrina ✅
-3. **Logica e dati** (pezzo 1 ✅ · pezzo 2 ✅) — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
+3. **Logica e dati** (pezzo 1 ✅ · pezzo 2 ✅ · pezzo 3 ✅) — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
 ## Stato attuale e prossimi passi (per riprendere in una nuova chat)
@@ -103,7 +103,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
     copertina vino e oro, indice, per ogni categoria una pagina con foto grande + pagine con i piatti (miniatura, puntini, prezzo);
     18 pagine, capitoli, frecce e tasti ← →. C'è anche la vista **Elenco** (accessibile; scelta in automatico con "riduci movimento").
 - **Step 3 · ordine dei pezzi (deciso con l'utente):** 1) archivio + Sala conferma + reparti ✅ · 2) mappa tavoli a pizza (apri tavolo con coperti e codice veri) ✅ ·
-  3) asporto (nome, telefono, pagamento) e banco bar · 4) Cassa e report. Poi: prenotazioni del sito alla Sala (elenco del giorno, "arrivati")
+  3) asporto (nome, telefono, pagamento) e banco bar ✅ · 4) Cassa e report. Poi: prenotazioni del sito alla Sala (elenco del giorno, "arrivati")
   e forse la pagina "Demo per l'esame" nel footer (costa poco: chiedere conferma alla fine del pezzo 4).
 - **Fatto Step 3 · pezzo 1: ordini veri tra le schede.**
   - Archivio condiviso in `src/data/archivio.js` (`localStorage`, chiave `erforno:archivio`, sincronizzato tra le schede con l'evento
@@ -132,6 +132,18 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
     il QR mostra "Il tavolo non è ancora aperto" con il link al menu del sito. Il QR accetta solo il codice vero;
     se la Sala libera e riapre il tavolo, chi era agganciato deve rimettere il codice nuovo.
   - Cassa ancora segnaposto (pezzo 4).
+- **Fatto Step 3 · pezzo 3: asporto e banco bar** (11/12).
+  - **Asporto:** "Conferma l'ordine" apre il modulo `PannelloAsporto`: nome e telefono obbligatori, email facoltativa,
+    orario di ritiro ogni 15 min (almeno 20 min da adesso, negli orari di `locale.json`; se oggi è finito propone il primo giorno aperto,
+    `orariRitiro` in `src/utils/orari.js`), pagamento **al ritiro** oppure **online simulato** (finta carta, nessun dato salvato).
+  - Il giro d'asporto ha il campo `asporto: { numero 'A-001' (riparte ogni giorno), telefono, email, ritiro, pagamento, pagato }`;
+    le comande copiano `numero`, `ritiro`, `pagato` e le schede dei reparti/Sala mostrano "Ritiro 20:00 · Pagato / Da pagare".
+  - Dopo l'invio: pagina **`/asporto/ordine/:id`** (`StatoAsporto.jsx`) con numero, orario, indirizzo e passi
+    Ricevuto → In preparazione → Pronto da ritirare → Ritirato, aggiornati da soli. Da "I miei ordini" c'è il link alla pagina.
+  - **Banco bar** (`src/data/banco.js`, campo `banco` dell'archivio; `ContiBanco.jsx` in cima alla pagina Bar):
+    "+ Conto banco" con nome facoltativo → bevande e dolci con + / − → "Chiudi e manda alla Cassa" (stato `da-incassare`, si può riaprire).
+    Stati: `aperto` → `da-incassare` → `pagato` (lo fa la Cassa nel pezzo 4).
+  - Corretto `Pannello.jsx`: passando da una finestra all'altra (carrello → modulo) la nuova non si richiude più.
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
   Quella sessione aveva anche realizzato il suo sito (stile crema): l'utente ha visto le anteprime affiancate e ha confermato

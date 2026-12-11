@@ -70,3 +70,30 @@ export function orariPrenotabili(fasce, intervallo = 30, margine = 60) {
   }
   return risultato
 }
+
+/**
+ * Orari di ritiro dell'asporto: ogni `intervallo` minuti, da `anticipo` minuti da adesso
+ * fino alla chiusura. Se oggi non c'è più posto, si passa al primo giorno aperto.
+ * Restituisce { quando: 'oggi' | 'domani' | 'sabato'…, data: Date (mezzanotte), orari: ['19:15', …] }
+ * oppure null se il locale non apre mai.
+ */
+// Limite: le fasce che passano la mezzanotte (es. 19:00–01:00) non sono gestite; usare "24:00".
+export function orariRitiro(orari, adesso = new Date(), intervallo = 15, anticipo = 20) {
+  for (let i = 0; i <= 7; i++) {
+    const giorno = new Date(adesso)
+    giorno.setHours(0, 0, 0, 0)
+    giorno.setDate(giorno.getDate() + i)
+    const minimo = i === 0 ? adesso.getHours() * 60 + adesso.getMinutes() + anticipo : 0
+    const elenco = []
+    for (const [a, c] of orari[chiaveGiorno(giorno)] ?? []) {
+      // il primo ritiro arriva almeno `anticipo` minuti dopo l'apertura (e da adesso)
+      const primo = Math.ceil((minuti(a) + anticipo) / intervallo) * intervallo // orari tondi: :00, :15, :30, :45
+      for (let m = primo; m <= minuti(c) - intervallo; m += intervallo) if (m >= minimo) elenco.push(orario(m))
+    }
+    if (elenco.length > 0) {
+      const quando = i === 0 ? 'oggi' : i === 1 ? 'domani' : GIORNI[(giorno.getDay() + 6) % 7][1].toLowerCase()
+      return { quando, data: giorno, orari: elenco }
+    }
+  }
+  return null
+}
