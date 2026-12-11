@@ -33,6 +33,9 @@ function creaComande(giro) {
     tipo: giro.tipo,
     tavolo: giro.tavolo,
     cliente: giro.cliente,
+    numero: giro.asporto?.numero ?? null,
+    ritiro: giro.asporto?.ritiro ?? null,
+    pagato: giro.asporto?.pagato ?? null,
     creata: new Date().toISOString(),
     stato: 'inviata',
     righe,
@@ -45,8 +48,9 @@ function creaComande(giro) {
  * Restituisce l'id del giro, oppure null se non è stato possibile salvarlo
  * (anche se il tavolo nel frattempo è stato liberato).
  */
-export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null, righe }) {
-  const apertura = tipo === 'tavolo' ? leggiArchivio().tavoli[tavolo] : null
+export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null, asporto = null, righe }) {
+  const archivio = leggiArchivio()
+  const apertura = tipo === 'tavolo' ? archivio.tavoli[tavolo] : null
   if (tipo === 'tavolo' && !apertura) return null
   const giro = {
     id: nuovoId(),
@@ -59,6 +63,8 @@ export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null
     confermato: tipo === 'asporto', // l'asporto non passa dalla Sala
     annullato: false,
     chiuso: false, // vero quando la Sala libera il tavolo (poi: quando la Cassa chiude il conto)
+    // Solo asporto: { numero: 'A-012', telefono, email, ritiro (data ISO), pagamento: 'online' | 'ritiro', pagato }
+    asporto: tipo === 'asporto' ? { ...asporto, numero: numeroAsporto(archivio) } : null,
     righe: righe.map((r) => ({ ...r, id: nuovoId() })),
   }
   const salvato = aggiornaArchivio((a) => ({
@@ -67,6 +73,27 @@ export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null
     comande: giro.confermato ? [...a.comande, ...creaComande(giro)] : a.comande,
   }))
   return salvato ? giro.id : null
+}
+
+/** Prossimo numero d'asporto della giornata: A-001, A-002… (riparte ogni giorno). */
+function numeroAsporto(archivio) {
+  const oggi = new Date().toDateString()
+  const diOggi = archivio.giri.filter((g) => g.tipo === 'asporto' && new Date(g.creato).toDateString() === oggi)
+  return `A-${String(diOggi.length + 1).padStart(3, '0')}`
+}
+
+/** Stato di un ordine d'asporto visto dal cliente. */
+export const NOMI_STATI_ASPORTO = {
+  inviata: 'Ricevuto',
+  preparazione: 'In preparazione',
+  pronta: 'Pronto da ritirare',
+  servita: 'Ritirato',
+  annullato: 'Annullato',
+}
+
+/** Un giro qualsiasi dal suo id (null se non c'è). */
+export function trovaGiro(archivio, id) {
+  return archivio.giri.find((g) => g.id === id) ?? null
 }
 
 /** La Sala conferma un giro: parte una comanda per ogni reparto. */

@@ -1,5 +1,5 @@
 import { ICONE_ORDINE } from '../../config/icone.js'
-import { etichettaOrdine, minutiFa, ora } from '../../utils/formato.js'
+import { etichettaOrdine, minutiFa, ora, oraRitiro } from '../../utils/formato.js'
 import './SchedaComanda.css'
 
 /**
@@ -18,6 +18,12 @@ export default function SchedaComanda({ ordine, adesso, nuova = false, children 
           <time dateTime={data}>{ora(data)}</time>
           <span> · {minutiFa(data, adesso)}</span>
         </p>
+        {ordine.tipo === 'asporto' && ordine.ritiro && (
+          <p className="comanda__ritiro">
+            Ritiro <strong>{oraRitiro(ordine.ritiro)}</strong>
+            {ordine.pagato != null && <span className={`stato ${ordine.pagato ? 'stato--pronta' : 'stato--preparazione'}`}>{ordine.pagato ? 'Pagato' : 'Da pagare'}</span>}
+          </p>
+        )}
       </header>
       <ul className="comanda__righe">
         {ordine.righe.map((r) => (

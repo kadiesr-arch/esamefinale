@@ -23,8 +23,15 @@ export function minutiFa(dataIso, adesso = Date.now()) {
   return minuti === 0 ? 'adesso' : `${minuti} min fa`
 }
 
-/** Chi ha ordinato: "Tavolo 5 · Marco" oppure "Asporto · Giulia". */
-export function etichettaOrdine({ tipo, tavolo, cliente }) {
-  const dove = tipo === 'asporto' ? 'Asporto' : `Tavolo ${tavolo}`
+/** Chi ha ordinato: "Tavolo 5 · Marco" oppure "Asporto A-012 · Giulia". */
+export function etichettaOrdine({ tipo, tavolo, cliente, numero }) {
+  const dove = tipo === 'asporto' ? `Asporto${numero ? ` ${numero}` : ''}` : `Tavolo ${tavolo}`
   return cliente ? `${dove} · ${cliente}` : dove
+}
+
+/** Orario di ritiro: "20:15" se è oggi, altrimenti "sab 12/12 20:15". */
+export function oraRitiro(dataIso, adesso = new Date()) {
+  const d = new Date(dataIso)
+  if (d.toDateString() === new Date(adesso).toDateString()) return ora(dataIso)
+  return `${d.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit' })} ${ora(dataIso)}`
 }

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import Avviso from '../../components/Avviso.jsx'
 import BarraAzioni from '../../components/BarraAzioni.jsx'
 import BarraCategorie from '../../components/BarraCategorie.jsx'
@@ -19,6 +19,7 @@ import { useMenu } from '../../hooks/useMenu.js'
 import NonTrovata from '../NonTrovata.jsx'
 import AccessoTavolo from './AccessoTavolo.jsx'
 import DettaglioPiatto from './DettaglioPiatto.jsx'
+import PannelloAsporto from './PannelloAsporto.jsx'
 import PannelloCarrello from './PannelloCarrello.jsx'
 import PannelloFiltri from './PannelloFiltri.jsx'
 import PannelloLingua from './PannelloLingua.jsx'
@@ -84,6 +85,7 @@ function Ordine({ contesto, tavolo, cliente }) {
   const bloccato = alTavolo && !tavolo.aperto
   const { fase, menu, riprova } = useMenu()
   const archivio = useArchivio()
+  const vaiA = useNavigate()
   // Il carrello del tavolo vale per un'apertura sola: i nuovi clienti partono da vuoto
   const carrello = useCarrello(menu, alTavolo ? `tavolo-${tavolo.numero}-${tavolo.apertura ?? 'chiuso'}` : 'asporto')
   // Chi ordina d'asporto da questa scheda: serve a ritrovare i suoi ordini
@@ -138,22 +140,32 @@ function Ordine({ contesto, tavolo, cliente }) {
     mostraAvviso(`${quantita} × ${piatto.nome} nell’ordine`)
   }
 
-  function inviaOrdine() {
+  /** Invia il carrello. Per l'asporto `datiAsporto` arriva dal modulo di ritiro. Restituisce true se è partito. */
+  function inviaOrdine(datiAsporto = null) {
     if (bloccato) {
       mostraAvviso('Tavolo non ancora aperto: chiedi al personale')
-      return
+      return false
+    }
+    // L'asporto prima chiede nome, telefono, orario e pagamento
+    if (!alTavolo && !datiAsporto) {
+      setPannello('asporto')
+      return false
     }
     // Un piatto può essere finito mentre il cliente sceglieva
     const finiti = carrello.righe.filter((r) => archivio.esauriti.includes(r.codice) || r.piatto.disponibile === false)
     if (finiti.length > 0) {
       mostraAvviso(`${finiti[0].piatto.nome} è appena finito: toglilo dall’ordine`)
-      return
+      setPannello('carrello')
+      return false
     }
     const inviato = inviaGiro({
       tipo: alTavolo ? 'tavolo' : 'asporto',
       tavolo: alTavolo ? tavolo.numero : null,
-      cliente,
+      cliente: alTavolo ? cliente : datiAsporto.nome,
       sessione: alTavolo ? null : sessioneAsporto,
+      asporto: alTavolo
+        ? null
+        : { telefono: datiAsporto.telefono, email: datiAsporto.email, ritiro: datiAsporto.ritiro, pagamento: datiAsporto.pagamento, pagato: datiAsporto.pagato },
       righe: carrello.righe.map((r) => ({
         codice: r.codice,
         nome: r.piatto.nome,
@@ -166,12 +178,14 @@ function Ordine({ contesto, tavolo, cliente }) {
     if (!inviato) {
       mostraAvviso(alTavolo && !tavoloAperto(archivio, tavolo.numero)
         ? 'Il tavolo è stato chiuso: chiedi al personale'
-        : 'Ordine non inviato: riprova o chiama il cameriere')
-      return
+        : alTavolo ? 'Ordine non inviato: riprova o chiama il cameriere' : 'Ordine non inviato: riprova')
+      return false
     }
     carrello.svuota()
     setPannello(null)
-    mostraAvviso(alTavolo ? 'Ordine inviato: il cameriere lo conferma a breve' : 'Ordine ricevuto, grazie!')
+    if (alTavolo) mostraAvviso('Ordine inviato: il cameriere lo conferma a breve')
+    else vaiA(`/asporto/ordine/${inviato}`) // pagina con numero, orario e stato in diretta
+    return true
   }
 
   function azione(id) {
@@ -292,8 +306,11 @@ function Ordine({ contesto, tavolo, cliente }) {
             onChiudi={chiudiPannello}
             carrello={carrello}
             alTavolo={alTavolo}
-            onInvia={inviaOrdine}
+            onInvia={() => inviaOrdine()}
           />
+          {!alTavolo && (
+            <PannelloAsporto aperto={pannello === 'asporto'} onChiudi={chiudiPannello} totale={carrello.totale} onConferma={inviaOrdine} />
+          )}
           <PannelloOrdini aperto={pannello === 'ordini'} onChiudi={chiudiPannello} giri={giri} comande={archivio.comande} />
           {alTavolo && tavolo.aperto && (
             <PannelloPreconto

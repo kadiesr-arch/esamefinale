@@ -11,8 +11,12 @@ import './Pannello.css'
 export default function Pannello({ aperto, onChiudi, titolo, children, piede }) {
   const rif = useRef(null)
   const idTitolo = useId()
+  // Ultimo valore di `aperto`: se la finestra si chiude perché la pagina ne apre un'altra
+  // (es. dal carrello al modulo d'asporto), non va richiamato onChiudi
+  const apertoOra = useRef(aperto)
 
   useEffect(() => {
+    apertoOra.current = aperto // l'evento "close" del browser arriva dopo questo effetto
     const dialogo = rif.current
     if (!dialogo) return
     if (aperto && !dialogo.open) dialogo.showModal()
@@ -25,7 +29,7 @@ export default function Pannello({ aperto, onChiudi, titolo, children, piede }) 
   }
 
   return (
-    <dialog ref={rif} className="pannello" aria-labelledby={idTitolo} onClose={onChiudi} onClick={clicSfondo}>
+    <dialog ref={rif} className="pannello" aria-labelledby={idTitolo} onClose={() => apertoOra.current && onChiudi()} onClick={clicSfondo}>
       <div className="pannello__scatola">
         <div className="pannello__testa">
           <h2 id={idTitolo}>{titolo}</h2>

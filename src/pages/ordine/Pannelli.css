@@ -259,3 +259,34 @@
   padding-block: var(--sp-2);
   border-bottom: 1px dashed var(--c-bordo);
 }
+
+/* Modulo dell'asporto */
+.modulo-asporto {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.modulo-asporto fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modulo-asporto legend {
+  margin-bottom: var(--sp-2);
+  font-weight: 700;
+}
+
+.modulo-asporto__carta {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px dashed var(--c-accento);
+  border-radius: var(--r-m);
+}
+
+.modulo-asporto__riga {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}

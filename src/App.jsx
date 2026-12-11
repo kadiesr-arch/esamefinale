@@ -17,6 +17,7 @@ const Contatti = lazy(() => import('./pages/sito/Contatti.jsx'))
 const Prenota = lazy(() => import('./pages/sito/Prenota.jsx'))
 // Ordini dei clienti (e-commerce)
 const PaginaOrdine = lazy(() => import('./pages/ordine/PaginaOrdine.jsx'))
+const StatoAsporto = lazy(() => import('./pages/ordine/StatoAsporto.jsx'))
 // Gestionale del personale
 const AccessoPersonale = lazy(() => import('./pages/staff/AccessoPersonale.jsx'))
 const PaginaRuolo = lazy(() => import('./pages/staff/PaginaRuolo.jsx'))
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/tablet/:numero" element={<PaginaOrdine key="tablet" contesto="tablet" />} />
         <Route path="/tavolo/:numero" element={<PaginaOrdine key="tavolo" contesto="tavolo" />} />
         <Route path="/asporto" element={<PaginaOrdine key="asporto" contesto="asporto" />} />
+        <Route path="/asporto/ordine/:id" element={<StatoAsporto />} />
 
         {/* Gestionale: PIN, poi la pagina del proprio ruolo */}
         <Route path="/staff" element={<AccessoPersonale />} />
