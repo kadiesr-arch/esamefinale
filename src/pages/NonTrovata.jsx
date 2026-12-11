@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Footer from '../components/Footer.jsx'
 import Intestazione from '../components/Intestazione.jsx'
 import MessaggioStato from '../components/MessaggioStato.jsx'
 import './PaginaSemplice.css'
@@ -17,6 +18,7 @@ export default function NonTrovata({ messaggio = 'Questo indirizzo non esiste o 
           {messaggio}
         </MessaggioStato>
       </main>
+      <Footer />
     </>
   )
 }

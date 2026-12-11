@@ -4,6 +4,7 @@ import { Languages } from 'lucide-react'
 import Avviso from '../../components/Avviso.jsx'
 import BarraAzioni from '../../components/BarraAzioni.jsx'
 import BarraCategorie from '../../components/BarraCategorie.jsx'
+import Footer from '../../components/Footer.jsx'
 import Intestazione from '../../components/Intestazione.jsx'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import SchedaPiatto from '../../components/SchedaPiatto.jsx'
@@ -164,6 +165,8 @@ function Ordine({ contesto, tavolo, cliente }) {
           </main>
         </div>
       )}
+
+      {fase === 'pronto' && <Footer />}
 
       <BarraAzioni
         alTavolo={alTavolo}

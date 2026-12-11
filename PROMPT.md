@@ -55,7 +55,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
 2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN · sito pubblico.
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
-4. **Rifinitura** — 40 foto, stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
+4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
 ## Stato attuale e prossimi passi (per riprendere in una nuova chat)
 
@@ -71,10 +71,11 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
     Il carrello e gli ordini inviati vivono solo nella pagina (ricaricando si perdono): nello Step 3 passano all'archivio sincronizzato.
 - **Da fare ora:** Step 2 · **pezzo 2**, login con PIN (tastierino) + pagine segnaposto per Cassa, Sala, Pizzeria, Cucina, Bar
   ("in arrivo nello Step 3"). Poi **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
-- **Foto dei piatti:** l'utente le genera con un generatore di immagini AI in un'altra chat. Quando arrivano vanno ritagliate
-  tutte uguali (4:3), convertite in WebP, messe in `public/foto/` con il codice del piatto (`PZ-01.webp`…) e collegate in
-  `src/data/menu.json` con `"foto": "/foto/PZ-01.webp"`. Fino ad allora lo spazio della foto resta vuoto (tinta unita).
-  All'esame va dichiarato che sono generate con l'AI.
+- **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
+  - **Fatte tutte (40):** pizze `PZ-01…PZ-10`, antipasti `AN-01…AN-03`, primi `PR-01…PR-04`, secondi `SE-01…SE-03`, dolci `DO-01…DO-10`, bevande `BE-01…BE-10`, in `public/foto/` (WebP 1008×756) e collegate in `menu.json` (`"foto": "/foto/PZ-01.webp"`).
+  - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
+  - **Basi:** antipasti e secondi usano la stessa foto base dei primi; i dolci una variante con piatto vuoto, tazzina e chicchi di caffè sullo sfondo; le bevande un bancone bar moderno in marmo chiaro, inquadratura ravvicinata, con etichetta "Er Forno" (logo + nome) su ogni bottiglia e sulla tazzina del caffè. Foto delle bevande ritagliate strette sulla bevanda.
+  - **Menu:** BE-03 rinominata "Cola 33cl" e BE-06 "Gassosa al limone 33cl" (niente marchi di altri, come nelle foto).
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).

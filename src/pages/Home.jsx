@@ -1,6 +1,7 @@
 // Home provvisoria (Step 2, pezzo 1): il sito pubblico vero arriva nel pezzo 3.
 // Per ora serve a raggiungere comodamente le schermate d'ordine da provare.
 import { Link } from 'react-router-dom'
+import Footer from '../components/Footer.jsx'
 import Intestazione from '../components/Intestazione.jsx'
 import logo from '../assets/logo/logo-er-forno.svg'
 import logoScuro from '../assets/logo/logo-er-forno-scuro.svg'
@@ -34,6 +35,7 @@ export default function Home() {
           ))}
         </ul>
       </main>
+      <Footer />
     </>
   )
 }

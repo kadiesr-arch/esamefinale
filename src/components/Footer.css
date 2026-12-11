@@ -1,0 +1,18 @@
+.footer {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-5) var(--sp-4);
+  border-top: 1px solid var(--c-bordo);
+  background: var(--c-superficie);
+  color: var(--c-testo-2);
+  font-size: 0.875rem;
+}
+
+.footer-locale strong {
+  font-family: var(--font-titoli);
+  color: var(--c-primario-testo);
+}
+
+.footer-nota {
+  font-style: italic;
+}

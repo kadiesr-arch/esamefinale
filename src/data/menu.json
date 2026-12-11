@@ -81,7 +81,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-01.webp",
       "disponibile": true
     },
     {
@@ -98,7 +98,7 @@
         "vegetariano",
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-02.webp",
       "disponibile": true
     },
     {
@@ -114,7 +114,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-03.webp",
       "disponibile": true
     },
     {
@@ -131,7 +131,7 @@
       "etichette": [
         "piccante"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-04.webp",
       "disponibile": true
     },
     {
@@ -147,7 +147,7 @@
         "pesce"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-05.webp",
       "disponibile": true
     },
     {
@@ -163,7 +163,7 @@
         "pesce"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-06.webp",
       "disponibile": true
     },
     {
@@ -180,7 +180,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-07.webp",
       "disponibile": true
     },
     {
@@ -196,7 +196,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-08.webp",
       "disponibile": true
     },
     {
@@ -213,7 +213,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-09.webp",
       "disponibile": true
     },
     {
@@ -228,7 +228,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-10.webp",
       "disponibile": true
     },
     {
@@ -245,7 +245,7 @@
         "sedano"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/AN-01.webp",
       "disponibile": true
     },
     {
@@ -261,7 +261,7 @@
         "pesce"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/AN-02.webp",
       "disponibile": true
     },
     {
@@ -276,7 +276,7 @@
         "vegetariano",
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/AN-03.webp",
       "disponibile": true
     },
     {
@@ -292,7 +292,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PR-01.webp",
       "disponibile": true
     },
     {
@@ -309,7 +309,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PR-02.webp",
       "disponibile": true
     },
     {
@@ -324,7 +324,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PR-03.webp",
       "disponibile": true
     },
     {
@@ -339,7 +339,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PR-04.webp",
       "disponibile": true
     },
     {
@@ -355,7 +355,7 @@
         "solfiti"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/SE-01.webp",
       "disponibile": true
     },
     {
@@ -370,7 +370,7 @@
         "solfiti"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/SE-02.webp",
       "disponibile": true
     },
     {
@@ -386,7 +386,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/SE-03.webp",
       "disponibile": true
     },
     {
@@ -404,7 +404,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-01.webp",
       "disponibile": true
     },
     {
@@ -422,7 +422,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-02.webp",
       "disponibile": true
     },
     {
@@ -440,7 +440,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-03.webp",
       "disponibile": true
     },
     {
@@ -454,7 +454,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/DO-04.webp",
       "disponibile": true
     },
     {
@@ -473,7 +473,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-05.webp",
       "disponibile": true
     },
     {
@@ -491,7 +491,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-06.webp",
       "disponibile": true
     },
     {
@@ -507,7 +507,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-07.webp",
       "disponibile": true
     },
     {
@@ -525,7 +525,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-08.webp",
       "disponibile": true
     },
     {
@@ -542,7 +542,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-09.webp",
       "disponibile": true
     },
     {
@@ -559,7 +559,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/DO-10.webp",
       "disponibile": true
     },
     {
@@ -573,7 +573,7 @@
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-01.webp",
       "disponibile": true
     },
     {
@@ -587,21 +587,21 @@
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-02.webp",
       "disponibile": true
     },
     {
       "codice": "BE-03",
       "categoria": "bevande",
       "reparto": "bar",
-      "nome": "Coca-Cola 33cl",
+      "nome": "Cola 33cl",
       "descrizione": "In bottiglia di vetro",
       "prezzo": 3.5,
       "allergeni": [],
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-03.webp",
       "disponibile": true
     },
     {
@@ -615,7 +615,7 @@
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-04.webp",
       "disponibile": true
     },
     {
@@ -629,21 +629,21 @@
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-05.webp",
       "disponibile": true
     },
     {
       "codice": "BE-06",
       "categoria": "bevande",
       "reparto": "bar",
-      "nome": "Sprite 33cl",
+      "nome": "Gassosa al limone 33cl",
       "descrizione": "In bottiglia di vetro",
       "prezzo": 3.5,
       "allergeni": [],
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-06.webp",
       "disponibile": true
     },
     {
@@ -659,7 +659,7 @@
       "etichette": [
         "alcolico"
       ],
-      "foto": null,
+      "foto": "/foto/BE-07.webp",
       "disponibile": true
     },
     {
@@ -675,7 +675,7 @@
       "etichette": [
         "alcolico"
       ],
-      "foto": null,
+      "foto": "/foto/BE-08.webp",
       "disponibile": true
     },
     {
@@ -689,7 +689,7 @@
       "etichette": [
         "alcolico"
       ],
-      "foto": null,
+      "foto": "/foto/BE-09.webp",
       "disponibile": true
     },
     {
@@ -703,7 +703,7 @@
       "etichette": [
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/BE-10.webp",
       "disponibile": true
     }
   ]
