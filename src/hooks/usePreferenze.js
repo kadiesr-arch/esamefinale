@@ -32,7 +32,7 @@ export function useTema() {
 
   useEffect(() => {
     document.documentElement.dataset.tema = tema
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'scuro' ? '#1E1614' : '#7A1414')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'scuro' ? '#1C1C1E' : '#7A1414')
     scrivi(CHIAVE_TEMA, tema)
   }, [tema])
 

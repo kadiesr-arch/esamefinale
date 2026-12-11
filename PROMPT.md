@@ -44,6 +44,7 @@ Vincoli: mobile-first, dark mode con persistenza, switch lettura facilitata/disl
 **Stile**
 - Layout: categorie a sinistra con icone a linea sottile, piatti a destra in schede con foto a tutta larghezza, in alto logo + ruolo + opzioni, in basso barra azioni (Filtra, Cameriere, I miei ordini, Lingua, Tavolo, Preconto, Ordine). Su telefono le categorie diventano una fila scorrevole.
 - Niente tovaglia a quadri: sfondo crema tinta unita. Rosso vino, oro, crema. Playfair Display per i titoli.
+- Tema scuro: **grigio antracite** neutro (sfondo `#1C1C1E`, schede `#262628`), non più bruno; rosso vino e oro restano come accenti.
 - Foto: una per ogni piatto, prese da Unsplash/Pexels (e/o fornite) e uniformate con stesso taglio e filtro caldo.
 - Logo: il medaglione (ottimizzato + variante con bordo oro per il tema scuro). Favicon: corona grande dal 32px in su, versione disegnata a mano a 16px.
 
