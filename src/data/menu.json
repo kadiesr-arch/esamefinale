@@ -81,7 +81,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-01.webp",
       "disponibile": true
     },
     {
@@ -98,7 +98,7 @@
         "vegetariano",
         "vegano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-02.webp",
       "disponibile": true
     },
     {
@@ -114,7 +114,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-03.webp",
       "disponibile": true
     },
     {
@@ -131,7 +131,7 @@
       "etichette": [
         "piccante"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-04.webp",
       "disponibile": true
     },
     {
@@ -147,7 +147,7 @@
         "pesce"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-05.webp",
       "disponibile": true
     },
     {
@@ -163,7 +163,7 @@
         "pesce"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-06.webp",
       "disponibile": true
     },
     {
@@ -180,7 +180,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-07.webp",
       "disponibile": true
     },
     {
@@ -196,7 +196,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-08.webp",
       "disponibile": true
     },
     {
@@ -213,7 +213,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PZ-09.webp",
       "disponibile": true
     },
     {
@@ -228,7 +228,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PZ-10.webp",
       "disponibile": true
     },
     {
@@ -292,7 +292,7 @@
         "uova"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PR-01.webp",
       "disponibile": true
     },
     {
@@ -309,7 +309,7 @@
       "etichette": [
         "vegetariano"
       ],
-      "foto": null,
+      "foto": "/foto/PR-02.webp",
       "disponibile": true
     },
     {
@@ -324,7 +324,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PR-03.webp",
       "disponibile": true
     },
     {
@@ -339,7 +339,7 @@
         "latte"
       ],
       "etichette": [],
-      "foto": null,
+      "foto": "/foto/PR-04.webp",
       "disponibile": true
     },
     {

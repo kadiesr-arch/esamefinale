@@ -67,4 +67,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - sito pubblico (Home, Menu, Chi siamo, Contatti).
 - **Nell'intestazione** il medaglione è troppo dettagliato a 40px: usare il disco "ER" con la corona (`FINALE/er-forno-logo-favicon/logo/marchio.svg`, da ottimizzare e copiare in `src/assets/logo/`).
 - **Foto dei piatti:** l'utente le genera con un generatore di immagini AI in un'altra chat. Quando arrivano vanno ritagliate tutte uguali (4:3), convertite in WebP, rinominate con il codice del piatto (`PZ-01.webp`…) e collegate al campo `foto` di `src/data/menu.json`. Fino ad allora usare segnaposto. All'esame va dichiarato che sono generate con l'AI.
+  - **Fatte (14):** pizze `PZ-01…PZ-10` e primi `PR-01…PR-04`, in `public/foto/` (WebP 1008×756) e collegate in `menu.json` (`"foto": "/foto/PZ-01.webp"`).
+  - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
+  - **Mancano:** antipasti, secondi, dolci, bevande (26).
 - **Allergeni** in `menu.json`: stime da verificare.
