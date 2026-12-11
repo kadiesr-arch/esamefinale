@@ -4,6 +4,12 @@
   gap: var(--sp-6);
 }
 
+/* Pulsante del suono, in alto a destra */
+.sala__comandi {
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* Su telefono le sezioni sono una sotto l'altra; da tablet affiancate */
 .sala {
   display: grid;

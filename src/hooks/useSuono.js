@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 // Avviso sonoro per le nuove comande. I browser lasciano suonare una pagina
-// solo dopo un tocco: per questo c'è il pulsante "Attiva suono".
+// solo dopo un tocco: per questo c’è un pulsante per attivarlo (reparti e Sala).
 // Il suono è creato dal browser (Web Audio), niente file audio.
 
 export function useSuono() {

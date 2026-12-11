@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import { BellRing, Receipt } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { BellRing, Receipt, Volume2, VolumeX } from 'lucide-react'
 import { annullaGiro, avanzaComanda, chiudiChiamata, confermaGiro } from '../../data/ordini.js'
 import { useAdesso } from '../../hooks/useAdesso.js'
 import { useArchivio } from '../../hooks/useArchivio.js'
+import { useSuono } from '../../hooks/useSuono.js'
 import { etichettaOrdine, minutiFa } from '../../utils/formato.js'
 import MappaTavoli from './MappaTavoli.jsx'
 import SchedaComanda from './SchedaComanda.jsx'
@@ -22,8 +23,29 @@ export default function PaginaSala() {
   const daConfermare = archivio.giri.filter((g) => g.tipo === 'tavolo' && !g.confermato && !g.annullato && !g.chiuso)
   const pronte = archivio.comande.filter((c) => c.stato === 'pronta')
 
+  // Suono quando arriva qualcosa di nuovo: una chiamata, un ordine da confermare o un piatto pronto
+  const { attivo: suonoAttivo, cambia: cambiaSuono, suona } = useSuono()
+  const giaVisti = useRef(null)
+  const avvisi = [...chiamate, ...daConfermare, ...pronte].map((x) => x.id).join(',')
+  useEffect(() => {
+    const ids = avvisi ? avvisi.split(',') : []
+    if (giaVisti.current && ids.some((id) => !giaVisti.current.has(id)) && suonoAttivo) suona()
+    giaVisti.current = new Set([...(giaVisti.current ?? []), ...ids])
+  }, [avvisi, suonoAttivo, suona])
+
   return (
     <div className="sala-pagina">
+      <div className="sala__comandi">
+        <button
+          type="button"
+          className={`pulsante${suonoAttivo ? ' pulsante--primario' : ''}`}
+          aria-pressed={suonoAttivo}
+          onClick={cambiaSuono}
+        >
+          {suonoAttivo ? <Volume2 aria-hidden="true" size={20} /> : <VolumeX aria-hidden="true" size={20} />}
+          Suono avvisi
+        </button>
+      </div>
       <MappaTavoli archivio={archivio} />
       <div className="sala">
         <section className="sala__sezione" aria-live="polite" aria-labelledby="titolo-chiamate">

@@ -120,6 +120,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Pizze: **foto realistiche** fatte con Nano Banana dall'utente (impasto vuoto e Margherita ordinata), ritagliate a cerchio
     con fondo trasparente, 256×256 WebP: `public/icone/tavolo-libero.webp` e `tavolo-occupato.webp` (`ICONE_TAVOLO` in `src/config/icone.js`).
     Ferme; ruotano appena al passaggio del mouse (spento con "riduci movimento"). Numero grande in un bollino vino sul bordo.
+  - **Suono in Sala** (pulsante "Suono avvisi", stesso din-don dei reparti): suona per nuova chiamata, ordine da confermare o piatto pronto.
   - Tocco sul tavolo libero → coperti (1–20) → "Apri": nasce un **codice di 4 cifre a caso** (diverso da quelli già in uso).
     Tavolo aperto → codice grande, ora di apertura, ordini, coperti modificabili, "Libera il tavolo" (con seconda conferma).
   - **Liberare** chiude i giri del tavolo (`chiuso: true`) e le sue chiamate; le comande già ai reparti restano.
