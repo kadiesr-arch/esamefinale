@@ -1,6 +1,7 @@
 // Step 1 – pagina di prova del setup.
 // Serve solo a verificare token, font, switch e dati. Nello Step 2 diventa il router dell'app.
 import InterruttoriAccessibilita from './components/InterruttoriAccessibilita.jsx'
+import Footer from './components/Footer.jsx'
 import logo from './assets/logo/logo-er-forno.svg'
 import logoScuro from './assets/logo/logo-er-forno-scuro.svg'
 import menu from './data/menu.json'
@@ -95,6 +96,8 @@ export default function App() {
           )}
         </section>
       </main>
+
+      <Footer />
     </>
   )
 }
