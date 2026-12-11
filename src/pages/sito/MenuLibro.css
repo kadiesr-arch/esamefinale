@@ -1,0 +1,369 @@
+/* =========================================================
+   Menu da sfogliare: libro con pagine color carta
+   ========================================================= */
+
+.libro {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+}
+
+.libro__fonte {
+  display: none;
+}
+
+/* Indice delle categorie sopra il libro */
+.libro__capitoli {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--sp-1) var(--sp-2) var(--sp-2);
+  scrollbar-width: none;
+}
+
+.libro__capitoli button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding: 2px var(--sp-3) 2px 4px;
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie);
+  color: var(--c-testo);
+  font-weight: 700;
+}
+
+.libro__capitoli button:hover {
+  border-color: var(--c-accento);
+}
+
+.libro__capitoli button[aria-current='true'] {
+  border-color: var(--c-accento);
+  box-shadow: inset 0 0 0 1px var(--c-accento);
+  color: var(--c-accento-testo);
+}
+
+/* Il "palco" con la luce calda dietro il libro */
+.libro__palco {
+  width: 100%;
+  padding: var(--sp-4) var(--sp-2);
+  background: radial-gradient(ellipse at 50% 45%, rgb(201 162 58 / 0.16), transparent 65%);
+}
+
+.libro__palco {
+  scroll-margin-top: 76px; /* resta sotto l'intestazione */
+}
+
+/* Il libro occupa la larghezza disponibile ma non è mai più alto dello schermo:
+   pagine 460×640 (rapporto 1,39), due affiancate da 768 px in su */
+.libro__contenitore {
+  width: 100%;
+  max-width: min(1120px, calc((100svh - 230px) / 1.39 * 2));
+  margin-inline: auto;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
+}
+
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.libro__comandi {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.libro__comandi p {
+  min-width: 9em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.libro__freccia {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--c-accento);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-accento-testo);
+}
+
+.libro__freccia:hover:not(:disabled) {
+  background: var(--c-accento);
+  color: #2b1a17;
+}
+
+.libro__freccia:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.libro__aiuto {
+  color: var(--c-testo-2);
+  font-size: 0.85rem;
+  text-align: center !important;
+}
+
+/* ---------- Una pagina del libro ---------- */
+.foglio {
+  position: relative;
+  overflow: hidden;
+  /* carta: crema con una leggera sfumatura verso la piega */
+  background:
+    radial-gradient(ellipse at 30% 20%, rgb(255 252 244 / 0.9), transparent 70%),
+    linear-gradient(135deg, #f7eedd, #efe2c8);
+  color: #3a2620;
+  font-family: var(--font-testo);
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* Ombra della piega centrale (a destra sulle pagine pari, a sinistra sulle dispari) */
+.foglio::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(60 30 20 / 0.12), transparent 8%, transparent 92%, rgb(60 30 20 / 0.12));
+}
+
+/* Selettore più forte: nel tema scuro del sito i titoli sono crema, ma sulla carta restano rosso vino */
+.sito .foglio h2,
+[data-tema] .sito .foglio h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #5a0f0f;
+}
+
+.foglio__testo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  height: 100%;
+  padding: 9% 9% 12%;
+  font-size: clamp(11px, 1.55vmin, 15px);
+  line-height: 1.45;
+}
+
+.foglio__testo h2 {
+  font-size: 2.1em;
+}
+
+.foglio__occhiello {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a6a1f;
+}
+
+.foglio__occhiello span {
+  letter-spacing: 0.05em;
+}
+
+.foglio__indice {
+  display: grid;
+  gap: 0.5em;
+  margin-top: 0.6em;
+  padding: 0;
+  list-style: none;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25em;
+}
+
+.foglio__indice li,
+.foglio__riga {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.foglio__puntini {
+  flex: 1;
+  min-width: 1em;
+  border-bottom: 2px dotted rgb(90 15 15 / 0.35);
+  transform: translateY(-0.3em);
+}
+
+.foglio__nota {
+  margin-top: auto;
+  font-size: 0.85em;
+  color: #6e5a4e;
+}
+
+.foglio__piatti {
+  display: grid;
+  gap: 0.95em;
+  padding: 0;
+  list-style: none;
+}
+
+.foglio__piatti li {
+  display: grid;
+  grid-template-columns: 3.6em 1fr;
+  gap: 0.8em;
+  align-items: start;
+}
+
+.foglio__piatti img {
+  width: 3.6em;
+  height: 3.6em;
+  border: 2px solid #fffaf0;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(60 30 20 / 0.25);
+  object-fit: cover;
+}
+
+.foglio__nome {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #3a2620;
+}
+
+.foglio__prezzo {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #5a0f0f;
+  white-space: nowrap;
+}
+
+.foglio__ingredienti {
+  font-style: italic;
+  color: #5e4a40;
+}
+
+.foglio__etichette {
+  font-style: normal;
+  font-weight: 700;
+  color: #2f6b3a;
+}
+
+.foglio__codice {
+  font-size: 0.75em;
+  letter-spacing: 0.1em;
+  color: #8a6a1f;
+}
+
+.foglio__numero {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 12px;
+  color: #8a6a1f;
+}
+
+/* Pagina che apre una categoria: foto grande + titolo */
+.foglio__apertura {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.foglio__apertura > img {
+  width: 100%;
+  height: 58%;
+  object-fit: cover;
+}
+
+.foglio__apertura-testi {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: 0.4em;
+  padding: 0 8% 10%;
+  font-size: clamp(11px, 1.55vmin, 15px);
+  text-align: center;
+}
+
+.foglio__apertura-testi p {
+  font-style: italic;
+  color: #5e4a40;
+  text-align: center;
+}
+
+.foglio__icona {
+  width: 4.6em;
+  height: 4.6em;
+  margin-top: -3.4em;
+  filter: drop-shadow(0 4px 8px rgb(60 30 20 / 0.3));
+}
+
+.foglio__apertura-testi h2 {
+  font-size: 2.6em;
+}
+
+/* Copertina e quarta: rosso vino con oro */
+.foglio--copertina,
+.foglio--retro {
+  background:
+    radial-gradient(circle at 50% 35%, rgb(201 162 58 / 0.25), transparent 60%),
+    linear-gradient(135deg, #6e1212, #3f0909);
+  color: #f3e3c4;
+}
+
+.foglio__copertina {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6em;
+  height: 100%;
+  padding: 10%;
+  border: 2px solid rgb(201 162 58 / 0.7);
+  outline: 1px solid rgb(201 162 58 / 0.5);
+  outline-offset: -14px;
+  font-size: clamp(12px, 1.7vmin, 16px);
+  text-align: center;
+}
+
+.foglio__copertina img {
+  width: 11em;
+  height: auto;
+  filter: drop-shadow(0 8px 20px rgb(0 0 0 / 0.45));
+}
+
+.foglio__titolo-copertina {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.4em;
+  font-style: italic;
+  font-weight: 700;
+  color: #e2c579;
+}
+
+.foglio__sotto {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.8em;
+}
+
+.foglio__invito {
+  margin-top: 1.5em;
+  font-style: italic;
+  color: #e2c579;
+  animation: invito-pulsa 2s ease-in-out infinite;
+}
+
+.foglio__copertina--retro .foglio__nota {
+  margin-top: 2em;
+  color: #e9d6c3;
+}
+
+@keyframes invito-pulsa {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foglio__invito {
+    animation: none;
+  }
+}

@@ -12,6 +12,8 @@
 - Pizzeria e trattoria romana **"Er Forno"** (Trastevere). Sito pubblico + gestionale.
 - Ordini da **tablet al tavolo**, da **QR** sul telefono (cliente agganciato al tavolo con codice di 4 cifre dato dalla Sala) e da **asporto** (senza coperto).
 - L'interfaccia deve essere rapida da leggere in sala o al banco durante il servizio, senza fronzoli.
+- Tre parti nella stessa app, caricate a pezzi (`React.lazy` in `src/App.jsx`): **sito vetrina** (`src/pages/sito/`), **ordini dei clienti** (`src/pages/ordine/`), **gestionale del personale** (`src/pages/staff/`).
+- Dati del locale (indirizzo, orari, contatti, di fantasia) in `src/data/locale.json`.
 - Decisioni complete e flussi: vedi `PROMPT.md`.
 
 ## 3. Stack e struttura del progetto
@@ -25,6 +27,7 @@
 ## 4. Vincoli UI/UX e accessibilità
 - **Mobile-first:** progetta partendo da 375px fino a tablet e desktop; i controlli principali devono essere raggiungibili con il pollice e avere aree cliccabili di almeno 44px (`--tocco-min`).
 - **Stile:** professionale e realistico, non "cartone animato". Colori del logo (rosso vino `#7A1414`, oro `#C9A23A`, crema), titoli in Playfair Display, foto vere dei piatti uniformate (stesso taglio e filtro caldo), sfondo crema tinta unita.
+- **Sito vetrina con stile suo** (`src/pages/sito/`): "elegante scuro" (bruno-vino quasi nero, oro, crema), diverso dal gestionale, con tema separato (`erforno:tema-sito`, scuro all'inizio). Le animazioni rispettano sempre "riduci movimento".
 - **Dark mode:** attributo `data-tema="scuro"` su `<html>`, salvato in `localStorage` (`erforno:tema`). Niente bianco o nero puro; contrasto verificato (testi ≥ 4.5:1). Per testi e icone colorati usa `--c-primario-testo`, non `--c-primario`.
 - **Lettura facilitata / dislessia:** classe `.dyslexia-mode` su `<html>`, salvata in `localStorage` (`erforno:dislessia`): font Atkinson Hyperlegible, interlinea 1.8, spaziatura lettere 0.05em, testi a sinistra, sfondo avorio in tema chiaro.
 - **Accessibilità base:** `aria-label` sui pulsanti con sola icona (inclusi gli switch, con `aria-pressed`), `alt` descrittivi sulle immagini, `focus` visibile da tastiera, stati di caricamento, elenco vuoto ed errore.

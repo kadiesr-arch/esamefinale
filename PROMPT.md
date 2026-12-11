@@ -39,7 +39,7 @@ Vincoli: mobile-first, dark mode con persistenza, switch lettura facilitata/disl
 - Reparti: comande a colonne per stato, avviso sonoro per nuova comanda, segna piatto esaurito (sparisce dal menu clienti).
 - Cassa: sconto in € o %, omaggio, annulla riga, divisione alla romana, contanti/carta con resto, report e chiusura giornata.
 
-**Sito pubblico**: Home, Menu, Chi siamo, Contatti + ordine d'asporto dalla stessa schermata d'ordine.
+**Sito vetrina**: Home, Menu, Chi siamo, Galleria, Contatti, Prenota + ordine d'asporto dalla stessa schermata d'ordine.
 
 **Stile**
 - Layout: categorie a sinistra con icone a linea sottile, piatti a destra in schede con foto a tutta larghezza, in alto logo + ruolo + opzioni, in basso barra azioni (Filtra, Cameriere, I miei ordini, Lingua, Tavolo, Preconto, Ordine). Su telefono le categorie diventano una fila scorrevole.
@@ -55,7 +55,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 ## Roadmap
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
-2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito pubblico.
+2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito vetrina ✅
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
@@ -80,23 +80,31 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Sessione in `sessionStorage` (`erforno:staff`): resta ricaricando, finisce chiudendo la scheda o con "Esci".
   - Codice: `src/data/accesso.js` (unico punto da cambiare con Supabase), `src/context/SessioneStaff.jsx`,
     `src/hooks/useSessioneStaff.js`, `src/components/Tastierino.jsx`, `src/pages/staff/`.
-- **Da fare ora:** Step 2 · **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
-  **Requisiti già decisi con l'utente (11 dicembre 2026), piano approvato: manca solo il "procedi" per scrivere il codice.**
-  - **Pagine separate:** `/` Home, `/menu`, `/chi-siamo`, `/contatti`, più `/demo` ("Demo per l'esame" con i link di prova
-    di oggi: tablet tavolo 5, QR tavolo 5, asporto, area personale).
-  - **Home:** foto grande di una pizza del menu con velo scuro, titolo "Er Forno · Pizzeria e trattoria a Trastevere",
-    pulsanti "Ordina d'asporto" (→ `/asporto`) e "Guarda il menu" (→ `/menu`); sotto 3–4 piatti consigliati, orari,
-    "Dove siamo" e "Chiama per prenotare".
-  - **Menu pubblico:** stesse categorie e schede del menu d'ordine (foto, prezzo, allergeni) ma senza carrello; pulsante fisso
-    "Ordina d'asporto". Dati sempre da `src/data/menu.js`, niente duplicati.
-  - **Chi siamo / Contatti:** dati di fantasia verosimili in Trastevere (dichiarati come tali nel footer); al posto della mappa
-    incorporata un pulsante "Apri in Google Maps". Dati del locale in un unico file `src/config/locale.js`.
-  - **Prenotazioni:** solo "Chiama per prenotare" (link `tel:`), nessun modulo.
-  - **Navigazione:** in alto, pulsante ☰ su telefono e link in fila da tablet in su; restano gli interruttori tema/dislessia.
-    Footer con "Area personale" e "Demo per l'esame".
-  - **Lingua:** solo italiano (l'inglese arriva nello Step 4).
-  - **Non toccare:** schermata d'ordine, area personale, `FINALE/`.
-  - **Alla fine:** aggiornare questo file, skill `controlli`, agente `revisore`, un commit.
+- **Fatto anche Step 2 · pezzo 3: il sito vetrina** (stessa app del gestionale, caricato a pezzi con `React.lazy`).
+  - Pagine in `src/pages/sito/` con `LayoutSito` (intestazione con menu ☰ su telefono + `FooterSito`):
+    `/` Home (foto grande, aperto ora, Ordina d'asporto / Prenota, come vuoi mangiare, specialità, chi siamo, galleria, orari),
+    `/menu` (libro 3D da sfogliare oppure elenco), `/chi-siamo`, `/galleria` (43 foto, filtri, foto grande con ← →),
+    `/contatti` (orari con oggi evidenziato, aperto ora, indirizzo, telefono, email, link Google Maps, come arrivare),
+    `/prenota` (giorno, persone, orari prenotabili secondo gli orari del locale, nome, telefono, email, note; conferma simulata con codice).
+  - **Dati del locale di fantasia** in `src/data/locale.json` (indirizzo, telefono, email, orari, piatti in evidenza): l'utente li può
+    cambiare lì. Calcoli degli orari in `src/utils/orari.js`. Footer con nota "locale di fantasia" e foto AI/Pexels.
+  - Foto del locale (Pexels) in `public/sito/`: `home-forno` (Pexels 905847, **provvisoria**: l'utente la migliora con Nano Banana),
+    `chi-siamo-pizzaiolo` (Pexels 6605184), `sala` (Pexels 19965093), ognuna con versione `-piccola` per il telefono.
+  - Il personale entra dal link "Area personale" nel footer.
+  - **Stile del sito diverso dal gestionale (deciso l'11/12):** "elegante scuro" (bruno-vino quasi nero, oro, crema), ispirato
+    a pizzium.com (pizza enorme in apertura, pulsanti grandi impilati, sezioni divise foto|testo, mosaico di foto, footer a fascia
+    colorata con logo grande al centro). Il sito ha un **tema suo** (`erforno:tema-sito`, scuro all'inizio), separato da quello
+    del gestionale (`erforno:tema`): `useTema('sito')` e `<InterruttoriAccessibilita area="sito" />`.
+  - **Intestazione del sito:** logo al centro e voci ai lati (da 1100 px), trasparente sopra la foto della Home e piena scorrendo;
+    su telefono ☰ apre un menu a tutto schermo (`<dialog>`).
+  - **Animazioni:** comparsa allo scorrimento (`Rivela` + `useRivela`), foto della Home che si muove (`useParallasse`) con zoom lento,
+    nastro di parole che scorre, testi dell'apertura in sequenza. Tutte spente con "riduci movimento".
+  - **Menu da sfogliare in 3D** (`MenuLibro.jsx`, libreria **`page-flip`** MIT, ~12 KB compressi, caricata solo nella pagina Menu):
+    copertina vino e oro, indice, per ogni categoria una pagina con foto grande + pagine con i piatti (miniatura, puntini, prezzo);
+    18 pagine, capitoli, frecce e tasti ← →. C'è anche la vista **Elenco** (accessibile; scelta in automatico con "riduci movimento").
+- **Prossimo passo: Step 3**, logica e dati (archivio sincronizzato tra le schede, flussi d'ordine, reparti, mappa tavoli, cassa, prenotazioni alla Sala).
+- **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
+  quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
 - **Strumenti di Claude (in `.claude/`):** skill `controlli` ("lancia i controlli", prima di ogni commit) e agente `revisore`
   (fine step, non modifica). Regole anti-conflitto nella sezione 5 di `CLAUDE.md`: partire da `main` aggiornato, una sessione alla volta.
 - **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).

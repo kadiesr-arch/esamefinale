@@ -2,9 +2,12 @@ import { BookOpenText, Moon, Sun } from 'lucide-react'
 import { useDislessia, useTema } from '../hooks/usePreferenze.js'
 import './InterruttoriAccessibilita.css'
 
-/** I due switch richiesti: tema scuro e lettura facilitata. Vanno nell'intestazione. */
-export default function InterruttoriAccessibilita() {
-  const { tema, alterna: alternaTema } = useTema()
+/**
+ * I due switch richiesti: tema scuro e lettura facilitata. Vanno nell'intestazione.
+ * `area="sito"` per il sito vetrina, che ricorda il suo tema a parte.
+ */
+export default function InterruttoriAccessibilita({ area = 'gestionale' }) {
+  const { tema, alterna: alternaTema } = useTema(area)
   const { attiva: dislessia, alterna: alternaDislessia } = useDislessia()
   const scuro = tema === 'scuro'
 
