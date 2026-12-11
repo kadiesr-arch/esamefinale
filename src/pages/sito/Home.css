@@ -216,53 +216,6 @@
   font-size: 1.05rem;
 }
 
-/* ---------- Specialità ---------- */
-.specialita {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-3);
-  padding: 0;
-  list-style: none;
-}
-
-.specialita__voce {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--r-l);
-  aspect-ratio: 3 / 4;
-}
-
-.specialita__voce img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s ease;
-}
-
-.specialita__voce:hover img {
-  transform: scale(1.06);
-}
-
-.specialita__testi {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: var(--sp-6) var(--sp-3) var(--sp-3);
-  background: linear-gradient(transparent, rgb(20 8 6 / 0.92));
-  color: #fbf3e6;
-}
-
-.specialita__testi h3 {
-  font-size: 1.15rem;
-  color: #fbf3e6;
-}
-
-.specialita__testi p {
-  font-weight: 700;
-  color: #e2c579;
-}
-
 /* ---------- Come vuoi mangiare ---------- */
 .modi {
   display: grid;
@@ -365,10 +318,6 @@
   .apertura__azioni {
     grid-template-columns: repeat(3, auto);
     width: auto;
-  }
-
-  .specialita {
-    grid-template-columns: repeat(4, 1fr);
   }
 
   .modi {

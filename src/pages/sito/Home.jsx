@@ -7,7 +7,7 @@ import { ICONE_ORDINE } from '../../config/icone.js'
 import locale from '../../data/locale.js'
 import menu from '../../data/menu.json'
 import { useParallasse } from '../../hooks/useParallasse.js'
-import { euro } from '../../utils/formato.js'
+import CaroselloSpecialita from './CaroselloSpecialita.jsx'
 import OrariEContatti from './OrariEContatti.jsx'
 import './Home.css'
 
@@ -116,17 +116,9 @@ export default function Home() {
         <Rivela>
           <TitoloSezione id="t-specialita" occhiello="Dal nostro forno">Le specialità della casa</TitoloSezione>
         </Rivela>
-        <ul className="specialita">
-          {specialita.map((p, i) => (
-            <Rivela key={p.codice} come="li" className="specialita__voce" ritardo={i * 120}>
-              <img src={p.foto.replace('/foto/', '/foto/480/')} alt={`${p.nome}: ${p.descrizione}`} width="480" height="360" loading="lazy" />
-              <div className="specialita__testi">
-                <h3>{p.nome}</h3>
-                <p>{euro(p.prezzo)}</p>
-              </div>
-            </Rivela>
-          ))}
-        </ul>
+        <Rivela>
+          <CaroselloSpecialita piatti={specialita} />
+        </Rivela>
       </section>
 
       {/* ---------- Chi siamo: testo a sinistra, foto a destra ---------- */}

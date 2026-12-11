@@ -1,0 +1,190 @@
+/* ---------- Carosello a ruota delle specialità ---------- */
+.ruota {
+  --larg: clamp(190px, 56vw, 250px); /* larghezza scheda */
+  --raggio: calc(var(--larg) * 1.75); /* raggio della ruota: più grande = più spazio */
+  --angolo: 38deg; /* angolo tra una scheda e l'altra: più grande = più curva */
+  --profondita: 0.22; /* quanto le schede laterali vengono verso di noi */
+  position: relative;
+}
+
+.ruota__palco {
+  position: relative;
+  height: calc(var(--larg) * 4 / 3 * 1.25);
+  perspective: 1100px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.ruota__scheda {
+  position: absolute;
+  top: calc(var(--larg) * 4 / 3 * 0.125);
+  left: 50%;
+  width: var(--larg);
+  aspect-ratio: 3 / 4;
+  margin-left: calc(var(--larg) / -2);
+  overflow: hidden;
+  border: 1px solid rgb(201 162 58 / 0.3);
+  border-radius: var(--r-l);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  /* Ruota vista da dentro: le schede laterali si girano verso il centro */
+  transform: translateX(calc(sin(var(--k) * var(--angolo)) * var(--raggio)))
+    translateZ(calc((1 - cos(var(--k) * var(--angolo))) * var(--raggio) * var(--profondita)))
+    rotateY(calc(var(--k) * var(--angolo) * -1));
+  filter: blur(calc(var(--ak) * 1.6px)) brightness(calc(1 - var(--ak) * 0.18));
+  opacity: clamp(0, calc(3 - var(--ak)), 1);
+  transition: border-color 0.6s ease;
+  will-change: transform, filter;
+  user-select: none;
+}
+
+.ruota__scheda[data-lontana] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ruota__scheda--centro {
+  border-color: var(--oro-500);
+  cursor: default;
+}
+
+.ruota__scheda img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Foto che sfuma verso il basso, con nome e ingredienti */
+.ruota__testi {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--sp-3);
+  background: linear-gradient(transparent 42%, rgb(20 8 6 / 0.95) 90%);
+  color: #fbf3e6;
+}
+
+.ruota__testi h3 {
+  font-size: 1.25rem;
+  color: #fbf3e6;
+}
+
+.ruota__testi p {
+  display: -webkit-box;
+  margin-top: var(--sp-1);
+  overflow: hidden;
+  font-size: 0.9rem;
+  color: var(--crema-300);
+  opacity: 0;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  transition: opacity 0.6s ease 0.4s;
+}
+
+.ruota__scheda--centro .ruota__testi p,
+.ruota__scheda--fila .ruota__testi p {
+  opacity: 1;
+}
+
+/* Comandi: frecce, puntini, pausa */
+.ruota__comandi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.ruota__btn {
+  display: grid;
+  place-items: center;
+  min-width: var(--tocco-min);
+  min-height: var(--tocco-min);
+  border: 1px solid rgb(201 162 58 / 0.5);
+  border-radius: 50%;
+  background: transparent;
+  color: #e2c579;
+  cursor: pointer;
+}
+
+.ruota__btn:hover {
+  background: rgb(201 162 58 / 0.15);
+}
+
+.ruota__punti {
+  display: flex;
+}
+
+/* Area di tocco 44px, puntino visibile piccolo */
+.ruota__punto {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-height: var(--tocco-min);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ruota__punto::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(251 243 230 / 0.4);
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.ruota__punto[aria-current]::after {
+  width: 20px;
+  border-radius: 4px;
+  background: var(--oro-500);
+}
+
+.ruota__btn:focus-visible,
+.ruota__punto:focus-visible {
+  outline: 2px solid #e2c579;
+  outline-offset: 2px;
+}
+
+/* "Riduci movimento": fila ferma da scorrere a mano */
+.ruota-fila {
+  display: flex;
+  gap: var(--sp-3);
+  padding: 0 0 var(--sp-2);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.ruota__scheda--fila {
+  position: relative;
+  flex: 0 0 clamp(190px, 60vw, 250px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--r-l);
+  scroll-snap-align: center;
+}
+
+.ruota__scheda--fila img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .ruota {
+    --larg: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruota__scheda,
+  .ruota__testi p {
+    transition: none;
+  }
+}
