@@ -14,7 +14,7 @@
   place-items: center;
   align-content: center;
   gap: var(--sp-3);
-  padding: var(--sp-5) var(--sp-3) var(--sp-4);
+  padding: var(--sp-6) var(--sp-5) var(--sp-4);
   background:
     var(--velo),
     url('../assets/sfondi/colosseo-tramonto.webp') center 30% / cover no-repeat,
@@ -31,7 +31,7 @@
   justify-items: center;
   gap: var(--sp-2);
   width: min(100%, 400px);
-  padding: var(--sp-5) var(--sp-4);
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
   border: 1px solid var(--c-accento);
   border-radius: var(--r-l);
   background: var(--c-superficie);
@@ -46,6 +46,8 @@
 }
 
 .benvenuto__logo {
+  width: 96px;
+  height: 96px;
   margin-bottom: var(--sp-1);
   filter: drop-shadow(0 4px 10px rgb(60 20 20 / 0.2));
 }
@@ -84,5 +86,10 @@
 @media (min-width: 768px) {
   .benvenuto__scheda {
     padding: var(--sp-6) var(--sp-5);
+  }
+
+  .benvenuto__logo {
+    width: 132px;
+    height: 132px;
   }
 }

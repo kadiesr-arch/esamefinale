@@ -86,6 +86,14 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
   - **Basi:** antipasti e secondi usano la stessa foto base dei primi; i dolci una variante con piatto vuoto, tazzina e chicchi di caffè sullo sfondo; le bevande un bancone bar moderno in marmo chiaro, inquadratura ravvicinata, con etichetta "Er Forno" (logo + nome) su ogni bottiglia e sulla tazzina del caffè. Foto delle bevande ritagliate strette sulla bevanda.
   - **Menu:** BE-03 rinominata "Cola 33cl" e BE-06 "Gassosa al limone 33cl" (niente marchi di altri, come nelle foto).
+- **Foto piccole:** per ogni foto c'è una copia da 480 px in `public/foto/480/` (circa 20 KB), usata dal browser sul telefono e nelle schede del menu.
+  Dopo aver aggiunto o cambiato una foto: `python3 scripts/foto-piccole.py`.
+- **Prezzi, totali e tastierino del PIN** in Lato (numeri tutti alti); Playfair resta per titoli e nomi dei piatti. Pulsante lingua con la sigla "IT".
+- **Icone delle categorie (da fare, le crea l'utente con Nano Banana):** 6 illustrazioni nello stile del vecchio progetto
+  (`FINALE/stile/`): pizza, antipasti, primi, secondi, dolci, bevande. PNG o WebP **quadrate 256×256 con fondo trasparente**,
+  da mettere in `public/icone/` (`pizze.webp`, `antipasti.webp`, `primi.webp`, `secondi.webp`, `dolci.webp`, `bevande.webp`)
+  e collegare in `menu.json` aggiungendo a ogni categoria `"icona": "/icone/pizze.webp"`. Il codice è già pronto:
+  se il campo c'è usa l'illustrazione, altrimenti l'icona a linea.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).

@@ -20,10 +20,10 @@
 }
 
 .dettaglio__prezzo {
-  font-family: var(--font-titoli);
+  font-family: var(--font-testo);
   font-size: 1.4rem;
   font-weight: 700;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: tabular-nums;
   color: var(--c-primario-testo);
 }
 
@@ -180,6 +180,7 @@
 
 .riga-ordine__prezzo {
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -206,7 +207,9 @@
 }
 
 .riepilogo__totale strong {
+  font-family: var(--font-testo);
   font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- I miei ordini ---------- */

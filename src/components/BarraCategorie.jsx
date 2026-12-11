@@ -5,6 +5,8 @@ import './BarraCategorie.css'
  * Elenco delle categorie del menu.
  * Su telefono è una fila che scorre in orizzontale sotto l'intestazione;
  * da tablet in su diventa una colonna a sinistra.
+ * Icone: se in menu.json la categoria ha "icona": "/icone/pizze.webp" usa quell'immagine
+ * (illustrazioni in public/icone/), altrimenti l'icona a linea di src/config/icone.js.
  * `conteggi`: quanti piatti mostra ogni categoria con i filtri attivi.
  */
 export default function BarraCategorie({ categorie, attiva, onScegli, conteggi }) {
@@ -22,7 +24,12 @@ export default function BarraCategorie({ categorie, attiva, onScegli, conteggi }
                 aria-current={selezionata ? 'true' : undefined}
                 onClick={() => onScegli(c.id)}
               >
-                {Icona && <Icona aria-hidden="true" size={22} strokeWidth={1.5} />}
+                {/* Icona illustrata se c'è il campo "icona" in menu.json, altrimenti quella a linea */}
+                {c.icona ? (
+                  <img className="barra-categorie__illustrazione" src={c.icona} alt="" width="48" height="48" />
+                ) : (
+                  Icona && <Icona aria-hidden="true" size={22} strokeWidth={1.5} />
+                )}
                 <span className="barra-categorie__nome">{c.nome}</span>
                 <span className="barra-categorie__conteggio" aria-label={`${conteggi[c.id] ?? 0} piatti`}>
                   {conteggi[c.id] ?? 0}
