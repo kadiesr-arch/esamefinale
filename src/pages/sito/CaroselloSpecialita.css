@@ -91,6 +91,7 @@
 /* Comandi: frecce, puntini, pausa */
 .ruota__comandi {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
@@ -115,13 +116,22 @@
 
 .ruota__punti {
   display: flex;
+  justify-content: center;
+}
+
+/* Telefono: i puntini (44px l'uno) su una riga, frecce e pausa sotto */
+@media (max-width: 479px) {
+  .ruota__punti {
+    flex-basis: 100%;
+    order: -1;
+  }
 }
 
 /* Area di tocco 44px, puntino visibile piccolo */
 .ruota__punto {
   display: grid;
   place-items: center;
-  width: 28px;
+  min-width: var(--tocco-min);
   min-height: var(--tocco-min);
   border: 0;
   background: transparent;
