@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 1. Regola di comportamento e blocco
 - Prima di proporre codice o creare file su un nuovo modulo o funzionalità, fai sempre le domande necessarie per chiarire i requisiti (flussi, ruoli, stati, dati).
+- **Domande solo se davvero necessarie**; per le scelte ovvie decide Claude e lo dice in una riga.
 - **Fai le domande sempre a scelta multipla** (l'utente preferisce non scrivere troppo).
 - Non generare alcun codice o file finché non ricevi un'istruzione esplicita di sblocco o approvazione (es. "procedi con lo step 1").
 - Procedi per step incrementali (Setup e token → Layout mobile-first → Logica core e dati mock → Stati e rifinitura). **Un commit Git dopo ogni step funzionante.**
@@ -14,9 +15,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 1b. Risparmio crediti
 - Risposte brevi e semplici, senza ripetere cose già dette.
-- Niente sotto-agenti (Agent/Task): fai tutto direttamente. Unica eccezione: l'agente `revisore` a fine step (sezione 5).
+- Niente sotto-agenti (Agent/Task): fai tutto direttamente. Unica eccezione: l'agente `revisore` a fine progetto.
 - Leggi solo i file e le parti che servono al compito.
 - Prima di un lavoro lungo (molti file, step interi) avvisa e aspetta l'ok.
+- **Sessioni corte:** una sessione nuova per ogni step.
+- **Controlli leggeri:** a ogni step solo `npm run lint` + `npm run build`; skill `controlli` completa e agente `revisore` **solo a fine progetto** (prima della consegna).
 
 ## 2. Contesto e dominio
 - Pizzeria e trattoria romana **"Er Forno"** (Trastevere). Sito pubblico + gestionale.
@@ -48,8 +51,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Una sessione alla volta** sugli stessi file: si unisce la pull request su GitHub prima di aprire una nuova sessione.
 - **Commit piccoli**, uno per ogni pezzo funzionante, con messaggio in italiano che dice cosa cambia.
 - **Niente nuove librerie** senza spiegare perché servono.
-- **Prima di dire "finito":** skill `controlli` (lint, build, PIN, dati, accessibilità, `FINALE/`) tutta verde.
-- **Prima del commit di fine step:** agente `revisore` (controlla e non modifica) con verdetto APPROVATO.
+- **A ogni step:** lint + build verdi.
+- **Prima della consegna:** skill `controlli` tutta verde e agente `revisore` con verdetto APPROVATO.
 - Strumenti in `.claude/`: `skills/controlli/` (controlli automatici) e `agents/revisore.md` (revisione). Le regole valgono solo per questo progetto (React + Vite): non copiare regole di altri progetti (Python, Angular, MySQL).
 
 ## 6. Architettura (cose che richiedono di leggere più file)
