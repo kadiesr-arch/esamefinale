@@ -56,3 +56,15 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 2. **Mockup mobile-first** — struttura comune, schermata d'ordine, login PIN, sito pubblico.
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — 40 foto, stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
+
+## Stato attuale e prossimi passi (per riprendere in una nuova chat)
+
+- **Fatto:** Step 1 (setup), sul branch `claude/inspiring-lamport-8xgxs1`. La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.
+- **Da fare ora:** Step 2, il mockup mobile-first con dati finti:
+  - struttura comune: intestazione con disco "ER" + ruolo + interruttori, categorie a sinistra (fila scorrevole su telefono), barra azioni in basso;
+  - schermata d'ordine cliente;
+  - login con PIN (tastierino, come il vecchio progetto);
+  - sito pubblico (Home, Menu, Chi siamo, Contatti).
+- **Nell'intestazione** il medaglione è troppo dettagliato a 40px: usare il disco "ER" con la corona (`FINALE/er-forno-logo-favicon/logo/marchio.svg`, da ottimizzare e copiare in `src/assets/logo/`).
+- **Foto dei piatti:** l'utente le genera con un generatore di immagini AI in un'altra chat. Quando arrivano vanno ritagliate tutte uguali (4:3), convertite in WebP, rinominate con il codice del piatto (`PZ-01.webp`…) e collegate al campo `foto` di `src/data/menu.json`. Fino ad allora usare segnaposto. All'esame va dichiarato che sono generate con l'AI.
+- **Allergeni** in `menu.json`: stime da verificare.
