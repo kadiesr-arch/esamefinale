@@ -104,18 +104,15 @@ function Ordine({ contesto, tavolo, cliente }) {
     setPannello(id)
   }
 
-  const sottotitolo = alTavolo
-    ? `Tavolo ${tavolo.numero}${cliente ? ` · ${cliente}` : ''}`
-    : 'Ordine d’asporto'
+  // Riquadro accanto al logo: tavolo (con il nome di chi ha usato il QR) oppure asporto
+  const contestoIntestazione = alTavolo
+    ? { icona: ICONE_ORDINE.tavolo, titolo: `Tavolo ${tavolo.numero}`, dettaglio: cliente ?? `${tavolo.coperti} coperti` }
+    : { icona: ICONE_ORDINE.asporto, titolo: 'Asporto' }
 
   return (
     <div className="ordine">
       <a className="salta-contenuto" href="#contenuto">Salta al menu</a>
-      <Intestazione
-        sottotitolo={sottotitolo}
-        icona={alTavolo ? ICONE_ORDINE.tavolo : ICONE_ORDINE.asporto}
-        linkHome={contesto !== 'tablet'}
-      >
+      <Intestazione contesto={contestoIntestazione} linkHome={contesto !== 'tablet'}>
         <button type="button" className="interruttore" onClick={() => setPannello('lingua')} aria-label="Lingua: italiano. Cambia lingua">
           <span className="pulsante-lingua" aria-hidden="true">IT</span>
         </button>

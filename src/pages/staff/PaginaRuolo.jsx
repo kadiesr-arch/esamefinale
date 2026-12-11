@@ -42,7 +42,7 @@ export default function PaginaRuolo() {
   return (
     <>
       {/* In alto: chi è entrato (la pagina aperta si vede dal titolo e, per la Cassa, dalle schede) */}
-      <Intestazione sottotitolo={ruolo.nome} icona={ruolo.icona} linkHome={false}>
+      <Intestazione contesto={{ icona: ruolo.icona, titolo: ruolo.nome }} linkHome={false}>
         <button type="button" className="pulsante pagina-ruolo__esci" onClick={esci}>
           <LogOut aria-hidden="true" size={18} strokeWidth={1.8} />
           <span>Esci</span>
