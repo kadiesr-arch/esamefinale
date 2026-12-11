@@ -13,11 +13,14 @@ import '@fontsource/atkinson-hyperlegible/700.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import App from './App.jsx'
+import { SessioneStaffProvider } from './context/SessioneStaff.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <SessioneStaffProvider>
+        <App />
+      </SessioneStaffProvider>
     </BrowserRouter>
   </StrictMode>,
 )
