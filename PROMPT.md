@@ -105,6 +105,13 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Prossimo passo: Step 3**, logica e dati (archivio sincronizzato tra le schede, flussi d'ordine, reparti, mappa tavoli, cassa, prenotazioni alla Sala).
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
+  Quella sessione aveva anche realizzato il suo sito (stile crema): l'utente ha visto le anteprime affiancate e ha confermato
+  **la vetrina scura** (11/12). Il sito crema resta solo nella cronologia Git (commit `d04aaa9`, ramo `claude/fervent-carson-yldsvt`).
+- **Gestionale e sito sono già collegati:** "Ordina" / "Ordina d'asporto" porta a `/asporto`; nel footer c'è "Area personale" (`/staff`).
+  `/tablet/:numero` e `/tavolo/:numero` si raggiungono solo dal tablet o dal QR (nessun link dal sito, è corretto così).
+  L'integrazione vera (ordini che arrivano a Sala, reparti e Cassa) è lo **Step 3**.
+- **Da decidere (domanda aperta):** aggiungere nel footer una piccola pagina "Demo per l'esame" con i link al tablet e al QR del
+  tavolo 5, utile durante la presentazione? Chiedere all'utente all'inizio dello Step 3.
 - **Strumenti di Claude (in `.claude/`):** skill `controlli` ("lancia i controlli", prima di ogni commit) e agente `revisore`
   (fine step, non modifica). Regole anti-conflitto nella sezione 5 di `CLAUDE.md`: partire da `main` aggiornato, una sessione alla volta.
 - **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
