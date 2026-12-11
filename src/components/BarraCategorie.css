@@ -1,0 +1,138 @@
+/* ---------- Telefono: fila orizzontale che scorre ---------- */
+.barra-categorie {
+  position: sticky;
+  top: var(--alt-intestazione);
+  z-index: 10;
+  background: var(--c-sfondo);
+  border-bottom: 1px solid var(--c-bordo);
+}
+
+.barra-categorie ul {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding: var(--sp-2) var(--sp-3);
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.barra-categorie ul::-webkit-scrollbar {
+  display: none;
+}
+
+.barra-categorie li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.barra-categorie__voce {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie);
+  color: var(--c-testo);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.barra-categorie__voce svg {
+  flex: none;
+  color: var(--c-primario-testo);
+}
+
+.barra-categorie__illustrazione {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px; /* il cerchio dell'icona si appoggia al bordo arrotondato della voce */
+  object-fit: contain;
+}
+
+.barra-categorie__voce:hover {
+  border-color: var(--c-accento);
+}
+
+.barra-categorie__voce[aria-current='true'] {
+  border-color: var(--c-primario);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
+}
+
+.barra-categorie__voce[aria-current='true'] svg {
+  color: var(--c-su-primario);
+}
+
+.barra-categorie__conteggio {
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-superficie-2);
+  color: var(--c-testo-2);
+  font-family: var(--font-testo);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.barra-categorie__voce[aria-current='true'] .barra-categorie__conteggio {
+  background: rgb(0 0 0 / 0.28); /* più scuro del rosso: testo crema leggibile anche nel tema scuro */
+  color: var(--c-su-primario);
+}
+
+/* ---------- Da tablet in su: colonna a sinistra ---------- */
+@media (min-width: 768px) {
+  .barra-categorie {
+    top: var(--alt-intestazione);
+    align-self: start;
+    height: calc(100dvh - var(--alt-intestazione) - var(--alt-barra-azioni));
+    overflow-y: auto;
+    border-right: 1px solid var(--c-bordo);
+    border-bottom: 0;
+    background: var(--c-superficie-2);
+  }
+
+  .barra-categorie ul {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .barra-categorie__voce {
+    width: 100%;
+    min-height: 64px;
+    padding: var(--sp-3) var(--sp-4);
+    border: 0;
+    border-bottom: 1px dashed var(--c-bordo);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--font-titoli);
+    font-size: 1.1rem;
+  }
+
+  .barra-categorie__voce svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .barra-categorie__illustrazione {
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+    filter: drop-shadow(0 2px 3px rgb(60 30 20 / 0.18));
+  }
+
+  .barra-categorie__nome {
+    flex: 1;
+    text-align: left;
+  }
+
+  /* Categoria scelta: fascia rosso vino con filo oro, come un nastro */
+  .barra-categorie__voce[aria-current='true'] {
+    box-shadow: inset 4px 0 0 var(--c-accento);
+  }
+}

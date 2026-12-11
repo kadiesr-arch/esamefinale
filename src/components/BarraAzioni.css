@@ -1,0 +1,197 @@
+.barra-azioni {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-1);
+  min-height: var(--alt-barra-azioni);
+  padding: var(--sp-1) var(--sp-2);
+  padding-bottom: max(var(--sp-1), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--c-bordo);
+  background: var(--c-superficie);
+  box-shadow: 0 -1px 0 var(--c-accento), 0 -6px 18px rgb(60 30 20 / 0.06);
+}
+
+.barra-azioni__voci {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra-azioni__voci li {
+  flex: 1;
+  min-width: 0;
+}
+
+.barra-azioni__voce {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--tocco-min);
+  padding: var(--sp-1) 2px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: transparent;
+  color: var(--c-primario-testo);
+}
+
+.barra-azioni__voce:hover {
+  background: var(--c-superficie-2);
+}
+
+.barra-azioni__icona {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.barra-azioni__nome {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--c-testo);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.barra-azioni__nome-lungo {
+  display: none;
+}
+
+/* Pallino con un numero (filtri attivi, pezzi nell'ordine) */
+.barra-azioni__segno {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.barra-azioni__segno--oro {
+  background: var(--c-accento);
+  color: var(--bruno-900);
+}
+
+/* Riquadro del tavolo: solo da tablet in su */
+.barra-azioni__tavolo {
+  display: none;
+}
+
+/* Pulsante grande "Ordine" */
+.barra-azioni__ordine {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-width: 100px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
+}
+
+.barra-azioni__ordine:hover {
+  background: var(--c-primario-hover);
+}
+
+.barra-azioni__ordine-testi {
+  display: grid;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.barra-azioni__ordine-testi strong {
+  font-size: 0.95rem;
+}
+
+@media (min-width: 560px) {
+  .barra-azioni__nome {
+    font-size: 0.8rem;
+  }
+
+  .barra-azioni__nome-breve {
+    display: none;
+  }
+
+  .barra-azioni__nome-lungo {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .barra-azioni {
+    gap: var(--sp-3);
+    padding-inline: var(--sp-4);
+  }
+
+  .barra-azioni__voci {
+    flex: 0 1 auto;
+  }
+
+  .barra-azioni__voci li {
+    flex: none;
+    width: 92px;
+  }
+
+  .barra-azioni__tavolo {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-left: auto;
+    padding-inline: var(--sp-3);
+    color: var(--c-primario-testo);
+  }
+
+  .barra-azioni__tavolo > span {
+    display: grid;
+    line-height: 1.2;
+  }
+
+  .barra-azioni__tavolo strong {
+    font-family: var(--font-titoli);
+    color: var(--c-testo);
+  }
+
+  .barra-azioni__tavolo span span {
+    font-size: 0.8rem;
+    color: var(--c-testo-2);
+  }
+
+  .barra-azioni__ordine {
+    min-width: 168px;
+  }
+
+  /* Senza riquadro del tavolo (asporto), "Ordine" va comunque a destra */
+  .barra-azioni__voci + .barra-azioni__ordine {
+    margin-left: auto;
+  }
+}
+
+/* Lettura facilitata su telefono: un filo meno di spaziatura solo su queste etichette minuscole, così "Cameriere" non si taglia */
+@media (max-width: 559px) {
+  .dyslexia-mode .barra-azioni__nome {
+    letter-spacing: 0.01em;
+  }
+}

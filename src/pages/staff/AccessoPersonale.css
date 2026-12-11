@@ -1,0 +1,58 @@
+/* Contenuto della scheda di benvenuto: aiuto, pallini del PIN, errore, tastierino */
+.accesso-staff {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.accesso-staff p {
+  text-align: center;
+}
+
+.accesso-staff__aiuto {
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+/* I 4 pallini del PIN */
+.accesso-staff__puntini {
+  display: flex;
+  gap: var(--sp-4);
+  margin-top: var(--sp-2);
+}
+
+.accesso-staff__puntini span {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--c-primario-testo);
+  border-radius: 50%;
+  transition: background-color 0.1s ease;
+}
+
+.accesso-staff__puntini span.pieno {
+  background: var(--c-primario-testo);
+}
+
+.accesso-staff__puntini--errore {
+  animation: puntini-scossa 0.35s ease;
+}
+
+@keyframes puntini-scossa {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+/* Riga sempre presente: così il tastierino non "salta" quando compare l'errore */
+.accesso-staff__errore {
+  min-height: 1.6em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--c-errore);
+}

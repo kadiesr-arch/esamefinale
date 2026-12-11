@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 1b. Risparmio crediti
 - Risposte brevi e semplici, senza ripetere cose già dette.
-- Niente sotto-agenti (Agent/Task): fai tutto direttamente.
+- Niente sotto-agenti (Agent/Task): fai tutto direttamente. Unica eccezione: l'agente `revisore` a fine step (sezione 5).
 - Leggi solo i file e le parti che servono al compito.
 - Prima di un lavoro lungo (molti file, step interi) avvisa e aspetta l'ok.
 
@@ -22,12 +22,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Pizzeria e trattoria romana **"Er Forno"** (Trastevere). Sito pubblico + gestionale.
 - Ordini da **tablet al tavolo**, da **QR** sul telefono (cliente agganciato al tavolo con codice di 4 cifre dato dalla Sala) e da **asporto** (senza coperto).
 - L'interfaccia deve essere rapida da leggere in sala o al banco durante il servizio, senza fronzoli.
+- Tre parti nella stessa app, caricate a pezzi (`React.lazy` in `src/App.jsx`): **sito vetrina** (`src/pages/sito/`), **ordini dei clienti** (`src/pages/ordine/`), **gestionale del personale** (`src/pages/staff/`).
+- Dati del locale (indirizzo, orari, contatti, di fantasia) in `src/data/locale.json`.
 - Decisioni complete e flussi: vedi `PROMPT.md`.
 
 ## 3. Stack e struttura del progetto
 - **React 19 + Vite**, JavaScript (niente TypeScript). Router: `react-router-dom`. Icone: `lucide-react` (linea sottile). Font: `@fontsource` (Playfair Display, Lato, Atkinson Hyperlegible) ospitati nel progetto.
 - **Solo frontend** per la consegna: dati in `localStorage`, sincronizzati tra schede del browser. Tenere l'accesso ai dati in un unico modulo (`src/data/`) per poter passare a **Supabase** in seguito senza riscrivere l'interfaccia.
-- Cartelle: `src/components/`, `src/pages/`, `src/hooks/`, `src/context/`, `src/data/` (incluso `menu.json`), `src/config/`, `src/styles/`, `src/assets/`. File statici (favicon, manifest) in `public/`.
+- Cartelle: `src/components/`, `src/pages/`, `src/hooks/`, `src/context/`, `src/data/` (incluso `menu.json`), `src/config/`, `src/styles/`, `src/assets/`, `src/utils/` (formattazione prezzi e testi). File statici (favicon, manifest) in `public/`.
 - Stile: CSS puro con variabili in `src/styles/tokens.css` (niente librerie CSS). Un file `.css` accanto a ogni componente.
 - **PIN del personale solo da variabili d'ambiente** (`VITE_PIN_*` in `.env`, escluso da Git; modello in `.env.example`; istruzioni in `ISTRUZIONI-PIN.md`). Nessun PIN o chiave nel codice.
 - Comandi: `npm install`, `npm run dev` (o `npm run dev:rete` per provare da tablet/telefono in Wi-Fi), `npm run build`, `npm run preview`, `npm run lint` (è **oxlint**, non ESLint; regole in `.oxlintrc.json`). Non ci sono test automatici: si verifica con build, lint e prova nel browser.
@@ -36,16 +38,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 4. Vincoli UI/UX e accessibilità
 - **Mobile-first:** progetta partendo da 375px fino a tablet e desktop; i controlli principali devono essere raggiungibili con il pollice e avere aree cliccabili di almeno 44px (`--tocco-min`).
 - **Stile:** professionale e realistico, non "cartone animato". Colori del logo (rosso vino `#7A1414`, oro `#C9A23A`, crema), titoli in Playfair Display, foto vere dei piatti uniformate (stesso taglio e filtro caldo), sfondo crema tinta unita.
+- **Sito vetrina con stile suo** (`src/pages/sito/`): "elegante scuro" (bruno-vino quasi nero, oro, crema), diverso dal gestionale, con tema separato (`erforno:tema-sito`, scuro all'inizio). Le animazioni rispettano sempre "riduci movimento".
 - **Dark mode:** attributo `data-tema="scuro"` su `<html>`, salvato in `localStorage` (`erforno:tema`). Niente bianco o nero puro; contrasto verificato (testi ≥ 4.5:1). Per testi e icone colorati usa `--c-primario-testo`, non `--c-primario`.
 - **Lettura facilitata / dislessia:** classe `.dyslexia-mode` su `<html>`, salvata in `localStorage` (`erforno:dislessia`): font Atkinson Hyperlegible, interlinea 1.8, spaziatura lettere 0.05em, testi a sinistra, sfondo avorio in tema chiaro.
 - **Accessibilità base:** `aria-label` sui pulsanti con sola icona (inclusi gli switch, con `aria-pressed`), `alt` descrittivi sulle immagini, `focus` visibile da tastiera, stati di caricamento, elenco vuoto ed errore.
 
-## 5. Architettura (cose che richiedono di leggere più file)
+## 5. Lavoro senza conflitti e strumenti di Claude
+- **Prima di iniziare una sessione:** aggiorna il ramo di lavoro con `main` (`git fetch origin main` + `git merge origin/main`). Se il ramo è indietro, si aggiorna prima di scrivere codice.
+- **Una sessione alla volta** sugli stessi file: si unisce la pull request su GitHub prima di aprire una nuova sessione.
+- **Commit piccoli**, uno per ogni pezzo funzionante, con messaggio in italiano che dice cosa cambia.
+- **Niente nuove librerie** senza spiegare perché servono.
+- **Prima di dire "finito":** skill `controlli` (lint, build, PIN, dati, accessibilità, `FINALE/`) tutta verde.
+- **Prima del commit di fine step:** agente `revisore` (controlla e non modifica) con verdetto APPROVATO.
+- Strumenti in `.claude/`: `skills/controlli/` (controlli automatici) e `agents/revisore.md` (revisione). Le regole valgono solo per questo progetto (React + Vite): non copiare regole di altri progetti (Python, Angular, MySQL).
+
+## 6. Architettura (cose che richiedono di leggere più file)
 - **Nomi in italiano** per file, componenti, funzioni, variabili CSS e chiavi (`useTema`, `ruoloDaPin`, `--c-sfondo`, `--tocco-min`…): mantieni la convenzione.
-- **Stato attuale:** finito lo Step 1. `src/App.jsx` è solo una pagina di prova del setup; nello Step 2 diventa il router. Lo stato della roadmap e i prossimi passi sono in fondo a `PROMPT.md`: aggiornalo quando chiudi uno step.
-- **Tema e dislessia** sono applicati in due punti che devono restare allineati: lo script inline in `index.html` (applica `data-tema`/`.dyslexia-mode` prima del primo disegno, evita il lampo chiaro) e `src/hooks/usePreferenze.js` (`useTema`, `useDislessia`, chiavi `erforno:tema` / `erforno:dislessia`). Se cambi chiavi o valori, cambiali in entrambi. `useTema` aggiorna anche `<meta name="theme-color">`.
-- **Token CSS** (`src/styles/tokens.css`): palette grezza (`--vino-*`, `--oro-*`, `--crema-*`, `--bruno-*`) → token semantici `--c-*` che i componenti devono usare; le sovrascritture stanno in `[data-tema='scuro']` e `.dyslexia-mode`. Colori degli stati comanda: `--c-inviata`, `--c-preparazione`, `--c-pronta`, `--c-servita` (+ `-bg`). Font e reset in `main.jsx` e `src/styles/base.css`.
-- **`src/data/menu.json`**: `locale`, `coperto`, `valuta`, `reparti` (pizza/cucina/bar), `allergeni` (14 UE), `categorie` (ognuna con il suo `reparto`) e `piatti`. Ogni piatto ha `codice` univoco (`PZ-01`, `BE-02`…), `categoria`, `reparto`, `prezzo`, `allergeni`, `etichette`, `foto` (per ora `null`; le foto saranno `<codice>.webp` 4:3) e `disponibile` (falso = esaurito, nascosto ai clienti). Il reparto decide su quale schermo arriva la comanda.
-- **PIN:** `src/config/pin.js` espone `RUOLI_STAFF` (cassa, sala, pizza, cucina, bar), `ruoloDaPin(pin)` e `ruoliSenzaPin()`, letti da `import.meta.env.VITE_PIN_*`.
-- Ordini, tavoli e conti non esistono ancora: andranno nel modulo unico `src/data/` (localStorage + sincronizzazione tra schede), come indicato nella sezione 3.
-- `FINALE/` contiene il vecchio progetto e materiale di riferimento (logo, `marchio.svg`, menu originale, stile): non fa parte della build.
+- Lo stato della roadmap e i prossimi passi sono in fondo a `PROMPT.md`: aggiornalo quando chiudi uno step.
+- **Tema e dislessia** si applicano in due punti da tenere allineati: lo script inline in `index.html` (prima del primo disegno, evita il lampo) e `src/hooks/usePreferenze.js` (`useTema(area)`, `useDislessia`). Chiavi: `erforno:tema` (gestionale e ordini), `erforno:tema-sito` (sito vetrina), `erforno:dislessia`. Se cambi chiavi o valori, cambiali in entrambi.
+- **Token CSS** (`src/styles/tokens.css`): palette grezza (`--vino-*`, `--oro-*`, `--crema-*`, `--bruno-*`) → token semantici `--c-*` che i componenti devono usare; sovrascritture in `[data-tema='scuro']` e `.dyslexia-mode`. Colori degli stati comanda: `--c-inviata`, `--c-preparazione`, `--c-pronta`, `--c-servita` (+ `-bg`).
+- **`src/data/menu.json`**: `categorie` (ognuna con il suo `reparto`: pizza/cucina/bar) e `piatti` con `codice` univoco (`PZ-01`, `BE-02`…), `prezzo`, `allergeni` (14 UE), `etichette`, `foto` (`/foto/<codice>.webp` in `public/foto/`) e `disponibile` (falso = esaurito, nascosto ai clienti). Il reparto decide su quale schermo arriva la comanda.
+- **PIN:** `src/config/pin.js` (`RUOLI_STAFF`, `ruoloDaPin`, `ruoliSenzaPin`), letti da `import.meta.env.VITE_PIN_*`.
+- `FINALE/` contiene il vecchio progetto e materiale di riferimento: non fa parte della build.

@@ -1,0 +1,110 @@
+/* Pulsante della lingua: la sigla al posto dell'icona */
+.pulsante-lingua {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Spazio in basso per non finire sotto la barra azioni fissa */
+.ordine {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--alt-barra-azioni) + env(safe-area-inset-bottom));
+}
+
+.ordine__menu {
+  padding: var(--sp-4) var(--sp-3) var(--sp-6);
+}
+
+.ordine__menu:focus {
+  outline: none;
+}
+
+.ordine__titolo {
+  margin-bottom: var(--sp-4);
+}
+
+.ordine__titolo h1 {
+  color: var(--c-primario-testo);
+}
+
+.ordine__titolo p {
+  color: var(--c-testo-2);
+}
+
+.ordine__messaggio {
+  padding: var(--sp-5) var(--sp-4);
+}
+
+/* Griglia dei piatti: 2 colonne già su telefono, di più su schermi grandi */
+.griglia-piatti {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.griglia-piatti > li {
+  display: grid;
+}
+
+/* ---------- Caricamento: blocchi grigi che pulsano ---------- */
+.scheletro {
+  border-radius: var(--r-l);
+  background: var(--c-superficie-2);
+  animation: scheletro-pulsa 1.2s ease-in-out infinite alternate;
+}
+
+.scheletro--titolo {
+  width: 40%;
+  height: 2rem;
+  margin-bottom: var(--sp-4);
+}
+
+.scheletro--scheda {
+  height: 260px;
+}
+
+.scheletro-categorie {
+  height: 61px;
+  border-bottom: 1px solid var(--c-bordo);
+}
+
+@keyframes scheletro-pulsa {
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Da tablet in su: categorie a sinistra ---------- */
+@media (min-width: 768px) {
+  .ordine__corpo {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .ordine__menu {
+    padding: var(--sp-5);
+  }
+
+  .griglia-piatti {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .scheletro-categorie {
+    height: auto;
+    border-bottom: 0;
+    background: var(--c-superficie-2);
+  }
+}
+
+@media (min-width: 1200px) {
+  .ordine__corpo {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .griglia-piatti {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}

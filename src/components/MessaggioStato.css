@@ -1,0 +1,37 @@
+.messaggio-stato {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-2);
+  max-width: 34rem;
+  padding: var(--sp-5);
+  border: 1px dashed var(--c-bordo);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  color: var(--c-testo-2);
+}
+
+.messaggio-stato svg {
+  color: var(--c-accento-testo);
+}
+
+.messaggio-stato--errore {
+  border-style: solid;
+  border-color: var(--c-errore);
+  background: var(--c-errore-bg);
+  color: var(--c-testo);
+}
+
+.messaggio-stato--errore svg {
+  color: var(--c-errore);
+}
+
+.messaggio-stato__titolo {
+  font-family: var(--font-titoli);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--c-testo);
+}
+
+h1.messaggio-stato__titolo {
+  font-size: 1.5rem;
+}

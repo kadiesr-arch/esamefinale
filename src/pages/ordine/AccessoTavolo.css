@@ -1,0 +1,29 @@
+/* Contenuto della scheda di benvenuto al tavolo: aiuto + modulo codice e nome */
+.accesso {
+  display: grid;
+  gap: var(--sp-4);
+  width: 100%;
+}
+
+.accesso__aiuto {
+  font-size: 0.95rem;
+  color: var(--c-testo-2);
+  text-align: center;
+}
+
+.accesso__modulo {
+  display: grid;
+  gap: var(--sp-4);
+  text-align: left;
+}
+
+.accesso__modulo p {
+  text-align: left;
+}
+
+.accesso__codice {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-align: center;
+}

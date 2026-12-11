@@ -1,0 +1,261 @@
+/* Stili dei pannelli della schermata d'ordine */
+
+/* ---------- Scheda del piatto ---------- */
+.dettaglio {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.dettaglio__testa {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.dettaglio__codice {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-accento-testo);
+}
+
+.dettaglio__prezzo {
+  font-family: var(--font-testo);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-primario-testo);
+}
+
+.dettaglio__etichette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  padding: 0;
+  list-style: none;
+}
+
+.dettaglio__allergeni {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  border-radius: var(--r-m);
+  background: var(--c-superficie-2);
+}
+
+.dettaglio__allergeni h3 {
+  font-size: 1rem;
+}
+
+.dettaglio__avviso {
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+
+.dettaglio__conferma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.dettaglio__aggiungi {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ---------- Filtri e scelte ---------- */
+.filtri {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+  border: 0;
+}
+
+.filtri fieldset {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 0;
+  border: 0;
+}
+
+.filtri legend {
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-titoli);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.scelte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.scelte--colonna {
+  flex-direction: column;
+}
+
+.scelta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie);
+  cursor: pointer;
+}
+
+.scelta:has(input:checked) {
+  border-color: var(--c-primario);
+  background: var(--c-superficie-2);
+  box-shadow: inset 0 0 0 1px var(--c-primario);
+  font-weight: 700;
+}
+
+.scelta:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.scelta input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--c-primario);
+}
+
+.pannello-azioni {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.pannello-azioni .pulsante {
+  flex: 1;
+}
+
+/* ---------- Righe dell'ordine ---------- */
+.righe-ordine,
+.giri,
+.giro__righe,
+.preconto {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.riga-ordine {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--sp-2) var(--sp-3);
+  padding-block: var(--sp-3);
+  border-bottom: 1px dashed var(--c-bordo);
+}
+
+.riga-ordine:first-child {
+  padding-top: 0;
+}
+
+.riga-ordine__testi {
+  display: grid;
+}
+
+.riga-ordine__codice {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-accento-testo);
+}
+
+.riga-ordine__nome {
+  font-weight: 700;
+}
+
+.riga-ordine__note {
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+
+.riga-ordine__prezzo {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.riga-ordine__comandi {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.riepilogo {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.riepilogo__totale {
+  font-variant-numeric: lining-nums;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-titoli);
+  font-size: 1.2rem;
+}
+
+.riepilogo__totale strong {
+  font-family: var(--font-testo);
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- I miei ordini ---------- */
+.giri {
+  gap: var(--sp-3);
+}
+
+.giro {
+  padding: var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+}
+
+.giro__testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.giro__testa h3 {
+  font-size: 1.05rem;
+}
+
+.giro__ora {
+  font-family: var(--font-testo);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--c-testo-2);
+}
+
+.giro__righe li,
+.preconto li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-1);
+}
+
+.preconto {
+  margin-bottom: var(--sp-3);
+}
+
+.preconto li {
+  padding-block: var(--sp-2);
+  border-bottom: 1px dashed var(--c-bordo);
+}

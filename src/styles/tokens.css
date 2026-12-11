@@ -14,7 +14,7 @@
   --vino-700: #7a1414;
   --vino-500: #9b2c24;
   --vino-300: #d98b80;
-  --oro-600: #8a6a1f;   /* oro per testi: contrasto sufficiente su crema */
+  --oro-600: #7a5c18;   /* oro per testi: contrasto ≥ 4.5 anche sulle fasce crema più scure */
   --oro-500: #c9a23a;   /* oro decorativo */
   --oro-200: #e9d29a;
   --crema-50: #fbf8f3;
@@ -74,17 +74,21 @@
   /* Area minima per i tocchi (pollice) */
   --tocco-min: 44px;
 
+  /* Altezze delle barre fisse */
+  --alt-intestazione: 60px;
+  --alt-barra-azioni: 68px;
+
   color-scheme: light;
 }
 
-/* ---------- Tema scuro: bruno caldo, non nero ---------- */
+/* ---------- Tema scuro: grigio antracite, non nero ---------- */
 [data-tema='scuro'] {
-  --c-sfondo: #1e1614;
-  --c-superficie: #2a201d;
-  --c-superficie-2: #33271f;
-  --c-bordo: #4a3a32;
-  --c-testo: #f1e7da;
-  --c-testo-2: #c7b6a6;
+  --c-sfondo: #1c1c1e;
+  --c-superficie: #262628;
+  --c-superficie-2: #2e2e31;
+  --c-bordo: #424246;
+  --c-testo: #ececee;
+  --c-testo-2: #b4b4b8;
   --c-primario: #b8463b;
   --c-primario-hover: #cc5a4e;
   --c-su-primario: #fbf3e6;
@@ -100,7 +104,7 @@
   --c-pronta: #94d29e;
   --c-pronta-bg: #1f3424;
   --c-servita: #c2bbb4;
-  --c-servita-bg: #35302c;
+  --c-servita-bg: #343436;
   --c-errore: #f2a097;
   --c-errore-bg: #4a1f1b;
 

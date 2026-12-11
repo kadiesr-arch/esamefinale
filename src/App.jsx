@@ -1,100 +1,53 @@
-// Step 1 – pagina di prova del setup.
-// Serve solo a verificare token, font, switch e dati. Nello Step 2 diventa il router dell'app.
-import InterruttoriAccessibilita from './components/InterruttoriAccessibilita.jsx'
-import logo from './assets/logo/logo-er-forno.svg'
-import logoScuro from './assets/logo/logo-er-forno-scuro.svg'
-import menu from './data/menu.json'
-import { RUOLI_STAFF, ruoliSenzaPin } from './config/pin.js'
-import './App.css'
+// Elenco delle pagine dell'app (indirizzo → pagina).
+// Tre parti nella stessa app, caricate solo quando servono ("code splitting"):
+// chi apre il sito vetrina non scarica il codice del gestionale, e viceversa.
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Caricamento from './components/Caricamento.jsx'
+import ErroreCaricamento from './components/ErroreCaricamento.jsx'
+import NonTrovata from './pages/NonTrovata.jsx'
 
-const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
-
-const STATI = [
-  ['inviata', 'Inviata'],
-  ['preparazione', 'In preparazione'],
-  ['pronta', 'Pronta'],
-  ['servita', 'Servita'],
-]
-
-const COLORI = ['primario', 'accento', 'superficie', 'superficie-2', 'bordo', 'testo', 'testo-2']
+// Sito vetrina
+const LayoutSito = lazy(() => import('./pages/sito/LayoutSito.jsx'))
+const Home = lazy(() => import('./pages/sito/Home.jsx'))
+const MenuSito = lazy(() => import('./pages/sito/MenuSito.jsx'))
+const ChiSiamo = lazy(() => import('./pages/sito/ChiSiamo.jsx'))
+const Galleria = lazy(() => import('./pages/sito/Galleria.jsx'))
+const Contatti = lazy(() => import('./pages/sito/Contatti.jsx'))
+const Prenota = lazy(() => import('./pages/sito/Prenota.jsx'))
+// Ordini dei clienti (e-commerce)
+const PaginaOrdine = lazy(() => import('./pages/ordine/PaginaOrdine.jsx'))
+// Gestionale del personale
+const AccessoPersonale = lazy(() => import('./pages/staff/AccessoPersonale.jsx'))
+const PaginaRuolo = lazy(() => import('./pages/staff/PaginaRuolo.jsx'))
 
 export default function App() {
-  const mancanti = ruoliSenzaPin()
-
   return (
-    <>
-      <a className="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+    <ErroreCaricamento>
+    <Suspense fallback={<Caricamento />}>
+      <Routes>
+        {/* Sito vetrina: intestazione e footer comuni */}
+        <Route element={<LayoutSito />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<MenuSito />} />
+          <Route path="/chi-siamo" element={<ChiSiamo />} />
+          <Route path="/galleria" element={<Galleria />} />
+          <Route path="/contatti" element={<Contatti />} />
+          <Route path="/prenota" element={<Prenota />} />
+        </Route>
 
-      <header className="prova-header">
-        <div className="prova-marchio">
-          <img className="logo-chiaro" src={logo} alt="" width="40" height="40" />
-          <img className="logo-scuro" src={logoScuro} alt="" width="40" height="40" />
-          <span>Er Forno</span>
-        </div>
-        <InterruttoriAccessibilita />
-      </header>
+        {/* Ordini: stessa schermata, tre contesti */}
+        <Route path="/tablet/:numero" element={<PaginaOrdine key="tablet" contesto="tablet" />} />
+        <Route path="/tavolo/:numero" element={<PaginaOrdine key="tavolo" contesto="tavolo" />} />
+        <Route path="/asporto" element={<PaginaOrdine key="asporto" contesto="asporto" />} />
 
-      <main id="contenuto" className="prova">
-        <section className="prova-hero">
-          <img className="logo-chiaro" src={logo} alt="Logo Er Forno, pizzeria e trattoria a Roma" width="180" height="180" />
-          <img className="logo-scuro" src={logoScuro} alt="Logo Er Forno, pizzeria e trattoria a Roma" width="180" height="180" />
-          <div>
-            <p className="occhiello">Step 1 · Setup</p>
-            <h1>Pagina di prova</h1>
-            <p>
-              Qui controlliamo colori, font e i due interruttori in alto a destra (lettura facilitata e tema scuro).
-              Ricarica la pagina: le scelte restano salvate.
-            </p>
-          </div>
-        </section>
+        {/* Gestionale: PIN, poi la pagina del proprio ruolo */}
+        <Route path="/staff" element={<AccessoPersonale />} />
+        <Route path="/staff/:ruolo" element={<PaginaRuolo />} />
 
-        <section aria-labelledby="t-colori">
-          <h2 id="t-colori">Colori del tema</h2>
-          <ul className="campioni">
-            {COLORI.map((c) => (
-              <li key={c}>
-                <span className="campione" style={{ background: `var(--c-${c})` }} />
-                {c}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="t-stati">
-          <h2 id="t-stati">Stati delle comande</h2>
-          <ul className="stati">
-            {STATI.map(([id, nome]) => (
-              <li key={id} className={`stato stato--${id}`}>{nome}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="t-menu">
-          <h2 id="t-menu">Menu caricato</h2>
-          <p>Coperto {euro.format(menu.coperto)} · {menu.piatti.length} piatti</p>
-          <ul className="conteggi">
-            {menu.categorie.map((c) => (
-              <li key={c.id}>
-                <strong>{c.nome}</strong>
-                <span>{menu.piatti.filter((p) => p.categoria === c.id).length} piatti · {menu.reparti[c.reparto]}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="t-pin">
-          <h2 id="t-pin">PIN del personale</h2>
-          {mancanti.length === 0 ? (
-            <p className="messaggio messaggio--ok" role="status">
-              Tutti i {RUOLI_STAFF.length} PIN sono impostati nel file .env.
-            </p>
-          ) : (
-            <p className="messaggio messaggio--errore" role="alert">
-              Mancano i PIN per: {mancanti.join(', ')}. Segui ISTRUZIONI-PIN.md.
-            </p>
-          )}
-        </section>
-      </main>
-    </>
+        <Route path="*" element={<NonTrovata />} />
+      </Routes>
+    </Suspense>
+    </ErroreCaricamento>
   )
 }

@@ -1,0 +1,157 @@
+/* Fascia rosso vino, sempre (anche nel tema chiaro): testi crema */
+.footer-sito {
+  --f-testo: #fbf3e6;
+  --f-testo-2: #e9d6c3;
+  --f-oro: #e2c579;
+  --c-focus: #ffe08a; /* focus giallo chiaro, visibile sul rosso */
+
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(201 162 58 / 0.18), transparent 60%),
+    #5a0f0f;
+  color: var(--f-testo-2);
+}
+
+/* Filo oro in alto */
+.footer-sito::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--f-oro), transparent);
+}
+
+.footer-sito a {
+  color: var(--f-testo);
+}
+
+.sito .footer-sito h2 {
+  margin-bottom: var(--sp-3);
+  font-size: 1.1rem;
+  color: var(--f-oro);
+}
+
+.footer-sito ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer-sito__centro {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-4) var(--sp-5);
+}
+
+.footer-sito__logo {
+  filter: drop-shadow(0 8px 24px rgb(0 0 0 / 0.35));
+}
+
+.footer-sito__voci {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--sp-2);
+}
+
+.footer-sito__voci a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tocco-min);
+  padding-inline: var(--sp-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.footer-sito__voci a:hover {
+  color: var(--f-oro);
+}
+
+.dyslexia-mode .footer-sito__voci a {
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.footer-sito__colonne {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 900px;
+  margin-inline: auto;
+  padding: var(--sp-5) var(--sp-4);
+  border-top: 1px solid rgb(251 243 230 / 0.15);
+}
+
+.footer-sito__contatti {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.footer-sito__contatti li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding-block: var(--sp-2);
+}
+
+.footer-sito__contatti svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--f-oro);
+}
+
+.footer-sito__orari div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: 3px;
+  font-size: 0.92rem;
+}
+
+.footer-sito__orari dt {
+  font-weight: 700;
+  color: var(--f-testo);
+}
+
+.footer-sito__orari dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-sito__note {
+  display: grid;
+  gap: var(--sp-1);
+  max-width: 900px;
+  margin-inline: auto;
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  border-top: 1px solid rgb(251 243 230 / 0.15);
+  font-size: 0.82rem;
+}
+
+.footer-sito__fondo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.footer-sito__staff {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tocco-min);
+  color: var(--f-testo-2) !important;
+}
+
+@media (min-width: 700px) {
+  .footer-sito__colonne {
+    grid-template-columns: 1fr 1fr;
+  }
+}
