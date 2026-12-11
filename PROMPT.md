@@ -94,6 +94,8 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   `dolci`, `bevande`) e collegate in `menu.json` con il campo `"icona"`. Senza quel campo si torna all'icona a linea.
 - **Icone dei ruoli: fatte.** 5 illustrazioni (Nano Banana) ritagliate come quelle delle categorie: `public/icone/ruolo-cassa|sala|pizza|cucina|bar.webp`,
   collegate in `src/config/pin.js` (campo `icona`). Si vedono nel titolo della pagina del ruolo, accanto al ruolo nell'intestazione e nelle schede della Cassa.
+- **Icone dei tipi di ordine: fatte.** Tavolo, Asporto, Banco (`public/icone/ordine-*.webp`, elenco in `src/config/icone.js` → `ICONE_ORDINE`).
+  Oggi nell'intestazione della schermata d'ordine e nel riquadro del tavolo in basso; nello Step 3 servono nei conti della Cassa e del Bar.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).

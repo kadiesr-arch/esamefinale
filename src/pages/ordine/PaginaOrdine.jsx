@@ -7,6 +7,7 @@ import Footer from '../../components/Footer.jsx'
 import Intestazione from '../../components/Intestazione.jsx'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import SchedaPiatto from '../../components/SchedaPiatto.jsx'
+import { ICONE_ORDINE } from '../../config/icone.js'
 import { COPERTI_DEMO, NUMERO_TAVOLI } from '../../data/demo.js'
 import { piattiDisponibili } from '../../data/menu.js'
 import { useCarrello } from '../../hooks/useCarrello.js'
@@ -110,7 +111,11 @@ function Ordine({ contesto, tavolo, cliente }) {
   return (
     <div className="ordine">
       <a className="salta-contenuto" href="#contenuto">Salta al menu</a>
-      <Intestazione sottotitolo={sottotitolo} linkHome={contesto !== 'tablet'}>
+      <Intestazione
+        sottotitolo={sottotitolo}
+        icona={alTavolo ? ICONE_ORDINE.tavolo : ICONE_ORDINE.asporto}
+        linkHome={contesto !== 'tablet'}
+      >
         <button type="button" className="interruttore" onClick={() => setPannello('lingua')} aria-label="Lingua: italiano. Cambia lingua">
           <span className="pulsante-lingua" aria-hidden="true">IT</span>
         </button>

@@ -16,3 +16,10 @@ export const ETICHETTE = {
   piccante: { nome: 'Piccante', Icona: Flame },
   alcolico: { nome: 'Alcolico', Icona: Wine },
 }
+
+/** Icone illustrate dei tipi di ordine (public/icone/): conti della Cassa, intestazioni, sito. */
+export const ICONE_ORDINE = {
+  tavolo: '/icone/ordine-tavolo.webp',
+  asporto: '/icone/ordine-asporto.webp',
+  banco: '/icone/ordine-banco.webp',
+}
