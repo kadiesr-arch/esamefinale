@@ -109,9 +109,9 @@
 }
 
 .scelta:has(input:checked) {
-  border-color: var(--c-primario);
+  border-color: var(--c-indicatore);
   background: var(--c-superficie-2);
-  box-shadow: inset 0 0 0 1px var(--c-primario);
+  box-shadow: inset 0 0 0 1px var(--c-indicatore);
   font-weight: 700;
 }
 
@@ -124,7 +124,7 @@
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--c-primario);
+  accent-color: var(--c-indicatore);
 }
 
 .pannello-azioni {

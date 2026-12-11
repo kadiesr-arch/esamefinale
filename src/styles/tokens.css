@@ -67,6 +67,7 @@
   --c-primario: var(--vino-700);
   --c-primario-hover: var(--vino-900);
   --c-su-primario: #fbf3e6;
+  --c-indicatore: var(--c-primario); /* bordi, selezioni, rotella di caricamento */
   --c-primario-testo: var(--vino-700); /* titoli, link e icone in colore */
   --c-accento: var(--oro-500);
   --c-accento-testo: var(--oro-600);
@@ -128,6 +129,7 @@
   --c-accento: var(--oro-500);
   --c-accento-testo: var(--sito-oro-hover);
   --c-focus: var(--sito-focus);
+  --c-indicatore: var(--oro-500); /* in scuro il vino si vede poco: indicatori in oro (contrasto ≥ 3:1) */
 
   --c-inviata: #9cc3ea;
   --c-inviata-bg: #22323f;

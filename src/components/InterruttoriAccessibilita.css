@@ -22,7 +22,7 @@
 /* Stato attivo ben visibile (non solo colore: anche il bordo spesso) */
 .interruttore[aria-pressed='true'] {
   background: var(--c-primario);
-  border-color: var(--c-primario);
+  border-color: var(--c-indicatore);
   color: var(--c-su-primario);
   box-shadow: inset 0 0 0 2px var(--c-accento);
 }
