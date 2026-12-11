@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import InterruttoriAccessibilita from './InterruttoriAccessibilita.jsx'
-import marchio from '../assets/logo/marchio.svg'
+import Marchio from './Marchio.jsx'
 import './Intestazione.css'
 
 /**
@@ -14,7 +14,7 @@ import './Intestazione.css'
 export default function Intestazione({ sottotitolo, contesto, children, linkHome = true }) {
   const contenutoMarchio = (
     <>
-      <img src={marchio} alt="" width="40" height="40" />
+      <Marchio />
       <span className="intestazione__nomi">
         <span className="intestazione__nome">Er Forno</span>
         {sottotitolo && <span className="intestazione__sottotitolo">{sottotitolo}</span>}

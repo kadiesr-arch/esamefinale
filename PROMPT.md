@@ -99,6 +99,9 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Intestazione:** accanto al logo c'è un riquadro grande con icona + "Tavolo 5" (sotto il nome del cliente o i coperti),
   "Asporto" oppure il ruolo del personale (prop `contesto` di `Intestazione`). Su telefono sparisce la scritta "Er Forno"
   (resta il disco ER); sotto i 360 px resta solo il riquadro.
+- **Logo piccolo dell'intestazione:** disco rosso vino con bordo crema, filo oro, "ER" crema in Playfair e nastrino tricolore
+  (`src/components/Marchio.jsx`, SVG dentro la pagina). Sostituisce il vecchio `marchio.svg` con l'alloro, poco leggibile a 40 px
+  (l'originale resta in `FINALE/`). Logo grande (medaglione) e favicon invariati.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
