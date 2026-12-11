@@ -49,8 +49,6 @@ function preparaPagine() {
 
 const { pagine: PAGINE, inizio: INIZIO } = preparaPagine()
 
-const COLORI_NASTRI = ['vino', 'oro', 'salvia', 'bruno', 'rosa', 'blu']
-
 /** "Riduci movimento" attivo nel sistema? */
 const menoMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -354,27 +352,6 @@ export default function MenuLibro() {
         >
           {/* Qui la libreria costruisce il libro */}
           <div ref={rifContenitore} className="libro__contenitore" aria-label="Menu da sfogliare" role="region" />
-
-          {/* Segnalibri a nastro: le categorie sul bordo del libro (solo con due pagine affiancate) */}
-          {doppia && (
-            <nav className="libro__nastri" aria-label="Segnalibri delle categorie">
-              {menu.categorie.map((c, i) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`libro__nastro libro__nastro--${COLORI_NASTRI[i % COLORI_NASTRI.length]}`}
-                  onClick={() => apri(INIZIO[c.id])}
-                  aria-current={categoriaAttuale?.id === c.id ? 'true' : undefined}
-                >
-                  {c.icona && <img src={c.icona} alt="" width="22" height="22" />}
-                  <span>{c.nome}</span>
-                </button>
-              ))}
-            </nav>
-          )}
-
-          {/* Nastrino di stoffa che pende dal libro: solo decorazione */}
-          <span className="libro__segnalibro" aria-hidden="true" />
         </div>
       </div>
 
