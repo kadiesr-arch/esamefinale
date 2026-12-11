@@ -168,4 +168,5 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
 - **Colori:** tutti i colori stanno in `src/styles/tokens.css` (palette `--sito-*` per la vetrina, `--carta-*` per il menu da sfogliare); nei `.css` dei componenti si usano solo variabili (11/12).
+- **Tema scuro unico (11/12):** gestionale e ordini usano gli stessi colori scuri della vetrina (bruno-vino, oro, crema); i colori degli stati delle comande restano blu/giallo/verde/grigio.
 - La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.

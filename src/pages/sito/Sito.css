@@ -2,10 +2,9 @@
    Stili comuni del sito vetrina (tutte le pagine sotto LayoutSito)
    ========================================================= */
 
-/* ---------- Colori del sito vetrina ----------
-   Nel tema scuro (quello iniziale del sito) il sito NON usa il grigio del gestionale
-   ma un bruno-vino quasi nero, con oro e crema: atmosfera "cena a lume di candela". */
-[data-tema='scuro'] .sito {
+/* I colori scuri del sito ora sono quelli comuni del tema scuro in tokens.css. */
+
+.sito {
   --c-sfondo: var(--sito-notte);
   --c-superficie: var(--sito-notte-2);
   --c-superficie-2: var(--sito-notte-3);

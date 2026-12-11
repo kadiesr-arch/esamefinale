@@ -113,21 +113,21 @@
   color-scheme: light;
 }
 
-/* ---------- Tema scuro: grigio antracite, non nero ---------- */
+/* ---------- Tema scuro: bruno-vino quasi nero, oro e crema (uguale per sito e gestionale) ---------- */
 [data-tema='scuro'] {
-  --c-sfondo: #1c1c1e;
-  --c-superficie: #262628;
-  --c-superficie-2: #2e2e31;
-  --c-bordo: #424246;
-  --c-testo: #ececee;
-  --c-testo-2: #b4b4b8;
-  --c-primario: #b8463b;
-  --c-primario-hover: #cc5a4e;
-  --c-su-primario: #fbf3e6;
-  --c-primario-testo: #ec9a8f;
-  --c-accento: #d4b05a;
-  --c-accento-testo: #e2c579;
-  --c-focus: #8cc4ff;
+  --c-sfondo: var(--sito-notte);
+  --c-superficie: var(--sito-notte-2);
+  --c-superficie-2: var(--sito-notte-3);
+  --c-bordo: var(--sito-bordo);
+  --c-testo: var(--sito-crema-testo);
+  --c-testo-2: var(--sito-sabbia);
+  --c-primario: var(--sito-vino);
+  --c-primario-hover: var(--sito-vino-hover);
+  --c-su-primario: var(--sito-crema-chiaro);
+  --c-primario-testo: var(--sito-oro-chiaro);
+  --c-accento: var(--oro-500);
+  --c-accento-testo: var(--sito-oro-hover);
+  --c-focus: var(--sito-focus);
 
   --c-inviata: #9cc3ea;
   --c-inviata-bg: #22323f;
@@ -136,7 +136,7 @@
   --c-pronta: #94d29e;
   --c-pronta-bg: #1f3424;
   --c-servita: #c2bbb4;
-  --c-servita-bg: #343436;
+  --c-servita-bg: #33241f;
   --c-errore: #f2a097;
   --c-errore-bg: #4a1f1b;
 
