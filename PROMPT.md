@@ -92,6 +92,8 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Icone delle categorie: fatte.** Illustrazioni create dall'utente con Nano Banana (un unico foglio con 6 icone),
   ritagliate a cerchio con fondo trasparente, 256×256 WebP in `public/icone/` (`pizze`, `antipasti`, `primi`, `secondi`,
   `dolci`, `bevande`) e collegate in `menu.json` con il campo `"icona"`. Senza quel campo si torna all'icona a linea.
+- **Icone dei ruoli: fatte.** 5 illustrazioni (Nano Banana) ritagliate come quelle delle categorie: `public/icone/ruolo-cassa|sala|pizza|cucina|bar.webp`,
+  collegate in `src/config/pin.js` (campo `icona`). Si vedono nel titolo della pagina del ruolo, accanto al ruolo nell'intestazione e nelle schede della Cassa.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
