@@ -113,6 +113,7 @@
       "reparto": "pizza",
       "nome": "Capricciosa",
       "descrizione": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive, uovo sodo",
+      "descrizioneBreve": "Prosciutto cotto, funghi, carciofini, olive",
       "prezzo": 11,
       "allergeni": [
         "glutine",

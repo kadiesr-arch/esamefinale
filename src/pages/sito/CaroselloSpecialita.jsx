@@ -199,7 +199,7 @@ function Scheda({ piatto }) {
       />
       <div className="ruota__testi">
         <h3>{piatto.nome}</h3>
-        <p>{piatto.descrizione}</p>
+        <p>{piatto.descrizioneBreve ?? piatto.descrizione}</p>
       </div>
     </>
   )
