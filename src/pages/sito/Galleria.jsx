@@ -6,7 +6,7 @@ import './Galleria.css'
 
 // Foto del locale (Pexels) + le 40 foto dei piatti (generate con l'AI)
 const LOCALE = [
-  { id: 'forno', gruppo: 'locale', src: '/sito/home-forno.webp', piccola: '/sito/home-forno-piccola.webp', titolo: 'Il forno a legna', alt: 'Una pizza appena sfornata sulla pala, davanti al fuoco del forno a legna' },
+  { id: 'forno', gruppo: 'locale', src: '/sito/home-forno-cotta.webp', piccola: '/sito/home-forno-cotta-piccola.webp', titolo: 'Il forno a legna', alt: 'Una pizza appena cotta nel forno a legna, con le fiamme dietro' },
   { id: 'pizzaiolo', gruppo: 'locale', src: '/sito/chi-siamo-pizzaiolo.webp', piccola: '/sito/chi-siamo-pizzaiolo-piccola.webp', titolo: 'Il pizzaiolo al lavoro', alt: 'Il pizzaiolo fa volteggiare l’impasto in aria' },
   { id: 'sala', gruppo: 'locale', src: '/sito/sala.webp', piccola: '/sito/sala-piccola.webp', titolo: 'La sala', alt: 'La sala con il muro in pietra e i tavoli apparecchiati' },
 ]

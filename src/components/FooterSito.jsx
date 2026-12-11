@@ -66,7 +66,7 @@ export default function FooterSito() {
       </div>
 
       <div className="footer-sito__note">
-        <p>Le immagini dei piatti sono illustrative e generate con l’intelligenza artificiale. Foto del locale: Pexels.</p>
+        <p>Le immagini dei piatti sono illustrative e generate con l’intelligenza artificiale. Foto del locale: Pexels. Video della Home generato con l’intelligenza artificiale.</p>
         <p>Progetto d’esame: «{locale.nome}» è un locale di fantasia, indirizzo e contatti non sono reali.</p>
         <p className="footer-sito__fondo">
           <span>
