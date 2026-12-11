@@ -25,7 +25,7 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--c-accento) 30%, transparent);
   border-radius: var(--r-l);
-  box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--bruno-900) 70%, transparent);
   cursor: pointer;
   /* Ruota vista da dentro: le schede laterali si girano verso il centro */
   transform: translateX(calc(sin(var(--k) * var(--angolo)) * var(--raggio)))
@@ -54,7 +54,8 @@
   object-fit: cover;
 }
 
-/* Foto che sfuma verso il basso, con nome e ingredienti */
+/* Foto che sfuma verso il basso, con nome e ingredienti.
+   Colori fissi della palette (non --c-*): il testo sta sempre su foto scura, in ogni tema. */
 .ruota__testi {
   position: absolute;
   inset: 0;
@@ -110,8 +111,10 @@
   cursor: pointer;
 }
 
-.ruota__btn:hover {
-  background: color-mix(in srgb, var(--c-accento) 15%, transparent);
+@media (hover: hover) {
+  .ruota__btn:hover {
+    background: color-mix(in srgb, var(--c-accento) 15%, transparent);
+  }
 }
 
 .ruota__punti {
