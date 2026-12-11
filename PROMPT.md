@@ -56,7 +56,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
 2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito vetrina ✅
-3. **Logica e dati** (pezzo 1 ✅) — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
+3. **Logica e dati** (pezzo 1 ✅ · pezzo 2 ✅) — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
 ## Stato attuale e prossimi passi (per riprendere in una nuova chat)
@@ -102,7 +102,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - **Menu da sfogliare in 3D** (`MenuLibro.jsx`, libreria **`page-flip`** MIT, ~12 KB compressi, caricata solo nella pagina Menu):
     copertina vino e oro, indice, per ogni categoria una pagina con foto grande + pagine con i piatti (miniatura, puntini, prezzo);
     18 pagine, capitoli, frecce e tasti ← →. C'è anche la vista **Elenco** (accessibile; scelta in automatico con "riduci movimento").
-- **Step 3 · ordine dei pezzi (deciso con l'utente):** 1) archivio + Sala conferma + reparti ✅ · 2) mappa tavoli a pizza (apri tavolo con coperti e codice veri) ·
+- **Step 3 · ordine dei pezzi (deciso con l'utente):** 1) archivio + Sala conferma + reparti ✅ · 2) mappa tavoli a pizza (apri tavolo con coperti e codice veri) ✅ ·
   3) asporto (nome, telefono, pagamento) e banco bar · 4) Cassa e report. Poi: prenotazioni del sito alla Sala (elenco del giorno, "arrivati")
   e forse la pagina "Demo per l'esame" nel footer (costa poco: chiedere conferma alla fine del pezzo 4).
 - **Fatto Step 3 · pezzo 1: ordini veri tra le schede.**
@@ -114,9 +114,19 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Cameriere e "Chiedi il conto" arrivano alla Sala come chiamate (niente doppioni) e si chiudono con "Fatto".
   - **Reparti** (`PaginaReparto`): colonne Nuove → In preparazione → Pronte; pulsante "Attiva suono" (din-don creato dal browser);
     "Piatti esauriti": il piatto sparisce subito dal menu dei clienti. La Sala porta i piatti pronti ("Servito" / "Consegnato").
-  - **Da fare nel pezzo 2:** il campo `chiuso` dei giri oggi non diventa mai vero, quindi chi si siede dopo vede gli ordini
-    di prima. Chiudere i giri quando la Sala libera/riapre il tavolo (poi la Cassa nel pezzo 4).
-  - Ancora finti (pezzo 2): coperti del tavolo (2) e codice del QR (qualsiasi 4 cifre), in `src/data/demo.js`. Cassa ancora segnaposto.
+- **Fatto Step 3 · pezzo 2: mappa dei tavoli a pizza** (`src/pages/staff/MappaTavoli.jsx`, in cima alla pagina Sala).
+  - Griglia di 20 pizze (3 colonne su telefono, 5 da 600 px): impasto = libero, pizza condita = occupato; anello colorato
+    + scritta per lo stato (in ordine di urgenza: chiede il conto → da confermare → piatti pronti).
+  - Tocco sul tavolo libero → coperti (1–20) → "Apri": nasce un **codice di 4 cifre a caso** (diverso da quelli già in uso).
+    Tavolo aperto → codice grande, ora di apertura, ordini, coperti modificabili, "Libera il tavolo" (con seconda conferma).
+  - **Liberare** chiude i giri del tavolo (`chiuso: true`) e le sue chiamate; le comande già ai reparti restano.
+    Nel pezzo 4 lo farà la Cassa quando incassa.
+  - Dati in `src/data/tavoli.js` (archivio, campo `tavoli`: `{ id, coperti, codice, aperto }`). `demo.js` eliminato.
+    Ogni giro al tavolo salva l'`apertura` (id) a cui appartiene.
+  - **Tavolo non aperto:** il tablet mostra il menu con un avviso ma non fa ordinare né aprire il preconto (il cameriere si può chiamare);
+    il QR mostra "Il tavolo non è ancora aperto" con il link al menu del sito. Il QR accetta solo il codice vero;
+    se la Sala libera e riapre il tavolo, chi era agganciato deve rimettere il codice nuovo.
+  - Cassa ancora segnaposto (pezzo 4).
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
   Quella sessione aveva anche realizzato il suo sito (stile crema): l'utente ha visto le anteprime affiancate e ha confermato

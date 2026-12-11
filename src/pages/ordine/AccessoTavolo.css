@@ -27,3 +27,13 @@
   letter-spacing: 0.4em;
   text-align: center;
 }
+
+.accesso__chiuso {
+  text-align: center;
+}
+
+.accesso__chiuso strong {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--c-primario-testo);
+}

@@ -1,3 +1,9 @@
+/* Mappa dei tavoli in alto, poi le sezioni */
+.sala-pagina {
+  display: grid;
+  gap: var(--sp-6);
+}
+
 /* Su telefono le sezioni sono una sotto l'altra; da tablet affiancate */
 .sala {
   display: grid;

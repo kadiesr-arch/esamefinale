@@ -1,0 +1,236 @@
+/* Mappa dei tavoli: una pizza per tavolo, 3 colonne su telefono, 5 da tablet */
+.mappa {
+  /* Colori del disegno della pizza (uguali nei due temi: è un'illustrazione) */
+  --pizza-cornicione: #d9a35a;
+  --pizza-impasto: #f1dcaa;
+  --pizza-pomodoro: #b8321f;
+  --pizza-mozzarella: #fbf5e6;
+  --pizza-basilico: #3f7a3a;
+}
+
+.mappa h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  font-size: 1.25rem;
+}
+
+.mappa__griglia {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.tavolo {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  height: 100%;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--tocco-min);
+  padding: var(--sp-2);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+  color: var(--c-testo);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tavolo:hover {
+  border-color: var(--c-primario-testo);
+}
+
+.tavolo:focus-visible {
+  outline: 3px solid var(--c-primario-testo);
+  outline-offset: 2px;
+}
+
+.tavolo__pizza {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 96px;
+}
+
+.pizza {
+  display: block;
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+}
+
+.pizza__anello {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 5;
+}
+
+.pizza__cornicione {
+  fill: var(--pizza-cornicione);
+}
+
+.pizza__impasto {
+  fill: var(--pizza-impasto);
+}
+
+.pizza__pomodoro {
+  fill: var(--pizza-pomodoro);
+}
+
+.pizza__mozzarella {
+  fill: var(--pizza-mozzarella);
+}
+
+.pizza__basilico {
+  fill: var(--pizza-basilico);
+}
+
+/* Tavolo libero: impasto più tenue */
+.tavolo:not(.tavolo--occupato) .pizza {
+  opacity: 0.75;
+}
+
+/* Anello colorato per lo stato */
+.tavolo--confermare .pizza__anello {
+  stroke: var(--c-inviata);
+}
+
+.tavolo--pronti .pizza__anello {
+  stroke: var(--c-pronta);
+}
+
+.tavolo--conto .pizza__anello {
+  stroke: var(--c-primario-testo);
+}
+
+/* Numero del tavolo al centro della pizza, su un disco crema leggibile */
+.tavolo__numero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: var(--pizza-mozzarella);
+  color: #3a2a1e;
+  font-family: var(--font-testo);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transform: translate(-50%, -50%);
+}
+
+.tavolo__info {
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+.tavolo--occupato .tavolo__info {
+  color: var(--c-testo);
+  font-weight: 700;
+}
+
+.tavolo__stato {
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tavolo--confermare .tavolo__stato {
+  background: var(--c-inviata-bg);
+  color: var(--c-inviata);
+}
+
+.tavolo--pronti .tavolo__stato {
+  background: var(--c-pronta-bg);
+  color: var(--c-pronta);
+}
+
+.tavolo--conto .tavolo__stato {
+  background: var(--c-superficie-2);
+  color: var(--c-primario-testo);
+}
+
+/* Finestra del tavolo */
+.pannello-tavolo {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: start;
+}
+
+.pannello-tavolo__nota {
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+.pannello-tavolo__codice {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: var(--sp-3);
+  border: 2px solid var(--c-accento);
+  border-radius: var(--r-m);
+  background: var(--c-superficie-2);
+}
+
+.pannello-tavolo__codice span {
+  color: var(--c-testo-2);
+}
+
+.pannello-tavolo__codice strong {
+  font-family: var(--font-testo);
+  font-size: 2.5rem;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pannello-tavolo__dati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin: 0;
+}
+
+.pannello-tavolo__dati dt {
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+
+.pannello-tavolo__dati dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.pannello-tavolo__coperti {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-weight: 700;
+}
+
+.pannello-tavolo__conferma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+}
+
+.pannello-tavolo__conferma p {
+  flex: 1 1 100%;
+  font-weight: 700;
+}
+
+@media (min-width: 600px) {
+  .mappa__griglia {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
