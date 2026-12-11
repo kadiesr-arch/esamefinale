@@ -23,7 +23,7 @@
   aspect-ratio: 3 / 4;
   margin-left: calc(var(--larg) / -2);
   overflow: hidden;
-  border: 1px solid rgb(201 162 58 / 0.3);
+  border: 1px solid color-mix(in srgb, var(--c-accento) 30%, transparent);
   border-radius: var(--r-l);
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
   cursor: pointer;
@@ -44,7 +44,7 @@
 }
 
 .ruota__scheda--centro {
-  border-color: var(--oro-500);
+  border-color: var(--c-accento);
   cursor: default;
 }
 
@@ -62,13 +62,13 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: var(--sp-3);
-  background: linear-gradient(transparent 42%, rgb(20 8 6 / 0.95) 90%);
-  color: #fbf3e6;
+  background: linear-gradient(transparent 42%, color-mix(in srgb, var(--bruno-900) 95%, transparent) 90%);
+  color: var(--crema-100);
 }
 
 .ruota__testi h3 {
   font-size: 1.25rem;
-  color: #fbf3e6;
+  color: var(--crema-100);
 }
 
 .ruota__testi p {
@@ -102,15 +102,15 @@
   place-items: center;
   min-width: var(--tocco-min);
   min-height: var(--tocco-min);
-  border: 1px solid rgb(201 162 58 / 0.5);
+  border: 1px solid color-mix(in srgb, var(--c-accento) 50%, transparent);
   border-radius: 50%;
   background: transparent;
-  color: #e2c579;
+  color: var(--c-primario-testo);
   cursor: pointer;
 }
 
 .ruota__btn:hover {
-  background: rgb(201 162 58 / 0.15);
+  background: color-mix(in srgb, var(--c-accento) 15%, transparent);
 }
 
 .ruota__punti {
@@ -133,7 +133,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgb(251 243 230 / 0.4);
+  background: color-mix(in srgb, var(--c-testo) 40%, transparent);
   transition:
     width 0.3s ease,
     background 0.3s ease;
@@ -142,12 +142,12 @@
 .ruota__punto[aria-current]::after {
   width: 20px;
   border-radius: 4px;
-  background: var(--oro-500);
+  background: var(--c-accento);
 }
 
 .ruota__btn:focus-visible,
 .ruota__punto:focus-visible {
-  outline: 2px solid #e2c579;
+  outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
 
