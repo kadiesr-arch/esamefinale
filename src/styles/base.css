@@ -38,6 +38,7 @@ h4 {
   line-height: 1.2;
   color: var(--c-testo);
   text-wrap: balance;
+  font-variant-numeric: lining-nums; /* numeri tutti alti anche in Playfair */
 }
 
 h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); }
@@ -116,4 +117,150 @@ a {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Pulsanti comuni ---------- */
+.pulsante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+  color: var(--c-testo);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pulsante:hover {
+  border-color: var(--c-accento);
+}
+
+.pulsante--primario {
+  border-color: var(--c-primario);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
+}
+
+.pulsante--primario:hover {
+  border-color: var(--c-primario-hover);
+  background: var(--c-primario-hover);
+}
+
+.pulsante--largo {
+  width: 100%;
+}
+
+.pulsante:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Etichetta piccola (vegetariano, piccante…) */
+.etichetta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie-2);
+  color: var(--c-testo-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Campi dei moduli */
+.campo {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-height: var(--tocco-min);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-sfondo);
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible {
+  border-color: var(--c-focus);
+}
+
+.campo__aiuto {
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+
+.campo__errore {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--c-errore);
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--c-errore);
+}
+
+/* Pulsante con sola icona (serve sempre un aria-label) */
+.pulsante-icona {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tocco-min);
+  height: var(--tocco-min);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+  color: var(--c-primario-testo);
+}
+
+.pulsante-icona:hover {
+  border-color: var(--c-accento);
+}
+
+/* ---------- Stati delle comande ---------- */
+.stato {
+  display: inline-block;
+  padding: 2px var(--sp-3);
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.stato--inviata { color: var(--c-inviata); background: var(--c-inviata-bg); }
+.stato--preparazione { color: var(--c-preparazione); background: var(--c-preparazione-bg); }
+.stato--pronta { color: var(--c-pronta); background: var(--c-pronta-bg); }
+.stato--servita { color: var(--c-servita); background: var(--c-servita-bg); }
+
+/* Messaggi brevi (conferme ed errori) */
+.messaggio {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-m);
+  font-weight: 700;
+}
+.messaggio--ok { color: var(--c-pronta); background: var(--c-pronta-bg); }
+.messaggio--errore { color: var(--c-errore); background: var(--c-errore-bg); }
+
+/* Logo in due versioni: si vede solo quella adatta al tema */
+.logo-scuro,
+[data-tema='scuro'] .logo-chiaro {
+  display: none;
+}
+
+[data-tema='scuro'] .logo-scuro {
+  display: block;
 }

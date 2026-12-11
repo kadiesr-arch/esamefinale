@@ -53,18 +53,29 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 ## Roadmap
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
-2. **Mockup mobile-first** — struttura comune, schermata d'ordine, login PIN, sito pubblico.
+2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN · sito pubblico.
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — 40 foto, stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
 ## Stato attuale e prossimi passi (per riprendere in una nuova chat)
 
-- **Fatto:** Step 1 (setup), sul branch `claude/inspiring-lamport-8xgxs1`. La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.
-- **Da fare ora:** Step 2, il mockup mobile-first con dati finti:
-  - struttura comune: intestazione con disco "ER" + ruolo + interruttori, categorie a sinistra (fila scorrevole su telefono), barra azioni in basso;
-  - schermata d'ordine cliente;
-  - login con PIN (tastierino, come il vecchio progetto);
-  - sito pubblico (Home, Menu, Chi siamo, Contatti).
-- **Nell'intestazione** il medaglione è troppo dettagliato a 40px: usare il disco "ER" con la corona (`FINALE/er-forno-logo-favicon/logo/marchio.svg`, da ottimizzare e copiare in `src/assets/logo/`).
-- **Foto dei piatti:** l'utente le genera con un generatore di immagini AI in un'altra chat. Quando arrivano vanno ritagliate tutte uguali (4:3), convertite in WebP, rinominate con il codice del piatto (`PZ-01.webp`…) e collegate al campo `foto` di `src/data/menu.json`. Fino ad allora usare segnaposto. All'esame va dichiarato che sono generate con l'AI.
+- **Fatto:** Step 1 (setup) e **Step 2 · pezzo 1**: struttura comune e schermata d'ordine con dati finti.
+  - Indirizzi: `/` (home provvisoria con i link di prova), `/tablet/:numero` (tablet fisso, si ordina subito),
+    `/tavolo/:numero` (QR: codice di 4 cifre + nome; nel mockup va bene qualsiasi codice), `/asporto`. Tavoli da 1 a 20; altrimenti pagina "non trovata".
+  - Componenti comuni in `src/components/`: Intestazione (disco "ER" + sottotitolo + interruttori), BarraCategorie
+    (fila scorrevole su telefono, colonna da 768px), SchedaPiatto, FotoPiatto, BarraAzioni, Pannello (`<dialog>`), Quantita, MessaggioStato, Avviso.
+  - Schermata d'ordine in `src/pages/ordine/`: scheda piatto con allergeni e note, filtri (dieta, escludi, senza allergeni),
+    carrello, "I miei ordini" con lo stato dei giri, preconto con coperto, lingua (inglese "in arrivo").
+    Stati gestiti: caricamento (scheletro), vuoto (nessun piatto coi filtri, ordine vuoto), errore (menu non caricato, con Riprova).
+  - Dati: il menu si legge solo da `src/data/menu.js`; i dati finti del mockup sono in `src/data/demo.js`.
+    Il carrello e gli ordini inviati vivono solo nella pagina (ricaricando si perdono): nello Step 3 passano all'archivio sincronizzato.
+- **Da fare ora:** Step 2 · **pezzo 2**, login con PIN (tastierino) + pagine segnaposto per Cassa, Sala, Pizzeria, Cucina, Bar
+  ("in arrivo nello Step 3"). Poi **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
+- **Foto dei piatti:** l'utente le genera con un generatore di immagini AI in un'altra chat. Quando arrivano vanno ritagliate
+  tutte uguali (4:3), convertite in WebP, messe in `public/foto/` con il codice del piatto (`PZ-01.webp`…) e collegate in
+  `src/data/menu.json` con `"foto": "/foto/PZ-01.webp"`. Fino ad allora lo spazio della foto resta vuoto (tinta unita).
+  All'esame va dichiarato che sono generate con l'AI.
 - **Allergeni** in `menu.json`: stime da verificare.
+- **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
+  ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
+- La cartella `FINALE/` è intatta e va tenuta finché l'utente non conferma.
