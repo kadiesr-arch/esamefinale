@@ -191,3 +191,48 @@
   background: var(--c-accento);
   color: #2b1a17;
 }
+
+/* Testata con la foto del forno: sfuma nel fondo della pagina */
+.pagina-sito--testata {
+  position: relative;
+}
+
+.menu-sito__testata {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+  overflow: hidden;
+}
+
+.menu-sito__testata img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.menu-sito__testata::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(20 8 6 / 0.55), rgb(20 8 6 / 0.7) 55%, var(--c-sfondo));
+}
+
+/* Testi sopra la foto: sempre chiari */
+.menu-sito__sopra {
+  position: relative;
+  padding-top: var(--sp-5);
+}
+
+.menu-sito__sopra .titolo-sezione h1,
+[data-tema] .sito .menu-sito__sopra .titolo-sezione h1 {
+  color: #fbf3e6;
+}
+
+.menu-sito__sopra .occhiello {
+  color: #e2c579;
+}
+
+.menu-sito__sopra .menu-sito__intro {
+  color: #efe2d2;
+}
