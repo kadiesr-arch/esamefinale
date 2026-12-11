@@ -1,12 +1,12 @@
-// Archivio condiviso del locale: ordini, comande, chiamate, piatti esauriti.
+// Archivio condiviso del locale: tavoli aperti, ordini, comande, chiamate, piatti esauriti.
 // Oggi vive nel localStorage del browser ed è sincronizzato tra le schede
 // (evento "storage"). È l'UNICO punto che legge e scrive questi dati:
-// per passare a Supabase si cambia solo questo file (e ordini.js).
+// per passare a Supabase si cambia solo questo file (e ordini.js, tavoli.js).
 
 const CHIAVE = 'erforno:archivio'
 const VERSIONE = 1
 
-const VUOTO = { versione: VERSIONE, giri: [], comande: [], chiamate: [], esauriti: [] }
+const VUOTO = { versione: VERSIONE, tavoli: {}, giri: [], comande: [], chiamate: [], esauriti: [] }
 
 const ascoltatori = new Set()
 let ultimoTesto = null

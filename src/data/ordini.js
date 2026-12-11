@@ -6,7 +6,7 @@
 //    comanda per ogni reparto (pizza, cucina, bar).
 //  - Asporto: il giro va subito ai reparti.
 //  - Comanda: Inviata → In preparazione → Pronta → Servita.
-import { aggiornaArchivio, nuovoId } from './archivio.js'
+import { aggiornaArchivio, leggiArchivio, nuovoId } from './archivio.js'
 
 export const STATI_COMANDA = ['inviata', 'preparazione', 'pronta', 'servita']
 
@@ -42,19 +42,23 @@ function creaComande(giro) {
 /**
  * Il cliente invia un giro d'ordine.
  * `righe`: [{ codice, nome, prezzo, quantita, note, reparto }]
- * Restituisce l'id del giro, oppure null se non è stato possibile salvarlo.
+ * Restituisce l'id del giro, oppure null se non è stato possibile salvarlo
+ * (anche se il tavolo nel frattempo è stato liberato).
  */
 export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null, righe }) {
+  const apertura = tipo === 'tavolo' ? leggiArchivio().tavoli[tavolo] : null
+  if (tipo === 'tavolo' && !apertura) return null
   const giro = {
     id: nuovoId(),
     tipo,
     tavolo,
     cliente,
     sessione,
+    apertura: apertura?.id ?? null, // a quale apertura del tavolo appartiene
     creato: new Date().toISOString(),
     confermato: tipo === 'asporto', // l'asporto non passa dalla Sala
     annullato: false,
-    chiuso: false, // diventerà vero quando la Cassa chiude il conto
+    chiuso: false, // vero quando la Sala libera il tavolo (poi: quando la Cassa chiude il conto)
     righe: righe.map((r) => ({ ...r, id: nuovoId() })),
   }
   const salvato = aggiornaArchivio((a) => ({
@@ -69,7 +73,7 @@ export function inviaGiro({ tipo, tavolo = null, cliente = null, sessione = null
 export function confermaGiro(id) {
   aggiornaArchivio((a) => {
     const giro = a.giri.find((g) => g.id === id)
-    if (!giro || giro.confermato || giro.annullato) return a
+    if (!giro || giro.confermato || giro.annullato || giro.chiuso) return a
     const confermato = { ...giro, confermato: true }
     return {
       ...a,

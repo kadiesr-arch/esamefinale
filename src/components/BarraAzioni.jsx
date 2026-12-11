@@ -45,7 +45,7 @@ export default function BarraAzioni({ alTavolo, tavolo, filtriAttivi, pezzi, tot
           <img src={ICONE_ORDINE.tavolo} alt="" width="40" height="40" />
           <span>
             <strong>Tavolo {tavolo.numero}</strong>
-            <span>{tavolo.coperti} coperti</span>
+            <span>{tavolo.aperto === false ? 'Non aperto' : `${tavolo.coperti} coperti`}</span>
           </span>
         </div>
       )}

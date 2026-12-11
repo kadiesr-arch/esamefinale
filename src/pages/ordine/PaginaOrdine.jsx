@@ -8,11 +8,11 @@ import Intestazione from '../../components/Intestazione.jsx'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import SchedaPiatto from '../../components/SchedaPiatto.jsx'
 import { ICONE_ORDINE } from '../../config/icone.js'
-import { COPERTI_DEMO, NUMERO_TAVOLI } from '../../data/demo.js'
 import { nuovoId } from '../../data/archivio.js'
 import { piattiDisponibili, repartoDi } from '../../data/menu.js'
 import { chiamaSala, giriDelTavolo, inviaGiro } from '../../data/ordini.js'
 import { leggiSessione, scriviSessione } from '../../data/sessione.js'
+import { NUMERO_TAVOLI, tavoloAperto } from '../../data/tavoli.js'
 import { useArchivio } from '../../hooks/useArchivio.js'
 import { useCarrello } from '../../hooks/useCarrello.js'
 import { useMenu } from '../../hooks/useMenu.js'
@@ -39,30 +39,53 @@ export default function PaginaOrdine({ contesto }) {
   const numeroTavolo = Number(numero)
   const tavoloValido = !alTavolo || (Number.isInteger(numeroTavolo) && numeroTavolo >= 1 && numeroTavolo <= NUMERO_TAVOLI)
 
-  // Nome del cliente agganciato con il QR: resta nella scheda anche ricaricando
+  const archivio = useArchivio()
+  const aperto = alTavolo ? tavoloAperto(archivio, numeroTavolo) : null
+
+  // Cliente agganciato con il QR (nome + apertura del tavolo): resta nella scheda anche ricaricando.
+  // Se la Sala libera e riapre il tavolo, l'apertura cambia e bisogna rimettere il codice nuovo.
   const chiaveCliente = `erforno:cliente:${numero}`
-  const [cliente, setCliente] = useState(() => (contesto === 'tavolo' ? leggiSessione(chiaveCliente) : null))
+  const [agganciato, setAgganciato] = useState(() => (contesto === 'tavolo' ? leggiAggancio(chiaveCliente) : null))
+  const cliente = contesto === 'tavolo' && aperto && agganciato?.apertura === aperto.id ? agganciato.nome : null
 
   function entra(nome) {
-    scriviSessione(chiaveCliente, nome)
-    setCliente(nome)
+    const nuovo = { nome, apertura: aperto.id }
+    scriviSessione(chiaveCliente, JSON.stringify(nuovo))
+    setAgganciato(nuovo)
   }
 
   if (!tavoloValido) {
     return <NonTrovata messaggio={`Il tavolo ${numero} non esiste. I tavoli vanno da 1 a ${NUMERO_TAVOLI}.`} />
   }
   if (contesto === 'tavolo' && !cliente) {
-    return <AccessoTavolo numero={numeroTavolo} onEntra={entra} />
+    return <AccessoTavolo numero={numeroTavolo} tavolo={aperto} onEntra={entra} />
   }
 
-  return <Ordine contesto={contesto} tavolo={alTavolo ? { numero: numeroTavolo, coperti: COPERTI_DEMO } : null} cliente={cliente} />
+  const tavolo = alTavolo
+    ? { numero: numeroTavolo, aperto: Boolean(aperto), apertura: aperto?.id ?? null, coperti: aperto?.coperti ?? 0 }
+    : null
+  // key: a ogni nuova apertura del tavolo la schermata riparte da zero (carrello compreso)
+  return <Ordine key={tavolo?.apertura ?? 'nessuna'} contesto={contesto} tavolo={tavolo} cliente={cliente} />
+}
+
+/** Legge il cliente agganciato salvato nella scheda (null se manca o è rovinato). */
+function leggiAggancio(chiave) {
+  try {
+    const dati = JSON.parse(leggiSessione(chiave))
+    return dati?.nome && dati?.apertura ? dati : null
+  } catch {
+    return null
+  }
 }
 
 function Ordine({ contesto, tavolo, cliente }) {
   const alTavolo = Boolean(tavolo)
+  // Tablet di un tavolo non ancora aperto dalla Sala: il menu si guarda ma non si ordina
+  const bloccato = alTavolo && !tavolo.aperto
   const { fase, menu, riprova } = useMenu()
   const archivio = useArchivio()
-  const carrello = useCarrello(menu, alTavolo ? `tavolo-${tavolo.numero}` : 'asporto')
+  // Il carrello del tavolo vale per un'apertura sola: i nuovi clienti partono da vuoto
+  const carrello = useCarrello(menu, alTavolo ? `tavolo-${tavolo.numero}-${tavolo.apertura ?? 'chiuso'}` : 'asporto')
   // Chi ordina d'asporto da questa scheda: serve a ritrovare i suoi ordini
   const [sessioneAsporto] = useState(() => {
     const salvata = leggiSessione('erforno:asporto')
@@ -106,12 +129,20 @@ function Ordine({ contesto, tavolo, cliente }) {
   }
 
   function aggiungi(codice, quantita = 1, note = '') {
+    if (bloccato) {
+      mostraAvviso('Tavolo non ancora aperto: chiedi al personale')
+      return
+    }
     carrello.aggiungi(codice, quantita, note)
     const piatto = menu.piatti.find((p) => p.codice === codice)
     mostraAvviso(`${quantita} × ${piatto.nome} nell’ordine`)
   }
 
   function inviaOrdine() {
+    if (bloccato) {
+      mostraAvviso('Tavolo non ancora aperto: chiedi al personale')
+      return
+    }
     // Un piatto può essere finito mentre il cliente sceglieva
     const finiti = carrello.righe.filter((r) => archivio.esauriti.includes(r.codice) || r.piatto.disponibile === false)
     if (finiti.length > 0) {
@@ -133,7 +164,9 @@ function Ordine({ contesto, tavolo, cliente }) {
       })),
     })
     if (!inviato) {
-      mostraAvviso('Ordine non inviato: riprova o chiama il cameriere')
+      mostraAvviso(alTavolo && !tavoloAperto(archivio, tavolo.numero)
+        ? 'Il tavolo è stato chiuso: chiedi al personale'
+        : 'Ordine non inviato: riprova o chiama il cameriere')
       return
     }
     carrello.svuota()
@@ -142,6 +175,10 @@ function Ordine({ contesto, tavolo, cliente }) {
   }
 
   function azione(id) {
+    if (bloccato && id === 'preconto') {
+      mostraAvviso('Tavolo non ancora aperto: niente preconto')
+      return
+    }
     if (id === 'cameriere') {
       chiamaSala(tavolo.numero, 'cameriere')
       mostraAvviso('Il cameriere sta arrivando')
@@ -152,7 +189,7 @@ function Ordine({ contesto, tavolo, cliente }) {
 
   // Riquadro accanto al logo: tavolo (con il nome di chi ha usato il QR) oppure asporto
   const contestoIntestazione = alTavolo
-    ? { icona: ICONE_ORDINE.tavolo, titolo: `Tavolo ${tavolo.numero}`, dettaglio: cliente ?? `${tavolo.coperti} coperti` }
+    ? { icona: ICONE_ORDINE.tavolo, titolo: `Tavolo ${tavolo.numero}`, dettaglio: cliente ?? (tavolo.aperto ? `${tavolo.coperti} coperti` : 'Non aperto') }
     : { icona: ICONE_ORDINE.asporto, titolo: 'Asporto' }
 
   return (
@@ -183,6 +220,11 @@ function Ordine({ contesto, tavolo, cliente }) {
           <BarraCategorie categorie={menu.categorie} attiva={categoria} onScegli={scegliCategoria} conteggi={conteggi} />
 
           <main id="contenuto" className="ordine__menu" tabIndex={-1}>
+            {bloccato && (
+              <p className="ordine__bloccato" role="status">
+                <strong>Tavolo non ancora aperto.</strong> Puoi guardare il menu: per ordinare chiedi al personale di aprire il tavolo.
+              </p>
+            )}
             <div className="ordine__titolo">
               <h1>{infoCategoria?.nome}</h1>
               {infoCategoria?.descrizione && <p>{infoCategoria.descrizione}</p>}
@@ -253,7 +295,7 @@ function Ordine({ contesto, tavolo, cliente }) {
             onInvia={inviaOrdine}
           />
           <PannelloOrdini aperto={pannello === 'ordini'} onChiudi={chiudiPannello} giri={giri} comande={archivio.comande} />
-          {alTavolo && (
+          {alTavolo && tavolo.aperto && (
             <PannelloPreconto
               aperto={pannello === 'preconto'}
               onChiudi={chiudiPannello}

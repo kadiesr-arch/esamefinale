@@ -23,3 +23,9 @@ export const ICONE_ORDINE = {
   asporto: '/icone/ordine-asporto.webp',
   banco: '/icone/ordine-banco.webp',
 }
+
+/** Pizze della mappa dei tavoli in Sala: impasto = libero, Margherita = occupato. */
+export const ICONE_TAVOLO = {
+  libero: '/icone/tavolo-libero.webp',
+  occupato: '/icone/tavolo-occupato.webp',
+}
