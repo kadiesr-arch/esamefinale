@@ -1,0 +1,435 @@
+/* =========================================================
+   Stili comuni del sito vetrina (tutte le pagine sotto LayoutSito)
+   ========================================================= */
+
+.sito main:focus {
+  outline: none;
+}
+
+.contenitore {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+}
+
+.sezione {
+  padding-block: var(--sp-6);
+}
+
+/* Fascia con sfondo leggermente diverso, per alternare le sezioni */
+.sezione--fascia {
+  background: var(--c-superficie-2);
+}
+
+.sezione__azioni {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-5);
+}
+
+.sezione__azioni--sinistra {
+  justify-content: flex-start;
+}
+
+/* ---------- Titoli ---------- */
+.occhiello {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-accento-testo);
+}
+
+.occhiello--chiaro {
+  color: var(--oro-200);
+}
+
+.dyslexia-mode .occhiello {
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.titolo-sezione {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+  text-align: center;
+}
+
+.titolo-sezione p {
+  text-align: center;
+}
+
+.titolo-sezione--sinistra {
+  justify-items: start;
+  text-align: left;
+}
+
+.titolo-sezione--sinistra p {
+  text-align: left;
+}
+
+.titolo-sezione h1,
+.titolo-sezione h2 {
+  color: var(--c-primario-testo);
+}
+
+.filetto {
+  fill: var(--c-accento);
+  stroke: var(--c-accento);
+  stroke-width: 1.2;
+}
+
+/* ---------- Pulsanti in più ---------- */
+.pulsante--grande {
+  min-height: 52px;
+  padding-inline: var(--sp-5);
+  font-size: 1.05rem;
+}
+
+/* Pulsante chiaro sopra le foto scure */
+.pulsante--chiaro {
+  border-color: rgb(251 243 230 / 0.8);
+  background: rgb(251 243 230 / 0.12);
+  color: #fbf3e6;
+  backdrop-filter: blur(4px);
+}
+
+.pulsante--chiaro:hover {
+  border-color: #fbf3e6;
+  background: rgb(251 243 230 / 0.22);
+}
+
+.link-freccia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tocco-min);
+  color: var(--c-primario-testo);
+  font-weight: 700;
+}
+
+.testo-secondario {
+  color: var(--c-testo-2);
+}
+
+/* ---------- Schede del sito ---------- */
+.scheda-sito {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-1);
+}
+
+.scheda-sito h3 {
+  font-size: 1.2rem;
+}
+
+.scheda-sito p {
+  color: var(--c-testo-2);
+}
+
+.scheda-sito--centro {
+  align-items: center;
+  text-align: center;
+}
+
+.scheda-sito--centro p {
+  text-align: center;
+}
+
+.scheda-sito--centro img {
+  filter: drop-shadow(0 4px 8px rgb(60 30 20 / 0.18));
+}
+
+.scheda-sito--piatto {
+  padding: var(--sp-2) var(--sp-2) var(--sp-3);
+}
+
+.scheda-sito__testi {
+  display: grid;
+  gap: 2px;
+  padding-inline: var(--sp-2);
+}
+
+.scheda-sito__prezzo {
+  margin-top: auto;
+  padding-inline: var(--sp-2);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-primario-testo) !important;
+}
+
+.griglia-tre,
+.griglia-piatti-sito,
+.anteprima-galleria {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.griglia-piatti-sito {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.anteprima-galleria {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-2);
+}
+
+.foto-sito {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-l);
+  box-shadow: var(--ombra-2);
+  object-fit: cover;
+}
+
+.due-colonne {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: center;
+}
+
+.due-colonne p + p {
+  margin-top: var(--sp-3);
+}
+
+/* ---------- Apertura della Home: foto a tutta larghezza ---------- */
+.home-apertura {
+  position: relative;
+  display: grid;
+  min-height: min(88dvh, 720px);
+  overflow: hidden;
+  background: var(--bruno-900);
+}
+
+.home-apertura picture,
+.home-apertura__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-apertura__foto {
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+/* Velo scuro per far leggere il testo sopra la foto */
+.home-apertura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(20 8 6 / 0.35) 0%, rgb(20 8 6 / 0.55) 45%, rgb(40 8 8 / 0.85) 100%);
+}
+
+.home-apertura__testi {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--sp-6) var(--sp-4);
+  color: #fbf3e6;
+}
+
+.home-apertura h1 {
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 1.6rem + 3.5vw, 4rem);
+  color: #fbf3e6;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.4);
+}
+
+.home-apertura__slogan {
+  max-width: 36rem;
+  font-size: 1.1rem;
+}
+
+.home-apertura__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+/* ---------- Orari e contatti ---------- */
+.orari-contatti {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.tabella-orari {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabella-orari th,
+.tabella-orari td {
+  padding: var(--sp-2) var(--sp-1);
+  border-bottom: 1px dashed var(--c-bordo);
+  text-align: left;
+}
+
+.tabella-orari td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabella-orari tr.oggi th,
+.tabella-orari tr.oggi td {
+  color: var(--c-primario-testo);
+  font-weight: 700;
+}
+
+.tabella-orari__oggi {
+  font-weight: 400;
+}
+
+.elenco-contatti {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.elenco-contatti li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-height: var(--tocco-min);
+  padding-block: var(--sp-1);
+}
+
+.elenco-contatti svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-accento-testo);
+}
+
+.orari-contatti__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-3);
+}
+
+/* ---------- Apertura delle pagine interne ---------- */
+.pagina-sito {
+  padding-block: var(--sp-5) var(--sp-6);
+}
+
+.testo-lungo {
+  max-width: 42rem;
+}
+
+.testo-lungo p + p {
+  margin-top: var(--sp-3);
+}
+
+/* ---------- Da tablet in su ---------- */
+@media (min-width: 640px) {
+  .griglia-tre {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .anteprima-galleria {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .orari-contatti {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .sezione {
+    padding-block: calc(var(--sp-6) * 2);
+  }
+
+  .due-colonne {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+  }
+
+  .home-apertura__testi {
+    align-content: center;
+  }
+}
+
+/* ---------- Chi siamo ---------- */
+.griglia-valori {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.griglia-valori__numero {
+  font-family: var(--font-titoli);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  color: var(--c-accento-testo);
+}
+
+.foto-sito--verticale {
+  max-height: 640px;
+}
+
+.testo-lungo h2 {
+  margin-bottom: var(--sp-3);
+  color: var(--c-primario-testo);
+}
+
+/* ---------- Contatti ---------- */
+.contatti-come {
+  margin-top: var(--sp-6);
+}
+
+.contatti-come h2 {
+  margin-bottom: var(--sp-3);
+  color: var(--c-primario-testo);
+}
+
+.contatti-come ul {
+  display: grid;
+  gap: var(--sp-2);
+  padding-left: 1.2em;
+}
+
+.contatti-come li::marker {
+  color: var(--c-accento-testo);
+}
+
+@media (min-width: 640px) {
+  .griglia-valori {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .griglia-valori {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Testo a sinistra e foto a destra */
+  .due-colonne--inverse > :first-child {
+    order: 0;
+  }
+}

@@ -1,0 +1,127 @@
+.prenota {
+  max-width: 760px;
+}
+
+.prenota__intro a {
+  white-space: nowrap;
+}
+
+.prenota__intro {
+  margin-bottom: var(--sp-5);
+  color: var(--c-testo-2);
+  text-align: center !important;
+}
+
+.prenota__modulo {
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-4);
+}
+
+.prenota__riga {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.campo select {
+  width: 100%;
+  min-height: var(--tocco-min);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-sfondo);
+}
+
+.prenota__orari {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.prenota__orari legend {
+  margin-bottom: var(--sp-1);
+  padding: 0;
+  font-weight: 700;
+}
+
+.prenota__scelte-ora {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--sp-2);
+}
+
+.scelta-ora {
+  display: grid;
+  place-items: center;
+  min-height: var(--tocco-min);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-sfondo);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* Il pallino del radio resta per tastiera e lettori di schermo, ma non si vede */
+.scelta-ora input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scelta-ora:has(input:focus-visible) {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.scelta-ora:hover {
+  border-color: var(--c-accento);
+}
+
+.scelta-ora:has(input:checked) {
+  border-color: var(--c-primario);
+  background: var(--c-primario);
+  color: var(--c-su-primario);
+}
+
+.prenota__conferma {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  max-width: 34rem;
+  margin: var(--sp-5) auto;
+  padding: var(--sp-6) var(--sp-4);
+  border: 1px solid var(--c-accento);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-2);
+  text-align: center;
+}
+
+.prenota__conferma p {
+  text-align: center;
+}
+
+.prenota__conferma svg {
+  color: var(--c-pronta);
+}
+
+.prenota__conferma h1 {
+  color: var(--c-primario-testo);
+}
+
+.prenota__codice {
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 640px) {
+  .prenota__riga {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prenota__modulo {
+    padding: var(--sp-6);
+  }
+}

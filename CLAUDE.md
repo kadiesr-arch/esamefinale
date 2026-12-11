@@ -12,6 +12,8 @@
 - Pizzeria e trattoria romana **"Er Forno"** (Trastevere). Sito pubblico + gestionale.
 - Ordini da **tablet al tavolo**, da **QR** sul telefono (cliente agganciato al tavolo con codice di 4 cifre dato dalla Sala) e da **asporto** (senza coperto).
 - L'interfaccia deve essere rapida da leggere in sala o al banco durante il servizio, senza fronzoli.
+- Tre parti nella stessa app, caricate a pezzi (`React.lazy` in `src/App.jsx`): **sito vetrina** (`src/pages/sito/`), **ordini dei clienti** (`src/pages/ordine/`), **gestionale del personale** (`src/pages/staff/`).
+- Dati del locale (indirizzo, orari, contatti, di fantasia) in `src/data/locale.json`.
 - Decisioni complete e flussi: vedi `PROMPT.md`.
 
 ## 3. Stack e struttura del progetto

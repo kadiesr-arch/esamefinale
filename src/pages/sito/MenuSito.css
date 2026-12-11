@@ -1,0 +1,164 @@
+.menu-sito__intro {
+  max-width: 38rem;
+  margin-inline: auto;
+  color: var(--c-testo-2);
+  text-align: center !important;
+}
+
+/* Indice delle categorie, appiccicato sotto l'intestazione */
+.menu-sito__indice {
+  position: sticky;
+  top: var(--alt-intestazione);
+  z-index: 10;
+  margin-top: var(--sp-5);
+  border-block: 1px solid var(--c-bordo);
+  background: var(--c-sfondo);
+}
+
+.menu-sito__indice ul {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding-block: var(--sp-2);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.menu-sito__indice a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding: 2px var(--sp-3) 2px 4px;
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-pill);
+  background: var(--c-superficie);
+  color: var(--c-testo);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-sito__indice a:hover {
+  border-color: var(--c-accento);
+}
+
+/* Le ancore non finiscono sotto le due barre appiccicate */
+.menu-sito__categoria {
+  padding-top: var(--sp-6);
+  scroll-margin-top: calc(var(--alt-intestazione) + 64px);
+}
+
+.menu-sito__testa {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--c-accento);
+}
+
+.menu-sito__testa img {
+  flex: none;
+  filter: drop-shadow(0 3px 6px rgb(60 30 20 / 0.18));
+}
+
+.menu-sito__testa h2 {
+  color: var(--c-primario-testo);
+}
+
+.menu-sito__testa p {
+  color: var(--c-testo-2);
+}
+
+.menu-sito__piatti {
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Voce del menu: foto piccola a sinistra, testi, prezzo */
+.voce-menu {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-l);
+  background: var(--c-superficie);
+}
+
+.voce-menu .foto-piatto {
+  grid-row: span 2;
+  align-self: start;
+}
+
+.voce-menu__testi {
+  display: grid;
+  gap: 2px;
+}
+
+.voce-menu__codice {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-accento-testo);
+}
+
+.voce-menu h3 {
+  font-size: 1.1rem;
+}
+
+.voce-menu__descrizione,
+.voce-menu__allergeni {
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+.voce-menu__allergeni {
+  font-size: 0.82rem;
+}
+
+.voce-menu__etichette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-block: var(--sp-1);
+  padding: 0;
+  list-style: none;
+}
+
+.voce-menu__prezzo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-primario-testo);
+}
+
+.menu-sito__nota {
+  margin-top: var(--sp-6);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-m);
+  background: var(--c-superficie-2);
+  color: var(--c-testo-2);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .voce-menu {
+    grid-template-columns: 140px 1fr auto;
+    align-items: start;
+  }
+
+  .voce-menu .foto-piatto {
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-sito__piatti {
+    grid-template-columns: 1fr 1fr;
+  }
+}

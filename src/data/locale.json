@@ -1,0 +1,29 @@
+{
+  "_nota": "Dati del locale DI FANTASIA per il progetto d'esame. Modificali liberamente: il sito li legge tutti da qui.",
+  "nome": "Er Forno",
+  "sottotitolo": "Pizzeria · Trattoria",
+  "slogan": "La pizza romana, sottile e scrocchiarella, nel cuore di Trastevere.",
+  "indirizzo": {
+    "via": "Vicolo dei Fornari 12",
+    "cap": "00153",
+    "citta": "Roma",
+    "quartiere": "Trastevere"
+  },
+  "telefono": "+39 06 0000 1234",
+  "email": "ciao@erforno.example",
+  "orari": {
+    "lunedi": [],
+    "martedi": [["12:00", "15:00"], ["19:00", "23:30"]],
+    "mercoledi": [["12:00", "15:00"], ["19:00", "23:30"]],
+    "giovedi": [["12:00", "15:00"], ["19:00", "23:30"]],
+    "venerdi": [["12:00", "15:00"], ["19:00", "24:00"]],
+    "sabato": [["12:00", "15:30"], ["19:00", "24:00"]],
+    "domenica": [["12:00", "15:30"], ["19:00", "23:30"]]
+  },
+  "prenotazioni": {
+    "personeMax": 12,
+    "intervalloMinuti": 30,
+    "ultimoIngressoPrimaChiusura": 60
+  },
+  "inEvidenza": ["PZ-01", "PZ-08", "PR-01", "DO-02"]
+}

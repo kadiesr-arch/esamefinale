@@ -1,0 +1,126 @@
+.footer-sito {
+  margin-top: var(--sp-6);
+  border-top: 1px solid var(--c-bordo);
+  background: var(--c-superficie);
+  box-shadow: 0 -1px 0 var(--c-accento);
+  color: var(--c-testo-2);
+}
+
+.footer-sito__colonne {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--sp-6) var(--sp-4) var(--sp-5);
+}
+
+.footer-sito h2 {
+  margin-bottom: var(--sp-3);
+  font-size: 1.1rem;
+  color: var(--c-primario-testo);
+}
+
+.footer-sito ul {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 0;
+  list-style: none;
+}
+
+.footer-sito a {
+  color: var(--c-testo);
+}
+
+.footer-sito__nome {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-titoli);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--c-primario-testo);
+}
+
+.footer-sito__nome span {
+  display: grid;
+  line-height: 1.1;
+}
+
+.footer-sito__nome small {
+  font-family: var(--font-testo);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--c-testo-2);
+}
+
+.footer-sito__contatti li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  padding-block: var(--sp-2);
+}
+
+.footer-sito__contatti svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--c-accento-testo);
+}
+
+.footer-sito__orari div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: 2px;
+  font-size: 0.92rem;
+}
+
+.footer-sito__orari dt {
+  font-weight: 700;
+  color: var(--c-testo);
+}
+
+.footer-sito__orari dd {
+  margin: 0;
+  text-align: right;
+}
+
+.footer-sito__pagine {
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--sp-4);
+}
+
+.footer-sito__pagine a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tocco-min);
+}
+
+.footer-sito__staff {
+  color: var(--c-testo-2) !important;
+  font-size: 0.9rem;
+}
+
+.footer-sito__note {
+  display: grid;
+  gap: var(--sp-1);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--sp-4);
+  border-top: 1px dashed var(--c-bordo);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 640px) {
+  .footer-sito__colonne {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-sito__colonne {
+    grid-template-columns: 1.3fr 1.2fr 1.2fr 0.8fr;
+  }
+}

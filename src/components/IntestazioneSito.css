@@ -1,0 +1,143 @@
+.intestazione-sito {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--c-superficie);
+  border-bottom: 1px solid var(--c-bordo);
+  box-shadow: 0 1px 0 var(--c-accento);
+}
+
+.intestazione-sito__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 1200px;
+  min-height: var(--alt-intestazione);
+  margin-inline: auto;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.intestazione-sito__marchio {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--tocco-min);
+  color: var(--c-primario-testo);
+  font-family: var(--font-titoli);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intestazione-sito__azioni {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: auto;
+}
+
+/* ---------- Telefono: voci in un pannello sotto la barra ---------- */
+.intestazione-sito__nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  padding: var(--sp-2) var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--c-bordo);
+  background: var(--c-superficie);
+  box-shadow: var(--ombra-2);
+}
+
+.intestazione-sito--aperta .intestazione-sito__nav {
+  display: block;
+}
+
+.intestazione-sito__nav ul {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 0;
+  list-style: none;
+}
+
+.intestazione-sito__nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tocco-min);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-m);
+  color: var(--c-testo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intestazione-sito__nav a:hover {
+  background: var(--c-superficie-2);
+}
+
+.intestazione-sito__nav a[aria-current='page'] {
+  color: var(--c-primario-testo);
+  box-shadow: inset 3px 0 0 var(--c-primario);
+  background: var(--c-superficie-2);
+}
+
+/* Su telefono "Ordina" mostra solo l'icona */
+.intestazione-sito__ordina {
+  padding-inline: var(--sp-3);
+}
+
+.intestazione-sito__ordina span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .intestazione-sito__ordina span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
+/* ---------- Computer: voci in linea, niente ☰ ---------- */
+@media (min-width: 1024px) {
+  .intestazione-sito__barra {
+    gap: var(--sp-4);
+    padding-inline: var(--sp-4);
+  }
+
+  .intestazione-sito__hamburger {
+    display: none;
+  }
+
+  .intestazione-sito__nav {
+    position: static;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .intestazione-sito__nav ul {
+    display: flex;
+    gap: var(--sp-1);
+  }
+
+  .intestazione-sito__nav a {
+    padding-inline: var(--sp-3);
+  }
+
+  .intestazione-sito__nav a[aria-current='page'] {
+    background: none;
+    box-shadow: inset 0 -3px 0 var(--c-primario);
+    border-radius: var(--r-s) var(--r-s) 0 0;
+  }
+}

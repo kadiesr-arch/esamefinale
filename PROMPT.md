@@ -39,7 +39,7 @@ Vincoli: mobile-first, dark mode con persistenza, switch lettura facilitata/disl
 - Reparti: comande a colonne per stato, avviso sonoro per nuova comanda, segna piatto esaurito (sparisce dal menu clienti).
 - Cassa: sconto in € o %, omaggio, annulla riga, divisione alla romana, contanti/carta con resto, report e chiusura giornata.
 
-**Sito pubblico**: Home, Menu, Chi siamo, Contatti + ordine d'asporto dalla stessa schermata d'ordine.
+**Sito vetrina**: Home, Menu, Chi siamo, Galleria, Contatti, Prenota + ordine d'asporto dalla stessa schermata d'ordine.
 
 **Stile**
 - Layout: categorie a sinistra con icone a linea sottile, piatti a destra in schede con foto a tutta larghezza, in alto logo + ruolo + opzioni, in basso barra azioni (Filtra, Cameriere, I miei ordini, Lingua, Tavolo, Preconto, Ordine). Su telefono le categorie diventano una fila scorrevole.
@@ -55,7 +55,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 ## Roadmap
 
 1. **Setup** — progetto, `.env`, token colori/font, switch tema e dislessia, menu JSON, favicon e logo. ✅
-2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito pubblico.
+2. **Mockup mobile-first** — struttura comune e schermata d'ordine ✅ · login PIN ✅ · sito vetrina ✅
 3. **Logica e dati** — archivio sincronizzato, flussi ordine, reparti, mappa tavoli, asporto, cassa, report.
 4. **Rifinitura** — stati loading/empty/error, accessibilità, inglese, README, deploy; pulizia di `FINALE/` solo su conferma.
 
@@ -80,7 +80,19 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Sessione in `sessionStorage` (`erforno:staff`): resta ricaricando, finisce chiudendo la scheda o con "Esci".
   - Codice: `src/data/accesso.js` (unico punto da cambiare con Supabase), `src/context/SessioneStaff.jsx`,
     `src/hooks/useSessioneStaff.js`, `src/components/Tastierino.jsx`, `src/pages/staff/`.
-- **Da fare ora:** Step 2 · **pezzo 3**, sito pubblico (Home, Menu, Chi siamo, Contatti) al posto della home provvisoria.
+- **Fatto anche Step 2 · pezzo 3: il sito vetrina** (stessa app del gestionale, caricato a pezzi con `React.lazy`).
+  - Pagine in `src/pages/sito/` con `LayoutSito` (intestazione con menu ☰ su telefono + `FooterSito`):
+    `/` Home (foto grande, aperto ora, Ordina d'asporto / Prenota, come vuoi mangiare, specialità, chi siamo, galleria, orari),
+    `/menu` (tutto il menu in sola lettura con indice delle categorie), `/chi-siamo`, `/galleria` (43 foto, filtri, foto grande con ← →),
+    `/contatti` (orari con oggi evidenziato, aperto ora, indirizzo, telefono, email, link Google Maps, come arrivare),
+    `/prenota` (giorno, persone, orari prenotabili secondo gli orari del locale, nome, telefono, email, note; conferma simulata con codice).
+  - **Dati del locale di fantasia** in `src/data/locale.json` (indirizzo, telefono, email, orari, piatti in evidenza): l'utente li può
+    cambiare lì. Calcoli degli orari in `src/utils/orari.js`. Footer con nota "locale di fantasia" e foto AI/Pexels.
+  - Foto del locale (Pexels) in `public/sito/`: `home-forno` (Pexels 905847, **provvisoria**: l'utente la migliora con Nano Banana),
+    `chi-siamo-pizzaiolo` (Pexels 6605184), `sala` (Pexels 19965093), ognuna con versione `-piccola` per il telefono.
+  - Il personale entra dal link "Area personale" nel footer.
+  - **Animazioni:** da aggiungere più avanti, prendendo spunto da un sito che l'utente sceglierà.
+- **Prossimo passo: Step 3**, logica e dati (archivio sincronizzato tra le schede, flussi d'ordine, reparti, mappa tavoli, cassa, prenotazioni alla Sala).
 - **Foto dei piatti:** generate con l'AI in un'altra chat (all'esame va dichiarato; c'è già la dicitura nel `Footer`).
   - **Fatte tutte (40):** pizze `PZ-01…PZ-10`, antipasti `AN-01…AN-03`, primi `PR-01…PR-04`, secondi `SE-01…SE-03`, dolci `DO-01…DO-10`, bevande `BE-01…BE-10`, in `public/foto/` (WebP 1008×756) e collegate in `menu.json` (`"foto": "/foto/PZ-01.webp"`).
   - **Metodo:** una foto base Pexels per categoria (pizze: 31708263, trasformata in pizza romana; primi: 17499766), poi Nano Banana (Gemini) cambia solo il condimento mantenendo inquadratura, luce e piatto.
