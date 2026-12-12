@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Banknote, CreditCard, TriangleAlert } from 'lucide-react'
+import { Banknote, CreditCard, Gift, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import Pannello from '../../components/Pannello.jsx'
 import { ICONE_ORDINE } from '../../config/icone.js'
-import { METODI, contiDaIncassare, incassa, reportOggi } from '../../data/cassa.js'
+import { METODI, applicaModifiche, contiDaIncassare, incassa, reportOggi } from '../../data/cassa.js'
 import { useAdesso } from '../../hooks/useAdesso.js'
 import { useArchivio } from '../../hooks/useArchivio.js'
 import { useMenu } from '../../hooks/useMenu.js'
@@ -22,6 +22,8 @@ export default function PaginaCassa() {
   const [dato, setDato] = useState('')
   const [errore, setErrore] = useState(false)
   const [avviso, setAvviso] = useState(false) // avviso "ordini non confermati" mostrato
+  const [modifiche, setModifiche] = useState({}) // { codice: { offerti, annullati } }
+  const [sconto, setSconto] = useState({ tipo: 'euro', valore: '' })
 
   if (fase === 'caricamento') return <p role="status">Carico la Cassa…</p>
   if (fase === 'errore') {
@@ -33,7 +35,8 @@ export default function PaginaCassa() {
   }
 
   const conti = contiDaIncassare(archivio, menu.coperto)
-  const conto = conti.find((c) => c.chiave === scelto) ?? null
+  const base = conti.find((c) => c.chiave === scelto) ?? null
+  const conto = base && applicaModifiche(base, modifiche, { tipo: sconto.tipo, valore: String(sconto.valore).replace(',', '.') })
   const report = reportOggi(archivio, new Date(adesso))
   const dati = Number(String(dato).replace(',', '.'))
   const resto = conto && dato !== '' ? dati - conto.totale : null
@@ -45,6 +48,17 @@ export default function PaginaCassa() {
     setDato('')
     setErrore(false)
     setAvviso(false)
+    setModifiche({})
+    setSconto({ tipo: 'euro', valore: '' })
+  }
+
+  /** Aggiunge 1 piatto offerto o annullato (campo: 'offerti' | 'annullati'), oppure azzera la riga. */
+  function cambia(codice, campo) {
+    setModifiche((m) => {
+      if (!campo) return { ...m, [codice]: { offerti: 0, annullati: 0 } }
+      const x = m[codice] ?? { offerti: 0, annullati: 0 }
+      return { ...m, [codice]: { ...x, [campo]: x[campo] + 1 } }
+    })
   }
 
   function conferma() {
@@ -92,6 +106,9 @@ export default function PaginaCassa() {
         <p className="cassa__tipi">
           {Object.entries(NOMI_TIPO).map(([t, n]) => `${n} ${euro(report.perTipo[t])}`).join(' · ')}
         </p>
+        <p className="cassa__tipi">
+          Sconti {euro(report.sconti)} · Offerto {euro(report.omaggi)} · Annullato {euro(report.annulli)}
+        </p>
         <h3>Piatti più venduti</h3>
         {report.top.length === 0 ? (
           <p>Ancora nessun incasso oggi.</p>
@@ -111,7 +128,9 @@ export default function PaginaCassa() {
         piede={
           conto && (
             <div className="riepilogo">
-              <p className="riepilogo__totale"><span>Totale</span><strong>{euro(conto.totale)}</strong></p>
+              {conto.omaggi > 0 && <p className="cassa__voce"><span>Offerto</span><span>− {euro(conto.omaggi)}</span></p>}
+              {conto.sconto > 0 && <p className="cassa__voce"><span>Sconto</span><span>− {euro(conto.sconto)}</span></p>}
+              <p className="riepilogo__totale cassa__voce cassa__voce--totale"><span>Totale</span><strong>{euro(conto.totale)}</strong></p>
               {errore && <p className="campo__errore" role="alert">Incasso non salvato: riprova.</p>}
               {avviso && (
                 <div className="cassa__avviso" role="alert">
@@ -135,10 +154,44 @@ export default function PaginaCassa() {
               {conto.coperti > 0 && (
                 <li><span>Coperto × {conto.coperti}</span><span>{euro(conto.totaleCoperti)}</span></li>
               )}
-              {conto.righe.map((r) => (
-                <li key={r.codice}><span>{r.quantita} × {r.nome}</span><span>{euro(r.prezzo * r.quantita)}</span></li>
-              ))}
+              {conto.righe.map((r) => {
+                const cambiata = r.offerti > 0 || r.annullati > 0
+                return (
+                  <li key={r.codice} className="cassa__riga">
+                    <span className="cassa__riga-nome">
+                      <span className={r.quantita === 0 ? 'cassa__barrato' : undefined}>{r.quantita} × {r.nome}</span>
+                      {cambiata && (
+                        <small>{[r.offerti > 0 && `${r.offerti} offert${r.offerti === 1 ? 'o' : 'i'}`, r.annullati > 0 && `${r.annullati} annullat${r.annullati === 1 ? 'o' : 'i'}`].filter(Boolean).join(' · ')}</small>
+                      )}
+                    </span>
+                    <span>{euro(r.prezzo * (r.quantita - r.offerti))}</span>
+                    <span className="cassa__azioni">
+                      <button type="button" className="pulsante-icona" aria-label={`Offri 1 ${r.nome}`} disabled={r.offerti >= r.quantita} onClick={() => cambia(r.codice, 'offerti')}>
+                        <Gift aria-hidden="true" size={18} />
+                      </button>
+                      <button type="button" className="pulsante-icona" aria-label={`Annulla 1 ${r.nome}`} disabled={r.quantita === 0} onClick={() => cambia(r.codice, 'annullati')}>
+                        <X aria-hidden="true" size={18} />
+                      </button>
+                      {cambiata && (
+                        <button type="button" className="pulsante-icona" aria-label={`Ripristina ${r.nome}`} onClick={() => cambia(r.codice)}>
+                          <RotateCcw aria-hidden="true" size={18} />
+                        </button>
+                      )}
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
+            <div className="campo">
+              <label htmlFor="cassa-sconto">Sconto</label>
+              <div className="cassa__sconto">
+                <input id="cassa-sconto" inputMode="decimal" value={sconto.valore} onChange={(e) => setSconto({ ...sconto, valore: e.target.value })} autoComplete="off" placeholder="0" />
+                <div role="group" aria-label="Tipo di sconto" className="cassa__sconto-tipo">
+                  <button type="button" className="pulsante" aria-pressed={sconto.tipo === 'euro'} onClick={() => setSconto({ ...sconto, tipo: 'euro' })}>€</button>
+                  <button type="button" className="pulsante" aria-pressed={sconto.tipo === 'perc'} onClick={() => setSconto({ ...sconto, tipo: 'perc' })}>%</button>
+                </div>
+              </div>
+            </div>
             <div className="cassa__metodi" role="group" aria-label="Metodo di pagamento">
               {Object.entries(METODI).map(([id, nome]) => (
                 <button key={id} type="button" className="pulsante" aria-pressed={metodo === id} onClick={() => setMetodo(id)}>

@@ -48,9 +48,29 @@ export function contiDaIncassare(archivio, coperto) {
   return conti.sort((a, b) => new Date(a.dal) - new Date(b.dal))
 }
 
+/**
+ * Applica al conto omaggi, annulli e sconto scelti alla Cassa.
+ * modifiche: { [codice]: { offerti, annullati } } · sconto: { tipo: 'euro' | 'perc', valore }
+ * Offerto = resta nel conto a 0 € (conta nei piatti venduti); annullato = tolto dal conto.
+ */
+export function applicaModifiche(conto, modifiche = {}, sconto = { tipo: 'euro', valore: 0 }) {
+  const righe = conto.righe.map((r) => {
+    const m = modifiche[r.codice] ?? {}
+    const annullati = Math.min(m.annullati ?? 0, r.quantita)
+    const offerti = Math.min(m.offerti ?? 0, r.quantita - annullati)
+    return { ...r, quantita: r.quantita - annullati, offerti, annullati }
+  })
+  const omaggi = righe.reduce((s, r) => s + r.prezzo * r.offerti, 0)
+  const annulli = righe.reduce((s, r) => s + r.prezzo * r.annullati, 0)
+  const parziale = somma(righe) - omaggi + conto.totaleCoperti
+  const v = Math.max(0, Number(sconto.valore) || 0)
+  const euroSconto = Math.min(parziale, sconto.tipo === 'perc' ? Math.round(parziale * Math.min(v, 100)) / 100 : v)
+  return { ...conto, righe, omaggi, annulli, sconto: euroSconto, totale: Math.round((parziale - euroSconto) * 100) / 100 }
+}
+
 /** Incassa un conto con il metodo scelto. Restituisce false se non riesce a salvare. */
 export function incassa(conto, metodo) {
-  const incasso = { id: nuovoId(), tipo: conto.tipo, titolo: conto.titolo, totale: conto.totale, coperti: conto.coperti, metodo, ora: new Date().toISOString(), righe: conto.righe }
+  const incasso = { id: nuovoId(), tipo: conto.tipo, titolo: conto.titolo, totale: conto.totale, coperti: conto.coperti, metodo, ora: new Date().toISOString(), righe: conto.righe, sconto: conto.sconto ?? 0, omaggi: conto.omaggi ?? 0, annulli: conto.annulli ?? 0 }
   const salvato = aggiornaArchivio((a) => {
     let nuovo = { ...a, incassi: [...a.incassi, incasso] }
     if (conto.tipo === 'banco') nuovo = { ...nuovo, banco: a.banco.map((c) => (c.id === conto.rif ? { ...c, stato: 'pagato' } : c)) }
@@ -66,7 +86,7 @@ export function reportOggi(archivio, adesso = new Date()) {
   const oggi = archivio.incassi.filter((i) => new Date(i.ora).toDateString() === adesso.toDateString())
   const per = (m) => oggi.filter((i) => i.metodo === m).reduce((s, i) => s + i.totale, 0)
   const piatti = new Map()
-  for (const r of oggi.flatMap((i) => i.righe)) piatti.set(r.nome, (piatti.get(r.nome) ?? 0) + r.quantita)
+  for (const r of oggi.flatMap((i) => i.righe).filter((r) => r.quantita > 0)) piatti.set(r.nome, (piatti.get(r.nome) ?? 0) + r.quantita)
   const top = [...piatti].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nome, quantita]) => ({ nome, quantita }))
   const sommaTipo = (t) => oggi.filter((i) => i.tipo === t).reduce((s, i) => s + i.totale, 0)
   return {
@@ -74,6 +94,9 @@ export function reportOggi(archivio, adesso = new Date()) {
     totale: per('contanti') + per('carta'),
     contanti: per('contanti'),
     carta: per('carta'),
+    sconti: oggi.reduce((s, i) => s + (i.sconto ?? 0), 0),
+    omaggi: oggi.reduce((s, i) => s + (i.omaggi ?? 0), 0),
+    annulli: oggi.reduce((s, i) => s + (i.annulli ?? 0), 0),
     perTipo: { tavolo: sommaTipo('tavolo'), asporto: sommaTipo('asporto'), banco: sommaTipo('banco') },
     top,
   }

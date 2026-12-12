@@ -133,3 +133,59 @@
   color: var(--c-preparazione);
   vertical-align: -4px;
 }
+
+/* Righe del conto con omaggi e annulli */
+.cassa__righe li.cassa__riga {
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: var(--sp-1);
+  border-bottom: 1px solid var(--c-bordo);
+}
+.cassa__riga-nome {
+  display: grid;
+  flex: 1;
+}
+.cassa__riga-nome small {
+  color: var(--c-testo-2);
+}
+.cassa__barrato {
+  text-decoration: line-through;
+  color: var(--c-testo-2);
+}
+.cassa__azioni {
+  display: flex;
+  gap: var(--sp-1);
+  width: 100%;
+  justify-content: flex-end;
+}
+.cassa__voce {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--c-testo-2);
+}
+.cassa__sconto {
+  display: flex;
+  gap: var(--sp-2);
+}
+.cassa__sconto input {
+  flex: 1;
+  min-width: 0;
+}
+.cassa__sconto-tipo {
+  display: flex;
+  gap: var(--sp-1);
+}
+.cassa__sconto-tipo .pulsante {
+  min-width: var(--tocco-min);
+}
+
+.cassa__azioni .pulsante-icona:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cassa__voce--totale {
+  font-size: 1.15rem;
+  color: var(--c-testo);
+}
