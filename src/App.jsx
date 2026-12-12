@@ -6,6 +6,7 @@ import { Route, Routes } from 'react-router-dom'
 import Caricamento from './components/Caricamento.jsx'
 import ErroreCaricamento from './components/ErroreCaricamento.jsx'
 import NonTrovata from './pages/NonTrovata.jsx'
+import TitoloScheda from './components/TitoloScheda.jsx'
 
 // Sito vetrina
 const LayoutSito = lazy(() => import('./pages/sito/LayoutSito.jsx'))
@@ -25,6 +26,7 @@ const PaginaRuolo = lazy(() => import('./pages/staff/PaginaRuolo.jsx'))
 export default function App() {
   return (
     <ErroreCaricamento>
+      <TitoloScheda />
     <Suspense fallback={<Caricamento />}>
       <Routes>
         {/* Sito vetrina: intestazione e footer comuni */}

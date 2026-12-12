@@ -22,6 +22,12 @@
   padding-block: var(--sp-2);
   list-style: none;
   scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+/* Le voci non si restringono: si scorre di lato invece di tagliarle */
+.menu-sito__indice li {
+  flex: none;
 }
 
 .menu-sito__indice a {
