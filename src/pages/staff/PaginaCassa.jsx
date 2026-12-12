@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Banknote, CreditCard, Gift, Minus, Plus, RotateCcw, TriangleAlert, X } from 'lucide-react'
+import { Banknote, Lock, CreditCard, Gift, Minus, Plus, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import Pannello from '../../components/Pannello.jsx'
 import { ICONE_ORDINE } from '../../config/icone.js'
-import { METODI, applicaModifiche, contiDaIncassare, incassa, prossimaQuota, reportOggi } from '../../data/cassa.js'
+import { METODI, applicaModifiche, chiudiGiornata, chiusuraDi, contiDaIncassare, incassa, prossimaQuota, reportPeriodo } from '../../data/cassa.js'
 import { useAdesso } from '../../hooks/useAdesso.js'
 import { useArchivio } from '../../hooks/useArchivio.js'
 import { useMenu } from '../../hooks/useMenu.js'
@@ -11,6 +11,8 @@ import { euro, minutiFa } from '../../utils/formato.js'
 import './PaginaCassa.css'
 
 const NOMI_TIPO = { tavolo: 'Tavoli', asporto: 'Asporto', banco: 'Banco' }
+const PERIODI = [{ giorni: 1, nome: 'Oggi' }, { giorni: 7, nome: '7 giorni' }, { giorni: 30, nome: '30 giorni' }]
+const ORA = (iso) => new Date(iso).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
 
 /** Cassa: elenco dei conti da incassare (tavoli, asporto, banco), incasso con resto e report del giorno. */
 export default function PaginaCassa() {
@@ -27,6 +29,8 @@ export default function PaginaCassa() {
   const [persone, setPersone] = useState(1) // alla romana: 1 = conto unico
   const [pagati, setPagati] = useState([]) // quote già pagate: [{ metodo, importo }]
   const [ultimo, setUltimo] = useState(null) // ultimo conto aperto (per non perdere le quote già pagate)
+  const [giorni, setGiorni] = useState(1) // periodo del report
+  const [erroreChiusura, setErroreChiusura] = useState(false)
   const [aMeta, setAMeta] = useState(null) // titolo del conto alla romana da finire, se si prova ad aprirne un altro
 
   if (fase === 'caricamento') return <p role="status">Carico la Cassa…</p>
@@ -41,7 +45,19 @@ export default function PaginaCassa() {
   const conti = contiDaIncassare(archivio, menu.coperto)
   const base = conti.find((c) => c.chiave === scelto) ?? null
   const conto = base && applicaModifiche(base, modifiche, { tipo: sconto.tipo, valore: String(sconto.valore).replace(',', '.') })
-  const report = reportOggi(archivio, new Date(adesso))
+  const report = reportPeriodo(archivio, giorni, new Date(adesso))
+  const chiusura = chiusuraDi(archivio, new Date(adesso).toDateString())
+  const dopoChiusura = chiusura ? archivio.incassi.filter((i) => new Date(i.ora) > new Date(chiusura.ora)).length : 0
+  // grafico: dalle 11 alle 23, allargato se ci sono incassi fuori orario
+  const oreConDati = report.perOra.map((v, h) => (v > 0 ? h : null)).filter((h) => h !== null)
+  const primaOra = Math.min(11, ...oreConDati)
+  const ultimaOra = Math.max(23, ...oreConDati)
+  const ore = Array.from({ length: ultimaOra - primaOra + 1 }, (_, i) => primaOra + i)
+  const massimo = Math.max(...report.perOra, 1)
+
+  function chiudi() {
+    setErroreChiusura(!chiudiGiornata(archivio, new Date()))
+  }
   const dati = Number(String(dato).replace(',', '.'))
   const romana = persone > 1
   const daPagare = conto ? (romana ? prossimaQuota(conto.totale, persone, pagati) : conto.totale) : 0
@@ -132,7 +148,12 @@ export default function PaginaCassa() {
       </section>
 
       <section aria-labelledby="titolo-report" className="cassa__report">
-        <h2 id="titolo-report">Report di oggi</h2>
+        <h2 id="titolo-report">Report</h2>
+        <div className="cassa__periodi" role="group" aria-label="Periodo del report">
+          {PERIODI.map((p) => (
+            <button key={p.giorni} type="button" className="pulsante" aria-pressed={giorni === p.giorni} onClick={() => setGiorni(p.giorni)}>{p.nome}</button>
+          ))}
+        </div>
         <dl className="cassa__numeri">
           <div><dt>Incasso</dt><dd>{euro(report.totale)}</dd></div>
           <div><dt>Conti</dt><dd>{report.conti}</dd></div>
@@ -145,9 +166,35 @@ export default function PaginaCassa() {
         <p className="cassa__tipi">
           Sconti {euro(report.sconti)} · Offerto {euro(report.omaggi)} · Annullato {euro(report.annulli)}
         </p>
+        <h3 id="titolo-grafico">Incasso per ora{giorni > 1 ? ` (somma di ${giorni} giorni)` : ''}</h3>
+        {report.conti === 0 ? (
+          <p>Nessun incasso nel periodo.</p>
+        ) : (
+          <>
+            <div className="cassa__grafico" aria-hidden="true">
+              {ore.map((h) => (
+                <div key={h} className="cassa__colonna" title={`Ore ${h}: ${euro(report.perOra[h])}`}>
+                  <span className="cassa__barra" style={{ height: `${(report.perOra[h] / massimo) * 100}%` }} />
+                  <span className="cassa__ora">{h}</span>
+                </div>
+              ))}
+            </div>
+            <details className="cassa__tabella">
+              <summary>Vedi come tabella</summary>
+              <table aria-labelledby="titolo-grafico">
+                <thead><tr><th scope="col">Ora</th><th scope="col">Incasso</th></tr></thead>
+                <tbody>
+                  {ore.filter((h) => report.perOra[h] > 0).map((h) => (
+                    <tr key={h}><td>{h}:00–{h + 1}:00</td><td>{euro(report.perOra[h])}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          </>
+        )}
         <h3>Piatti più venduti</h3>
         {report.top.length === 0 ? (
-          <p>Ancora nessun incasso oggi.</p>
+          <p>Ancora nessun incasso nel periodo.</p>
         ) : (
           <ol className="cassa__top">
             {report.top.map((p) => (
@@ -155,6 +202,29 @@ export default function PaginaCassa() {
             ))}
           </ol>
         )}
+      </section>
+
+      <section aria-labelledby="titolo-chiusura" className="cassa__report">
+        <h2 id="titolo-chiusura">Chiusura di fine giornata</h2>
+        {chiusura ? (
+          <>
+            <p><Lock aria-hidden="true" size={18} /> Giornata chiusa alle {ORA(chiusura.ora)}: incasso {euro(chiusura.totale)} ({chiusura.conti} conti · contanti {euro(chiusura.contanti)} · carta {euro(chiusura.carta)}).</p>
+            {dopoChiusura > 0 && (
+              <div className="cassa__avviso" role="status">
+                <p>Dopo la chiusura ci sono {dopoChiusura === 1 ? '1 nuovo incasso' : `${dopoChiusura} nuovi incassi`}. Puoi chiudere di nuovo per aggiornarla.</p>
+                {conti.length > 0 && <p className="campo__aiuto">Prima incassa tutti i conti aperti ({conti.length}).</p>}
+                <button type="button" className="pulsante pulsante--largo" disabled={conti.length > 0} onClick={chiudi}>Chiudi di nuovo</button>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <p>Salva il riepilogo di oggi: dopo non cambia più.</p>
+            {conti.length > 0 && <p className="campo__aiuto">Prima incassa tutti i conti aperti ({conti.length}).</p>}
+            <button type="button" className="pulsante pulsante--primario pulsante--largo" disabled={conti.length > 0} onClick={chiudi}>Chiudi la giornata</button>
+          </>
+        )}
+        {erroreChiusura && !chiusura && <p className="campo__errore" role="alert">Chiusura non salvata: riprova.</p>}
       </section>
 
       <Pannello

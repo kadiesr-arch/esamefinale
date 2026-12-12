@@ -98,22 +98,52 @@ export function incassa(conto, metodo, pagamenti = null) {
 
 /** Riepilogo degli incassi di oggi. */
 export function reportOggi(archivio, adesso = new Date()) {
-  const oggi = archivio.incassi.filter((i) => new Date(i.ora).toDateString() === adesso.toDateString())
+  return reportPeriodo(archivio, 1, adesso)
+}
+
+/** Primo istante del periodo: mezzanotte di `giorni - 1` giorni fa. */
+function inizioPeriodo(giorni, adesso) {
+  const d = new Date(adesso)
+  d.setHours(0, 0, 0, 0)
+  d.setDate(d.getDate() - (giorni - 1))
+  return d
+}
+
+/** Riepilogo degli incassi degli ultimi `giorni` giorni (1 = elenco), con l'incasso per ora del giorno. */
+export function reportPeriodo(archivio, giorni, adesso = new Date()) {
+  const da = inizioPeriodo(giorni, adesso)
+  const elenco = archivio.incassi.filter((i) => new Date(i.ora) >= da)
   // con la divisione alla romana ogni quota conta nel suo metodo (contanti o carta)
-  const per = (m) => oggi.reduce((s, i) => s + (i.pagamenti ? i.pagamenti.filter((p) => p.metodo === m).reduce((t, p) => t + p.importo, 0) : i.metodo === m ? i.totale : 0), 0)
+  const per = (m) => elenco.reduce((s, i) => s + (i.pagamenti ? i.pagamenti.filter((p) => p.metodo === m).reduce((t, p) => t + p.importo, 0) : i.metodo === m ? i.totale : 0), 0)
   const piatti = new Map()
-  for (const r of oggi.flatMap((i) => i.righe).filter((r) => r.quantita > 0)) piatti.set(r.nome, (piatti.get(r.nome) ?? 0) + r.quantita)
+  for (const r of elenco.flatMap((i) => i.righe).filter((r) => r.quantita > 0)) piatti.set(r.nome, (piatti.get(r.nome) ?? 0) + r.quantita)
   const top = [...piatti].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nome, quantita]) => ({ nome, quantita }))
-  const sommaTipo = (t) => oggi.filter((i) => i.tipo === t).reduce((s, i) => s + i.totale, 0)
+  const sommaTipo = (t) => elenco.filter((i) => i.tipo === t).reduce((s, i) => s + i.totale, 0)
   return {
-    conti: oggi.length,
+    conti: elenco.length,
     totale: per('contanti') + per('carta'),
     contanti: per('contanti'),
     carta: per('carta'),
-    sconti: oggi.reduce((s, i) => s + (i.sconto ?? 0), 0),
-    omaggi: oggi.reduce((s, i) => s + (i.omaggi ?? 0), 0),
-    annulli: oggi.reduce((s, i) => s + (i.annulli ?? 0), 0),
+    sconti: elenco.reduce((s, i) => s + (i.sconto ?? 0), 0),
+    omaggi: elenco.reduce((s, i) => s + (i.omaggi ?? 0), 0),
+    annulli: elenco.reduce((s, i) => s + (i.annulli ?? 0), 0),
+    perOra: Array.from({ length: 24 }, (_, h) => elenco.filter((i) => new Date(i.ora).getHours() === h).reduce((s, i) => s + i.totale, 0)),
     perTipo: { tavolo: sommaTipo('tavolo'), asporto: sommaTipo('asporto'), banco: sommaTipo('banco') },
     top,
   }
+}
+
+/** La chiusura di un giorno (se c'è). giorno = new Date().toDateString() */
+export function chiusuraDi(archivio, giorno) {
+  return archivio.chiusure.find((c) => c.giorno === giorno) ?? null
+}
+
+/**
+ * Chiude la giornata: salva una copia fissa del report di oggi (non cambia più).
+ * Restituisce false se non riesce a salvare.
+ */
+export function chiudiGiornata(archivio, adesso = new Date()) {
+  const r = reportOggi(archivio, adesso)
+  const chiusura = { giorno: adesso.toDateString(), ora: adesso.toISOString(), totale: r.totale, contanti: r.contanti, carta: r.carta, conti: r.conti, sconti: r.sconti, omaggi: r.omaggi, annulli: r.annulli }
+  return aggiornaArchivio((a) => ({ ...a, chiusure: [...a.chiusure.filter((c) => c.giorno !== chiusura.giorno), chiusura] }))
 }

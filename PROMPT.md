@@ -152,10 +152,11 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Fatto Step 3 · pezzo 5: prenotazioni alla Sala** (12/12). `src/data/prenotazioni.js` + `PrenotazioniSala.jsx` (in cima alle sezioni della Sala).
   - `/prenota` ora salva la prenotazione nell'archivio (`prenotazioni`, stati `attesa` → `arrivata` | `annullata`, codice `P-1234`).
   - La Sala vede **solo oggi**, per orario. "Arrivati": sceglie un tavolo libero e **lo apre da solo** con i coperti = persone. "Non venuti": la toglie.
-- **Step 5 · migliorie (12/12), piano:** 1 avviso non confermati ✅ · 2 sconti/omaggi/annulli ✅ · 3 alla romana ✅ · 4 report più giorni + grafico + chiusura · 5 tavolo prenotato in anticipo · 6 controllo posti. Poi **Step 6: Supabase** (l'utente non ha ancora l'account: guidarla).
+- **Step 5 · migliorie (12/12), piano:** 1 avviso non confermati ✅ · 2 sconti/omaggi/annulli ✅ · 3 alla romana ✅ · 4 report più giorni + grafico + chiusura ✅ · 5 tavolo prenotato in anticipo · 6 controllo posti. Poi **Step 6: Supabase** (l'utente non ha ancora l'account: guidarla).
   - Pezzo 1 fatto: se un tavolo ha giri non confermati, la Cassa al primo clic mostra un avviso ("Torna indietro" / "Incassa lo stesso"); all'incasso quei giri si chiudono.
   - Pezzo 2 fatto: nel conto, per ogni riga "Offri 1" (resta a 0 €, conta nei venduti), "Annulla 1" (tolto) e "Ripristina"; sconto in € o %. Salvati nell'incasso (`sconto`, `omaggi`, `annulli`) e sommati nel report di oggi (`applicaModifiche` in `cassa.js`).
   - Pezzo 3 fatto: alla romana (1–20 persone), ogni quota in contanti o carta, l'ultima paga il resto; un solo incasso con `pagamenti`, il report somma ogni quota nel suo metodo. Dopo la prima quota il conto è bloccato e non si apre un altro conto finché non è finito. Limiti: le quote a metà si perdono ricaricando la pagina; nessun avviso se il totale cambia a metà.
+  - Pezzo 4 fatto: report Oggi / 7 / 30 giorni (`reportPeriodo`), grafico a barre dell'incasso per ora (con tabella), "Chiudi la giornata" salva una copia fissa in `chiusure` (solo senza conti aperti; "Chiudi di nuovo" se arrivano incassi dopo).
 - **Per la versione complessa (rimandato di proposito, 12/12):**
   - **Cassa:** sconti in € o %, omaggi e annulli; divisione alla romana; avviso "ci sono ordini non confermati" prima di incassare un tavolo
     (oggi i giri non confermati si chiudono senza avviso); report di più giorni e grafico per ora; chiusura di fine giornata.
