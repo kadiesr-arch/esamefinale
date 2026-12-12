@@ -193,6 +193,10 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   (l'originale resta in `FINALE/`). Logo grande (medaglione) e favicon invariati.
 - **Allergeni** in `menu.json`: stime da verificare.
 - **Step 4 preparato (12/12):** `public/_redirects` (regola indirizzi), `netlify.toml` (build) e guida Netlify in `ISTRUZIONI-PIN.md`. Controlli tutti verdi. Resta all'utente: collegare il repository a Netlify, inserire i 5 PIN come variabili e provare `/tavolo/5` online da telefono.
+- **Online (Step 4 fatto, 12/12):** il sito è pubblicato su Netlify: **https://esamefinale.netlify.app** (si aggiorna da solo a ogni merge su `main`).
+  Provati online: `/tavolo/5` anche ricaricando e l'ingresso in `/staff` con il PIN (i 5 PIN sono variabili d'ambiente su Netlify, non nel repository).
+  Se si cambiano i PIN: Netlify → Environment variables, poi *Deploys → Clear cache and deploy site*.
+  **Non ancora provato online:** il giro completo (Sala apre tavolo → ordine → reparti → Cassa). Va fatto nello stesso browser (dati in `localStorage`).
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
 - **Colori:** tutti i colori stanno in `src/styles/tokens.css` (palette `--sito-*` per la vetrina, `--carta-*` per il menu da sfogliare); nei `.css` dei componenti si usano solo variabili (11/12).
