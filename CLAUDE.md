@@ -10,7 +10,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Non generare alcun codice o file finché non ricevi un'istruzione esplicita di sblocco o approvazione (es. "procedi con lo step 1").
 - Procedi per step incrementali (Setup e token → Layout mobile-first → Logica core e dati mock → Stati e rifinitura). **Un commit Git dopo ogni step funzionante.**
 - L'utente non è esperta: spiega le scelte in modo semplice.
-- **Non cancellare nulla in `FINALE/`** (materiale del vecchio progetto) finché l'utente non conferma che tutto funziona.
 
 ## 1b. Risparmio crediti
 - Risposte brevi e semplici, senza ripetere cose già dette.
@@ -48,7 +47,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Una sessione alla volta** sugli stessi file: si unisce la pull request su GitHub prima di aprire una nuova sessione.
 - **Commit piccoli**, uno per ogni pezzo funzionante, con messaggio in italiano che dice cosa cambia.
 - **Niente nuove librerie** senza spiegare perché servono.
-- **Prima di dire "finito":** skill `controlli` (lint, build, PIN, dati, accessibilità, `FINALE/`) tutta verde.
+- **Prima di dire "finito":** skill `controlli` (lint, build, PIN, dati, accessibilità) tutta verde.
 - **Prima del commit di fine step:** agente `revisore` (controlla e non modifica) con verdetto APPROVATO.
 - Strumenti in `.claude/`: `skills/controlli/` (controlli automatici) e `agents/revisore.md` (revisione). Le regole valgono solo per questo progetto (React + Vite): non copiare regole di altri progetti (Python, Angular, MySQL).
 
@@ -59,4 +58,3 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Token CSS** (`src/styles/tokens.css`): palette grezza (`--vino-*`, `--oro-*`, `--crema-*`, `--bruno-*`) → token semantici `--c-*` che i componenti devono usare; sovrascritture in `[data-tema='scuro']` e `.dyslexia-mode`. Colori degli stati comanda: `--c-inviata`, `--c-preparazione`, `--c-pronta`, `--c-servita` (+ `-bg`).
 - **`src/data/menu.json`**: `categorie` (ognuna con il suo `reparto`: pizza/cucina/bar) e `piatti` con `codice` univoco (`PZ-01`, `BE-02`…), `prezzo`, `allergeni` (14 UE), `etichette`, `foto` (`/foto/<codice>.webp` in `public/foto/`) e `disponibile` (falso = esaurito, nascosto ai clienti). Il reparto decide su quale schermo arriva la comanda.
 - **PIN:** `src/config/pin.js` (`RUOLI_STAFF`, `ruoloDaPin`, `ruoliSenzaPin`), letti da `import.meta.env.VITE_PIN_*`.
-- `FINALE/` contiene il vecchio progetto e materiale di riferimento: non fa parte della build.

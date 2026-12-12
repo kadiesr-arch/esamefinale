@@ -15,7 +15,7 @@ mai per cambiare file, fare commit o push.
 - Guarda cosa è cambiato rispetto a main: `git diff --stat origin/main` e `git status --porcelain`.
 
 ## Cosa controlli
-1. **Controlli automatici:** segui la skill `controlli` (allineamento con main, lint, build, PIN, dati, stile, `FINALE/`).
+1. **Controlli automatici:** segui la skill `controlli` (allineamento con main, lint, build, PIN, dati, stile).
 2. **Regole di `CLAUDE.md`:** mobile-first da 375px, aree cliccabili ≥ 44px, tema scuro senza bianco o nero puro,
    modalità lettura facilitata, un file `.css` accanto ai componenti con stili propri, niente TypeScript,
    niente librerie CSS, niente nuove librerie senza motivo.
