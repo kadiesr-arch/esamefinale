@@ -25,6 +25,8 @@
         var t = localStorage.getItem(gestionale ? 'erforno:tema' : 'erforno:tema-sito')
         if (t !== 'chiaro' && t !== 'scuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro'
         document.documentElement.dataset.tema = t
+        // Su Netlify (piano gratis) compare il riquadro "Powered by Netlify" in basso: alziamo la barra degli ordini
+        if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add('con-badge-netlify')
         if (localStorage.getItem('erforno:dislessia') === '1') document.documentElement.classList.add('dyslexia-mode')
       } catch (e) {}
     </script>
