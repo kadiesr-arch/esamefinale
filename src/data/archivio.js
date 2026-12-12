@@ -84,7 +84,7 @@ if (typeof window !== 'undefined') {
 // Supabase (se configurato): all'avvio si scaricano i dati, poi si ascoltano i cambiamenti
 if (typeof window !== 'undefined') {
   scaricaArchivio().then((dati) => {
-    if (dati) riceviDaSupabase(dati)
+    if (dati?.versione === VERSIONE) riceviDaSupabase(dati)
     else if (localStorage.getItem(CHIAVE)) caricaArchivio(leggiArchivio()) // prima volta: tabella vuota
   })
   ascoltaArchivio(riceviDaSupabase)

@@ -7,6 +7,7 @@ create table if not exists public.archivio (
 );
 
 -- Permessi: il sito (chiave anon) può leggere e scrivere. Va bene per l'esame (dati di fantasia).
+grant select, insert, update on public.archivio to anon;
 alter table public.archivio enable row level security;
 drop policy if exists "sito legge" on public.archivio;
 drop policy if exists "sito scrive" on public.archivio;
