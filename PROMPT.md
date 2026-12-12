@@ -210,7 +210,9 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Tema scuro unico (11/12):** gestionale e ordini usano gli stessi colori scuri della vetrina (bruno-vino, oro, crema); i colori degli stati delle comande restano blu/giallo/verde/grigio.
 - La cartella `FINALE/` è stata **eliminata il 12/12** su conferma dell'utente (dopo la prova completa online). Il vecchio materiale resta nella cronologia Git.
 - **Step 6 · Supabase (12/12):** progetto Supabase dell'utente collegato. `src/data/supabase.js` (libreria `@supabase/supabase-js`) salva l'intero archivio in **una riga** (`id = 1`, colonna `dati` jsonb) della tabella `archivio` e riceve i cambiamenti in tempo reale; `archivio.js` tiene il `localStorage` come copia locale. Senza `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (in `.env` e su Netlify) il sito funziona come prima. Script tabella e permessi: `supabase/archivio.sql`.
-  - Provati da qui lettura e salvataggio ✅; tempo reale da provare con due dispositivi (Database → Publications → `supabase_realtime` deve includere `archivio`).
+  - Provati da qui lettura e salvataggio ✅; tempo reale provato online con due dispositivi ✅ (variabili Netlify: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, non segrete; dopo il deploy servono alcuni minuti). **Step 6 chiuso.**.
   - Limite: ogni salvataggio sostituisce tutta la riga, quindi se due dispositivi salvano nello stesso istante vince l'ultimo.
   - Limite: chiunque abbia l'indirizzo del sito può leggere e scrivere (dati di fantasia, va bene per l'esame).
   - **Prossimo:** pagina **Menu** nel gestionale per il titolare (prezzi, nomi, disponibilità; salvati su Supabase). Fare prima le domande.
+- **Foto base salvate (12/12)** in `materiali/basi/` (fuori da `public/`, non pubblicate) con istruzioni in `LEGGIMI.md`.
+- **Pagina Menu per il titolare: non si fa** (scelta dell'utente, 12/12). Sviluppo futuro: modifica di prezzi, nomi, disponibilità e piatti dal gestionale, salvati su Supabase.
