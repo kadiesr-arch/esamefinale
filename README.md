@@ -19,7 +19,7 @@ e aiuta il personale a gestirli durante il servizio, con schermate semplici da l
 - React 19 + Vite (JavaScript), React Router
 - CSS puro con variabili (nessuna libreria CSS)
 - Icone lucide-react, font ospitati con @fontsource
-- Dati in localStorage con sincronizzazione su Supabase
+- Dati nel browser (localStorage), archivio condiviso su Supabase
 - Pubblicazione su Netlify
 - Controllo del codice con oxlint
 

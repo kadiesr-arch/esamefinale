@@ -14,7 +14,7 @@ const TITOLI = [
   [/^\/prenota$/, 'Prenota un tavolo'],
   [/^\/asporto\/ordine\//, 'Il tuo ordine d’asporto'],
   [/^\/asporto$/, 'Ordina d’asporto'],
-  [/^\/(tablet|tavolo)\/(\w+)/, (m) => `Ordina al tavolo ${m[2]}`],
+  [/^\/(tablet|tavolo)\/(\d+)/, (m) => `Ordina al tavolo ${m[2]}`],
   [/^\/staff$/, 'Accesso personale'],
   [/^\/staff\//, 'Gestionale'],
 ]

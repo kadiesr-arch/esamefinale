@@ -23,7 +23,6 @@
   list-style: none;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
 }
 
 /* Le voci non si restringono: si scorre di lato invece di tagliarle */

@@ -26,7 +26,7 @@ const PaginaRuolo = lazy(() => import('./pages/staff/PaginaRuolo.jsx'))
 export default function App() {
   return (
     <ErroreCaricamento>
-    <TitoloScheda />
+      <TitoloScheda />
     <Suspense fallback={<Caricamento />}>
       <Routes>
         {/* Sito vetrina: intestazione e footer comuni */}
