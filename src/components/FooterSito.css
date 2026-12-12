@@ -142,14 +142,6 @@
   gap: var(--sp-2);
 }
 
-.footer-sito__staff {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  min-height: var(--tocco-min);
-  color: var(--f-testo-2) !important;
-}
-
 @media (min-width: 700px) {
   .footer-sito__colonne {
     grid-template-columns: 1fr 1fr;

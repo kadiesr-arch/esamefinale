@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Lock, Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { VOCI_SITO } from '../config/sito.js'
 import locale, { indirizzoCompleto, linkMappa, linkTelefono } from '../data/locale.js'
 import { GIORNI, testoFasce } from '../utils/orari.js'
@@ -72,9 +72,6 @@ export default function FooterSito() {
           <span>
             © {anno} {locale.nome}
           </span>
-          <Link to="/staff" className="footer-sito__staff">
-            <Lock aria-hidden="true" size={14} strokeWidth={1.8} /> Area personale
-          </Link>
         </p>
       </div>
     </footer>
