@@ -93,7 +93,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Il personale entra dal link "Area personale" nel footer.
   - **Stile del sito diverso dal gestionale (deciso l'11/12):** "elegante scuro" (bruno-vino quasi nero, oro, crema), ispirato
     a pizzium.com (pizza enorme in apertura, pulsanti grandi impilati, sezioni divise foto|testo, mosaico di foto, footer a fascia
-    colorata con logo grande al centro). Il sito ha un **tema suo** (`erforno:tema-sito`, scuro all'inizio), separato da quello
+    colorata con logo grande al centro). Il sito ha un **tema suo** (`erforno:tema-sito`; all'inizio segue il tema del dispositivo, dal 12/12), separato da quello
     del gestionale (`erforno:tema`): `useTema('sito')` e `<InterruttoriAccessibilita area="sito" />`.
   - **Intestazione del sito:** logo al centro e voci ai lati (da 1100 px), trasparente sopra la foto della Home e piena scorrendo;
     su telefono ☰ apre un menu a tutto schermo (`<dialog>`).

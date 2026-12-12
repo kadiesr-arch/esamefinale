@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 // Chiavi usate in localStorage (le stesse lette dallo script in index.html)
 export const CHIAVE_TEMA = 'erforno:tema'
-// Il sito vetrina ha un tema suo, scuro all'inizio (stile elegante), separato da quello del gestionale
+// Il sito vetrina ha un tema suo (all'inizio segue il dispositivo), separato da quello del gestionale
 export const CHIAVE_TEMA_SITO = 'erforno:tema-sito'
 export const CHIAVE_DISLESSIA = 'erforno:dislessia'
 
@@ -25,13 +25,12 @@ function scrivi(chiave, valore) {
 function temaIniziale(area) {
   const salvato = leggi(area === 'sito' ? CHIAVE_TEMA_SITO : CHIAVE_TEMA)
   if (salvato === 'chiaro' || salvato === 'scuro') return salvato
-  if (area === 'sito') return 'scuro'
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro'
 }
 
 /**
  * Tema chiaro/scuro, salvato in localStorage e applicato a <html data-tema>.
- * `area`: 'gestionale' (ordini e personale) oppure 'sito' (sito vetrina, scuro all'inizio).
+ * `area`: 'gestionale' (ordini e personale) oppure 'sito' (sito vetrina).
  * Ogni area ricorda la sua scelta: entrando in una pagina si applica il tema di quell'area.
  */
 export function useTema(area = 'gestionale') {
