@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Pannello from '../../components/Pannello.jsx'
 import Quantita from '../../components/Quantita.jsx'
 import { COPERTI_MAX, NUMERO_TAVOLI, apriTavolo, cambiaCoperti, liberaTavolo, tavoloAperto } from '../../data/tavoli.js'
+import { tavoliPrenotati } from '../../data/prenotazioni.js'
 import { ICONE_TAVOLO } from '../../config/icone.js'
 import { ora } from '../../utils/formato.js'
 import './MappaTavoli.css'
@@ -14,7 +15,8 @@ const STATI = {
 }
 
 /** Situazione di un tavolo: aperto o no, e se c'è qualcosa da fare. */
-function situazione(archivio, numero) {
+function situazione(archivio, numero, prenotati = tavoliPrenotati(archivio)) {
+  const prenotato = prenotati[numero] ?? null // prenotazione di oggi con questo tavolo assegnato
   const tavolo = tavoloAperto(archivio, numero)
   const conto = archivio.chiamate.some((c) => c.tavolo === numero && c.tipo === 'conto' && !c.fatta)
   const daConfermare = archivio.giri.filter(
@@ -26,7 +28,7 @@ function situazione(archivio, numero) {
   const pronti = archivio.comande.filter((c) => idGiri.has(c.giroId) && c.stato === 'pronta').length
   const giri = giriAperti.length
   const stato = conto ? 'conto' : daConfermare > 0 ? 'confermare' : pronti > 0 ? 'pronti' : null
-  return { numero, tavolo, stato, daConfermare, pronti, giri }
+  return { numero, tavolo, stato, daConfermare, pronti, giri, prenotato }
 }
 
 /**
@@ -36,7 +38,8 @@ function situazione(archivio, numero) {
  */
 export default function MappaTavoli({ archivio }) {
   const [scelto, setScelto] = useState(null)
-  const tavoli = Array.from({ length: NUMERO_TAVOLI }, (_, i) => situazione(archivio, i + 1))
+  const prenotati = tavoliPrenotati(archivio) // calcolato una volta per tutta la mappa
+  const tavoli = Array.from({ length: NUMERO_TAVOLI }, (_, i) => situazione(archivio, i + 1, prenotati))
   const occupati = tavoli.filter((t) => t.tavolo).length
 
   return (
@@ -49,10 +52,10 @@ export default function MappaTavoli({ archivio }) {
           <li key={t.numero}>
             <button
               type="button"
-              className={`tavolo${t.tavolo ? ' tavolo--occupato' : ''}${t.stato ? ` tavolo--${t.stato}` : ''}`}
+              className={`tavolo${t.tavolo ? ' tavolo--occupato' : ''}${!t.tavolo && t.prenotato ? ' tavolo--prenotato' : ''}${t.stato ? ` tavolo--${t.stato}` : ''}`}
               onClick={() => setScelto(t.numero)}
               aria-label={`Tavolo ${t.numero}: ${
-                t.tavolo ? `occupato, ${t.tavolo.coperti} coperti` : 'libero'
+                t.tavolo ? `occupato, ${t.tavolo.coperti} coperti` : t.prenotato ? `prenotato alle ${t.prenotato.ora} per ${t.prenotato.nome}` : 'libero'
               }${t.stato ? `, ${STATI[t.stato].toLowerCase()}` : ''}`}
             >
               <span className="tavolo__pizza">
@@ -67,7 +70,7 @@ export default function MappaTavoli({ archivio }) {
                 <span className="tavolo__numero" aria-hidden="true">{t.numero}</span>
               </span>
               <span className="tavolo__info" aria-hidden="true">
-                {t.tavolo ? `${t.tavolo.coperti} pers.` : 'Libero'}
+                {t.tavolo ? `${t.tavolo.coperti} pers.` : t.prenotato ? `Prenotato ${t.prenotato.ora}` : 'Libero'}
               </span>
               {t.stato && (
                 <span className="tavolo__stato" aria-hidden="true">{STATI[t.stato]}</span>
@@ -144,6 +147,11 @@ function PannelloTavolo({ dati, onChiudi }) {
     <Pannello aperto={Boolean(dati)} onChiudi={chiudi} titolo={dati ? `Tavolo ${dati.numero}` : ''} piede={piede}>
       {dati && !tavolo && (
         <div className="pannello-tavolo">
+          {dati.prenotato && (
+            <p className="pannello-tavolo__prenotato" role="note">
+              Prenotato alle {dati.prenotato.ora} per {dati.prenotato.nome} ({dati.prenotato.persone} pers.). Se arrivano loro, usa “Arrivati” nelle prenotazioni.
+            </p>
+          )}
           <p>Il tavolo è libero. Quante persone si siedono?</p>
           <Quantita
             valore={coperti}

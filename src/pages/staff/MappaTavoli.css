@@ -213,3 +213,18 @@
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+/* Tavolo libero ma prenotato per oggi */
+.tavolo--prenotato .tavolo__info {
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--c-preparazione-bg);
+  color: var(--c-testo);
+  font-weight: 700;
+}
+
+.pannello-tavolo__prenotato {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-s);
+  background: var(--c-preparazione-bg);
+}
