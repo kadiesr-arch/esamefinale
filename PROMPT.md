@@ -214,3 +214,5 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Limite: ogni salvataggio sostituisce tutta la riga, quindi se due dispositivi salvano nello stesso istante vince l'ultimo.
   - Limite: chiunque abbia l'indirizzo del sito può leggere e scrivere (dati di fantasia, va bene per l'esame).
   - **Prossimo:** pagina **Menu** nel gestionale per il titolare (prezzi, nomi, disponibilità; salvati su Supabase). Fare prima le domande.
+- **Foto base salvate (12/12)** in `materiali/basi/` (fuori da `public/`, non pubblicate) con istruzioni in `LEGGIMI.md`.
+- **Pagina Menu per il titolare: non si fa** (scelta dell'utente, 12/12). Sviluppo futuro: modifica di prezzi, nomi, disponibilità e piatti dal gestionale, salvati su Supabase.
