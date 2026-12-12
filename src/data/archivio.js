@@ -85,7 +85,7 @@ if (typeof window !== 'undefined') {
 if (typeof window !== 'undefined') {
   scaricaArchivio().then((dati) => {
     if (dati?.versione === VERSIONE) riceviDaSupabase(dati)
-    else if (localStorage.getItem(CHIAVE)) caricaArchivio(leggiArchivio()) // prima volta: tabella vuota
+    else if (leggiArchivio() !== VUOTO) caricaArchivio(leggiArchivio()) // prima volta: tabella vuota
   })
   ascoltaArchivio(riceviDaSupabase)
 }

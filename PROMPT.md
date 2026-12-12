@@ -211,5 +211,6 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - La cartella `FINALE/` è stata **eliminata il 12/12** su conferma dell'utente (dopo la prova completa online). Il vecchio materiale resta nella cronologia Git.
 - **Step 6 · Supabase (12/12):** progetto Supabase dell'utente collegato. `src/data/supabase.js` (libreria `@supabase/supabase-js`) salva l'intero archivio in **una riga** (`id = 1`, colonna `dati` jsonb) della tabella `archivio` e riceve i cambiamenti in tempo reale; `archivio.js` tiene il `localStorage` come copia locale. Senza `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (in `.env` e su Netlify) il sito funziona come prima. Script tabella e permessi: `supabase/archivio.sql`.
   - Provati da qui lettura e salvataggio ✅; tempo reale da provare con due dispositivi (Database → Publications → `supabase_realtime` deve includere `archivio`).
+  - Limite: ogni salvataggio sostituisce tutta la riga, quindi se due dispositivi salvano nello stesso istante vince l'ultimo.
   - Limite: chiunque abbia l'indirizzo del sito può leggere e scrivere (dati di fantasia, va bene per l'esame).
   - **Prossimo:** pagina **Menu** nel gestionale per il titolare (prezzi, nomi, disponibilità; salvati su Supabase). Fare prima le domande.
