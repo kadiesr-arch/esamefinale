@@ -119,3 +119,17 @@
   background: var(--c-superficie-2);
   font-weight: 700;
 }
+
+/* Avviso: ordini del tavolo ancora non confermati */
+.cassa__avviso {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-s);
+  background: var(--c-preparazione-bg);
+  color: var(--c-testo);
+}
+.cassa__avviso svg {
+  color: var(--c-preparazione);
+  vertical-align: -4px;
+}

@@ -19,7 +19,7 @@ function unisciRighe(righe) {
 }
 
 /**
- * Conti da incassare adesso. Ognuno: { chiave, tipo, titolo, righe, coperti, totaleCoperti, totale, dal, rif }
+ * Conti da incassare adesso. Ognuno: { chiave, tipo, titolo, righe, coperti, totaleCoperti, totale, dal, rif, nonConfermati? }
  * - tavoli: giri confermati non annullati + coperti × coperto
  * - asporto: ordini non ancora pagati
  * - banco: conti chiusi dal Bar
@@ -29,9 +29,11 @@ export function contiDaIncassare(archivio, coperto) {
   for (const [numero, t] of Object.entries(archivio.tavoli)) {
     const giri = archivio.giri.filter((g) => g.tipo === 'tavolo' && String(g.tavolo) === numero && !g.chiuso && g.confermato && !g.annullato)
     if (giri.length === 0) continue
+    // giri ancora da confermare: la Cassa avvisa prima di incassare (all'incasso si chiudono)
+    const nonConfermati = archivio.giri.filter((g) => g.tipo === 'tavolo' && String(g.tavolo) === numero && !g.chiuso && !g.confermato && !g.annullato).length
     const righe = unisciRighe(giri.flatMap((g) => g.righe))
     const totaleCoperti = t.coperti * coperto
-    conti.push({ chiave: `t${numero}`, tipo: 'tavolo', titolo: `Tavolo ${numero}`, righe, coperti: t.coperti, totaleCoperti, totale: somma(righe) + totaleCoperti, dal: t.aperto, rif: numero })
+    conti.push({ chiave: `t${numero}`, tipo: 'tavolo', titolo: `Tavolo ${numero}`, righe, coperti: t.coperti, totaleCoperti, totale: somma(righe) + totaleCoperti, dal: t.aperto, rif: numero, nonConfermati })
   }
   for (const g of archivio.giri) {
     if (g.tipo !== 'asporto' || g.annullato || g.chiuso || g.asporto?.pagato) continue

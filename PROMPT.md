@@ -152,6 +152,8 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
 - **Fatto Step 3 · pezzo 5: prenotazioni alla Sala** (12/12). `src/data/prenotazioni.js` + `PrenotazioniSala.jsx` (in cima alle sezioni della Sala).
   - `/prenota` ora salva la prenotazione nell'archivio (`prenotazioni`, stati `attesa` → `arrivata` | `annullata`, codice `P-1234`).
   - La Sala vede **solo oggi**, per orario. "Arrivati": sceglie un tavolo libero e **lo apre da solo** con i coperti = persone. "Non venuti": la toglie.
+- **Step 5 · migliorie (12/12), piano:** 1 avviso non confermati ✅ · 2 sconti/omaggi/annulli · 3 alla romana · 4 report più giorni + grafico + chiusura · 5 tavolo prenotato in anticipo · 6 controllo posti. Poi **Step 6: Supabase** (l'utente non ha ancora l'account: guidarla).
+  - Pezzo 1 fatto: se un tavolo ha giri non confermati, la Cassa al primo clic mostra un avviso ("Torna indietro" / "Incassa lo stesso"); all'incasso quei giri si chiudono.
 - **Per la versione complessa (rimandato di proposito, 12/12):**
   - **Cassa:** sconti in € o %, omaggi e annulli; divisione alla romana; avviso "ci sono ordini non confermati" prima di incassare un tavolo
     (oggi i giri non confermati si chiudono senza avviso); report di più giorni e grafico per ora; chiusura di fine giornata.

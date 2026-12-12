@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Banknote, CreditCard } from 'lucide-react'
+import { Banknote, CreditCard, TriangleAlert } from 'lucide-react'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import Pannello from '../../components/Pannello.jsx'
 import { ICONE_ORDINE } from '../../config/icone.js'
@@ -21,6 +21,7 @@ export default function PaginaCassa() {
   const [metodo, setMetodo] = useState('contanti')
   const [dato, setDato] = useState('')
   const [errore, setErrore] = useState(false)
+  const [avviso, setAvviso] = useState(false) // avviso "ordini non confermati" mostrato
 
   if (fase === 'caricamento') return <p role="status">Carico la Cassa…</p>
   if (fase === 'errore') {
@@ -43,9 +44,14 @@ export default function PaginaCassa() {
     setMetodo('contanti')
     setDato('')
     setErrore(false)
+    setAvviso(false)
   }
 
   function conferma() {
+    if (conto.nonConfermati > 0 && !avviso) {
+      setAvviso(true)
+      return
+    }
     const ok = incassa(conto, metodo)
     setErrore(!ok)
     if (ok) setScelto(null)
@@ -107,8 +113,17 @@ export default function PaginaCassa() {
             <div className="riepilogo">
               <p className="riepilogo__totale"><span>Totale</span><strong>{euro(conto.totale)}</strong></p>
               {errore && <p className="campo__errore" role="alert">Incasso non salvato: riprova.</p>}
+              {avviso && (
+                <div className="cassa__avviso" role="alert">
+                  <p>
+                    <TriangleAlert aria-hidden="true" size={20} />{' '}
+                    {conto.nonConfermati === 1 ? 'C\'è 1 ordine non confermato' : `Ci sono ${conto.nonConfermati} ordini non confermati`}: incassando verrà chiuso senza essere servito né pagato.
+                  </p>
+                  <button type="button" className="pulsante pulsante--largo" onClick={() => setAvviso(false)}>Torna indietro</button>
+                </div>
+              )}
               <button type="button" className="pulsante pulsante--primario pulsante--largo" disabled={!puoIncassare} onClick={conferma}>
-                Incassa {euro(conto.totale)}
+                {avviso ? 'Incassa lo stesso' : 'Incassa'} {euro(conto.totale)}
               </button>
             </div>
           )
