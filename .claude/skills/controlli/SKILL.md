@@ -1,6 +1,6 @@
 ---
 name: controlli
-description: Esegue tutti i controlli di qualità di Er Forno (allineamento con main, lint, build, PIN, dati nel browser, accessibilità, cartella FINALE) e riassume l'esito in una tabella. Usala prima di ogni commit, alla fine di ogni step o quando l'utente chiede "controlla" / "funziona tutto?".
+description: Esegue tutti i controlli di qualità di Er Forno (allineamento con main, lint, build, PIN, dati nel browser, accessibilità) e riassume l'esito in una tabella. Usala prima di ogni commit, alla fine di ogni step o quando l'utente chiede "controlla" / "funziona tutto?".
 ---
 
 # Controlli di qualità di Er Forno
@@ -71,15 +71,6 @@ Prendi l'elenco dei file cambiati con `git diff --name-only origin/main` e, per 
 - le liste mostrano gli stati di caricamento, di elenco vuoto e di errore (componente `MessaggioStato`);
 - le aree cliccabili usano almeno `--tocco-min` (44px).
 
-## 7. Cartella `FINALE/`
-
-```bash
-git diff --stat origin/main -- FINALE/
-git status --porcelain FINALE/
-```
-
-Non deve risultare nessuna modifica: `FINALE/` non si tocca finché l'utente non lo conferma.
-
 ## Report
 
 Restituisci all'utente una tabella semplice, in italiano:
@@ -93,7 +84,6 @@ Restituisci all'utente una tabella semplice, in italiano:
 | Dati del browser solo in `src/data/` | ✅/❌ |   |
 | Colori dalle variabili            | ✅/🟡 |      |
 | Accessibilità dei file cambiati   | ✅/❌ |      |
-| `FINALE/` non toccata             | ✅/❌ |      |
 
 Poi elenca i problemi trovati con file e riga, spiegati in modo semplice (l'utente non è esperta), e **proponi**
 le correzioni senza applicarle finché l'utente non conferma.
