@@ -124,3 +124,8 @@
   flex-wrap: wrap;
   gap: var(--sp-2);
 }
+
+.prenotazione__assegnato {
+  font-weight: 700;
+  color: var(--c-primario-testo);
+}

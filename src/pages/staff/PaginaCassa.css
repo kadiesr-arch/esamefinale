@@ -114,8 +114,145 @@
   flex: 1;
 }
 
-.cassa__metodi .pulsante[aria-pressed='true'] {
+.cassa__metodi .pulsante[aria-pressed='true'],
+.cassa__periodi .pulsante[aria-pressed='true'],
+.cassa__sconto-tipo .pulsante[aria-pressed='true'] {
   border-color: var(--c-indicatore);
   background: var(--c-superficie-2);
   font-weight: 700;
+}
+
+/* Avviso: ordini del tavolo ancora non confermati */
+.cassa__avviso {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-s);
+  background: var(--c-preparazione-bg);
+  color: var(--c-testo);
+}
+.cassa__avviso svg {
+  color: var(--c-preparazione);
+  vertical-align: -4px;
+}
+
+/* Righe del conto con omaggi e annulli */
+.cassa__righe li.cassa__riga {
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: var(--sp-1);
+  border-bottom: 1px solid var(--c-bordo);
+}
+.cassa__riga-nome {
+  display: grid;
+  flex: 1;
+}
+.cassa__riga-nome small {
+  color: var(--c-testo-2);
+}
+.cassa__barrato {
+  text-decoration: line-through;
+  color: var(--c-testo-2);
+}
+.cassa__azioni {
+  display: flex;
+  gap: var(--sp-1);
+  width: 100%;
+  justify-content: flex-end;
+}
+.cassa__voce {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--c-testo-2);
+}
+.cassa__sconto {
+  display: flex;
+  gap: var(--sp-2);
+}
+.cassa__sconto input {
+  flex: 1;
+  min-width: 0;
+}
+.cassa__sconto-tipo {
+  display: flex;
+  gap: var(--sp-1);
+}
+.cassa__sconto-tipo .pulsante {
+  min-width: var(--tocco-min);
+}
+
+.cassa__azioni .pulsante-icona:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cassa__voce--totale {
+  font-size: 1.15rem;
+  color: var(--c-testo);
+}
+
+/* Alla romana: scelta del numero di persone */
+.cassa__persone {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.cassa__persone strong {
+  min-width: 8em;
+  text-align: center;
+}
+.cassa__persone .pulsante-icona:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Report: periodo, grafico per ora, chiusura */
+.cassa__periodi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.cassa__grafico {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 140px;
+  padding-bottom: var(--sp-1);
+  border-bottom: 1px solid var(--c-bordo);
+}
+.cassa__colonna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+.cassa__barra {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--c-primario-testo); /* vino in chiaro, oro in scuro: si vede su tutti e due gli sfondi */
+}
+.cassa__ora {
+  font-size: 0.7rem;
+  color: var(--c-testo-2);
+}
+.cassa__tabella summary {
+  min-height: var(--tocco-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--c-primario-testo);
+}
+.cassa__tabella table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cassa__tabella th,
+.cassa__tabella td {
+  padding: var(--sp-1) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--c-bordo);
 }

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarCheck, Phone } from 'lucide-react'
 import TitoloSezione from '../../components/TitoloSezione.jsx'
-import { inviaPrenotazione } from '../../data/prenotazioni.js'
+import { inviaPrenotazione, postiLiberi } from '../../data/prenotazioni.js'
+import { useArchivio } from '../../hooks/useArchivio.js'
 import locale, { linkTelefono } from '../../data/locale.js'
 import { chiaveGiorno, minuti, orariPrenotabili } from '../../utils/orari.js'
 import './Prenota.css'
@@ -27,7 +28,10 @@ export default function Prenota() {
   const [campi, setCampi] = useState(VUOTO)
   const [errori, setErrori] = useState({})
   const [confermata, setConfermata] = useState(null)
-  const { personeMax, intervalloMinuti, ultimoIngressoPrimaChiusura } = locale.prenotazioni
+  const { personeMax, intervalloMinuti, ultimoIngressoPrimaChiusura, postiPrenotabili, durataTavoloMinuti } = locale.prenotazioni
+  const archivio = useArchivio()
+  // orario pieno: non restano abbastanza posti per le persone scelte
+  const pieno = (o) => postiLiberi(archivio, campi.data, o, postiPrenotabili, durataTavoloMinuti) < Number(campi.persone)
 
   const [oggi] = useState(() => new Date())
   const min = isoLocale(oggi)
@@ -58,6 +62,7 @@ export default function Prenota() {
     else if (campi.data < min || campi.data > max) e.data = 'Si può prenotare da oggi a due mesi.'
     else if (giornoChiuso) e.data = 'Quel giorno siamo chiusi: scegline un altro.'
     if (campi.data && !giornoChiuso && !campi.ora) e.ora = orari.length ? 'Scegli l’orario.' : 'Per oggi non ci sono più orari: scegli un altro giorno.'
+    else if (campi.ora && pieno(campi.ora)) e.ora = 'A quest’ora non ci sono più posti per tante persone: scegli un altro orario.'
     if (campi.nome.trim().length < 2) e.nome = 'Scrivi il tuo nome.'
     if (!/^\+?[\d\s]{8,15}$/.test(campi.telefono.trim())) e.telefono = 'Scrivi un numero di telefono valido (solo cifre).'
     if (campi.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campi.email)) e.email = 'L’email non sembra corretta.'
@@ -182,13 +187,17 @@ export default function Prenota() {
           )}
           {orari.length > 0 && (
             <div className="prenota__scelte-ora">
-              {orari.map((o, i) => (
-                <label key={o} className="scelta-ora">
+              {orari.map((o, i) => {
+                const oraPiena = pieno(o)
+                return (
+                <label key={o} className={`scelta-ora${oraPiena ? ' scelta-ora--pieno' : ''}`}>
                   {/* il primo orario ha l'id usato per portarci il cursore in caso di errore */}
-                  <input type="radio" name="ora" value={o} id={i === 0 ? 'pren-ora' : undefined} checked={campi.ora === o} onChange={cambia} />
-                  {o}
+                  <input type="radio" name="ora" value={o} id={i === 0 ? 'pren-ora' : undefined} checked={campi.ora === o} onChange={cambia} disabled={oraPiena && campi.ora !== o} />
+                  <span className="scelta-ora__ora">{o}</span>
+                  {oraPiena && <span className="scelta-ora__pieno">pieno</span>}
                 </label>
-              ))}
+                )
+              })}
             </div>
           )}
           {errore('ora')}

@@ -23,7 +23,9 @@
   "prenotazioni": {
     "personeMax": 12,
     "intervalloMinuti": 30,
-    "ultimoIngressoPrimaChiusura": 60
+    "ultimoIngressoPrimaChiusura": 60,
+    "postiPrenotabili": 60,
+    "durataTavoloMinuti": 120
   },
   "inEvidenza": ["AN-02", "PR-03", "PZ-03", "PZ-10", "SE-03", "DO-08"]
 }
