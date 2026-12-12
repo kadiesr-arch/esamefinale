@@ -189,3 +189,18 @@
   font-size: 1.15rem;
   color: var(--c-testo);
 }
+
+/* Alla romana: scelta del numero di persone */
+.cassa__persone {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.cassa__persone strong {
+  min-width: 8em;
+  text-align: center;
+}
+.cassa__persone .pulsante-icona:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

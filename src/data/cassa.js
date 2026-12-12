@@ -68,9 +68,24 @@ export function applicaModifiche(conto, modifiche = {}, sconto = { tipo: 'euro',
   return { ...conto, righe, omaggi, annulli, sconto: euroSconto, totale: Math.round((parziale - euroSconto) * 100) / 100 }
 }
 
-/** Incassa un conto con il metodo scelto. Restituisce false se non riesce a salvare. */
-export function incassa(conto, metodo) {
-  const incasso = { id: nuovoId(), tipo: conto.tipo, titolo: conto.titolo, totale: conto.totale, coperti: conto.coperti, metodo, ora: new Date().toISOString(), righe: conto.righe, sconto: conto.sconto ?? 0, omaggi: conto.omaggi ?? 0, annulli: conto.annulli ?? 0 }
+/**
+ * Divisione alla romana: quanto paga la prossima persona.
+ * Le quote sono arrotondate ai centesimi; l'ultima paga quello che resta (così il totale torna sempre).
+ */
+export function prossimaQuota(totale, persone, pagati) {
+  const giaPagato = pagati.reduce((s, p) => s + p.importo, 0)
+  const restano = persone - pagati.length
+  const rimanente = Math.round((totale - giaPagato) * 100) / 100
+  if (restano <= 1) return rimanente
+  return Math.round((totale / persone) * 100) / 100
+}
+
+/**
+ * Incassa un conto con il metodo scelto. Restituisce false se non riesce a salvare.
+ * pagamenti (facoltativo, alla romana): [{ metodo, importo }]; il metodo dell'incasso diventa 'diviso'.
+ */
+export function incassa(conto, metodo, pagamenti = null) {
+  const incasso = { id: nuovoId(), tipo: conto.tipo, titolo: conto.titolo, totale: conto.totale, coperti: conto.coperti, metodo: pagamenti ? 'diviso' : metodo, ...(pagamenti && { pagamenti }), ora: new Date().toISOString(), righe: conto.righe, sconto: conto.sconto ?? 0, omaggi: conto.omaggi ?? 0, annulli: conto.annulli ?? 0 }
   const salvato = aggiornaArchivio((a) => {
     let nuovo = { ...a, incassi: [...a.incassi, incasso] }
     if (conto.tipo === 'banco') nuovo = { ...nuovo, banco: a.banco.map((c) => (c.id === conto.rif ? { ...c, stato: 'pagato' } : c)) }
@@ -84,7 +99,8 @@ export function incassa(conto, metodo) {
 /** Riepilogo degli incassi di oggi. */
 export function reportOggi(archivio, adesso = new Date()) {
   const oggi = archivio.incassi.filter((i) => new Date(i.ora).toDateString() === adesso.toDateString())
-  const per = (m) => oggi.filter((i) => i.metodo === m).reduce((s, i) => s + i.totale, 0)
+  // con la divisione alla romana ogni quota conta nel suo metodo (contanti o carta)
+  const per = (m) => oggi.reduce((s, i) => s + (i.pagamenti ? i.pagamenti.filter((p) => p.metodo === m).reduce((t, p) => t + p.importo, 0) : i.metodo === m ? i.totale : 0), 0)
   const piatti = new Map()
   for (const r of oggi.flatMap((i) => i.righe).filter((r) => r.quantita > 0)) piatti.set(r.nome, (piatti.get(r.nome) ?? 0) + r.quantita)
   const top = [...piatti].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nome, quantita]) => ({ nome, quantita }))

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Banknote, CreditCard, Gift, RotateCcw, TriangleAlert, X } from 'lucide-react'
+import { Banknote, CreditCard, Gift, Minus, Plus, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import MessaggioStato from '../../components/MessaggioStato.jsx'
 import Pannello from '../../components/Pannello.jsx'
 import { ICONE_ORDINE } from '../../config/icone.js'
-import { METODI, applicaModifiche, contiDaIncassare, incassa, reportOggi } from '../../data/cassa.js'
+import { METODI, applicaModifiche, contiDaIncassare, incassa, prossimaQuota, reportOggi } from '../../data/cassa.js'
 import { useAdesso } from '../../hooks/useAdesso.js'
 import { useArchivio } from '../../hooks/useArchivio.js'
 import { useMenu } from '../../hooks/useMenu.js'
@@ -24,6 +24,10 @@ export default function PaginaCassa() {
   const [avviso, setAvviso] = useState(false) // avviso "ordini non confermati" mostrato
   const [modifiche, setModifiche] = useState({}) // { codice: { offerti, annullati } }
   const [sconto, setSconto] = useState({ tipo: 'euro', valore: '' })
+  const [persone, setPersone] = useState(1) // alla romana: 1 = conto unico
+  const [pagati, setPagati] = useState([]) // quote già pagate: [{ metodo, importo }]
+  const [ultimo, setUltimo] = useState(null) // ultimo conto aperto (per non perdere le quote già pagate)
+  const [aMeta, setAMeta] = useState(null) // titolo del conto alla romana da finire, se si prova ad aprirne un altro
 
   if (fase === 'caricamento') return <p role="status">Carico la Cassa…</p>
   if (fase === 'errore') {
@@ -39,11 +43,24 @@ export default function PaginaCassa() {
   const conto = base && applicaModifiche(base, modifiche, { tipo: sconto.tipo, valore: String(sconto.valore).replace(',', '.') })
   const report = reportOggi(archivio, new Date(adesso))
   const dati = Number(String(dato).replace(',', '.'))
-  const resto = conto && dato !== '' ? dati - conto.totale : null
+  const romana = persone > 1
+  const daPagare = conto ? (romana ? prossimaQuota(conto.totale, persone, pagati) : conto.totale) : 0
+  const bloccato = pagati.length > 0 // dopo la prima quota il conto non si cambia più
+  const resto = conto && dato !== '' ? dati - daPagare : null
   const puoIncassare = conto && (metodo === 'carta' || (resto !== null && resto >= -0.001))
 
   function apri(c) {
+    if (pagati.length > 0 && c.chiave !== ultimo && conti.some((x) => x.chiave === ultimo)) {
+      // un conto alla romana è a metà: va finito prima, altrimenti le quote pagate si perdono
+      setAMeta(conti.find((x) => x.chiave === ultimo)?.titolo ?? 'il conto aperto')
+      return
+    }
+    setAMeta(null)
     setScelto(c.chiave)
+    if (c.chiave === ultimo && pagati.length > 0) return // riapro un conto alla romana già iniziato
+    setUltimo(c.chiave)
+    setPersone(1)
+    setPagati([])
     setMetodo('contanti')
     setDato('')
     setErrore(false)
@@ -62,13 +79,25 @@ export default function PaginaCassa() {
   }
 
   function conferma() {
-    if (conto.nonConfermati > 0 && !avviso) {
+    if (conto.nonConfermati > 0 && !avviso && !bloccato) {
       setAvviso(true)
       return
     }
-    const ok = incassa(conto, metodo)
+    if (romana && pagati.length < persone - 1) {
+      // quota intermedia: la segno e passo alla persona dopo
+      setPagati([...pagati, { metodo, importo: daPagare }])
+      setDato('')
+      setAvviso(false)
+      return
+    }
+    const ok = romana ? incassa(conto, metodo, [...pagati, { metodo, importo: daPagare }]) : incassa(conto, metodo)
     setErrore(!ok)
-    if (ok) setScelto(null)
+    if (ok) {
+      setScelto(null)
+      setPagati([])
+      setPersone(1)
+      setAMeta(null)
+    }
   }
 
   return (
@@ -78,6 +107,12 @@ export default function PaginaCassa() {
         {conti.length === 0 ? (
           <MessaggioStato titolo="Nessun conto da incassare">Appena un tavolo ordina, o il Bar chiude un conto, compare qui.</MessaggioStato>
         ) : (
+          <>
+          {aMeta && (
+            <div className="cassa__avviso" role="alert">
+              <p><TriangleAlert aria-hidden="true" size={20} /> Finisci prima il conto alla romana: {aMeta}. Ci sono quote già pagate.</p>
+            </div>
+          )}
           <ul className="cassa__conti">
             {conti.map((c) => (
               <li key={c.chiave}>
@@ -92,6 +127,7 @@ export default function PaginaCassa() {
               </li>
             ))}
           </ul>
+          </>
         )}
       </section>
 
@@ -142,7 +178,8 @@ export default function PaginaCassa() {
                 </div>
               )}
               <button type="button" className="pulsante pulsante--primario pulsante--largo" disabled={!puoIncassare} onClick={conferma}>
-                {avviso ? 'Incassa lo stesso' : 'Incassa'} {euro(conto.totale)}
+                {avviso ? 'Incassa lo stesso' : 'Incassa'}
+                {romana && ` quota ${pagati.length + 1} di ${persone}:`} {euro(daPagare)}
               </button>
             </div>
           )
@@ -160,19 +197,19 @@ export default function PaginaCassa() {
                   <li key={r.codice} className="cassa__riga">
                     <span className="cassa__riga-nome">
                       <span className={r.quantita === 0 ? 'cassa__barrato' : undefined}>{r.quantita} × {r.nome}</span>
-                      {cambiata && (
+                      {cambiata && !bloccato && (
                         <small>{[r.offerti > 0 && `${r.offerti} offert${r.offerti === 1 ? 'o' : 'i'}`, r.annullati > 0 && `${r.annullati} annullat${r.annullati === 1 ? 'o' : 'i'}`].filter(Boolean).join(' · ')}</small>
                       )}
                     </span>
                     <span>{euro(r.prezzo * (r.quantita - r.offerti))}</span>
                     <span className="cassa__azioni">
-                      <button type="button" className="pulsante-icona" aria-label={`Offri 1 ${r.nome}`} disabled={r.offerti >= r.quantita} onClick={() => cambia(r.codice, 'offerti')}>
+                      <button type="button" className="pulsante-icona" aria-label={`Offri 1 ${r.nome}`} disabled={bloccato || r.offerti >= r.quantita} onClick={() => cambia(r.codice, 'offerti')}>
                         <Gift aria-hidden="true" size={18} />
                       </button>
-                      <button type="button" className="pulsante-icona" aria-label={`Annulla 1 ${r.nome}`} disabled={r.quantita === 0} onClick={() => cambia(r.codice, 'annullati')}>
+                      <button type="button" className="pulsante-icona" aria-label={`Annulla 1 ${r.nome}`} disabled={bloccato || r.quantita === 0} onClick={() => cambia(r.codice, 'annullati')}>
                         <X aria-hidden="true" size={18} />
                       </button>
-                      {cambiata && (
+                      {cambiata && !bloccato && (
                         <button type="button" className="pulsante-icona" aria-label={`Ripristina ${r.nome}`} onClick={() => cambia(r.codice)}>
                           <RotateCcw aria-hidden="true" size={18} />
                         </button>
@@ -185,12 +222,31 @@ export default function PaginaCassa() {
             <div className="campo">
               <label htmlFor="cassa-sconto">Sconto</label>
               <div className="cassa__sconto">
-                <input id="cassa-sconto" inputMode="decimal" value={sconto.valore} onChange={(e) => setSconto({ ...sconto, valore: e.target.value })} autoComplete="off" placeholder="0" />
+                <input id="cassa-sconto" disabled={bloccato} inputMode="decimal" value={sconto.valore} onChange={(e) => setSconto({ ...sconto, valore: e.target.value })} autoComplete="off" placeholder="0" />
                 <div role="group" aria-label="Tipo di sconto" className="cassa__sconto-tipo">
-                  <button type="button" className="pulsante" aria-pressed={sconto.tipo === 'euro'} onClick={() => setSconto({ ...sconto, tipo: 'euro' })}>€</button>
-                  <button type="button" className="pulsante" aria-pressed={sconto.tipo === 'perc'} onClick={() => setSconto({ ...sconto, tipo: 'perc' })}>%</button>
+                  <button type="button" className="pulsante" aria-pressed={sconto.tipo === 'euro'} disabled={bloccato} onClick={() => setSconto({ ...sconto, tipo: 'euro' })}>€</button>
+                  <button type="button" className="pulsante" aria-pressed={sconto.tipo === 'perc'} disabled={bloccato} onClick={() => setSconto({ ...sconto, tipo: 'perc' })}>%</button>
                 </div>
               </div>
+            </div>
+            <div className="campo">
+              <span id="cassa-persone">Alla romana: in quanti dividono?</span>
+              <div className="cassa__persone" role="group" aria-labelledby="cassa-persone">
+                <button type="button" className="pulsante-icona" aria-label="Una persona in meno" disabled={bloccato || persone <= 1} onClick={() => setPersone(persone - 1)}>
+                  <Minus aria-hidden="true" size={18} />
+                </button>
+                <strong aria-live="polite">{persone === 1 ? 'Conto unico' : `${persone} persone`}</strong>
+                <button type="button" className="pulsante-icona" aria-label="Una persona in più" disabled={bloccato || persone >= 20} onClick={() => setPersone(persone + 1)}>
+                  <Plus aria-hidden="true" size={18} />
+                </button>
+              </div>
+              {romana && (
+                <p className="campo__aiuto">
+                  {pagati.length === 0
+                    ? `Circa ${euro(conto.totale / persone)} a testa. Ogni quota si paga a parte.`
+                    : `Pagate ${pagati.length} quote su ${persone} (${pagati.map((p) => `${euro(p.importo)} ${METODI[p.metodo].toLowerCase()}`).join(', ')}).`}
+                </p>
+              )}
             </div>
             <div className="cassa__metodi" role="group" aria-label="Metodo di pagamento">
               {Object.entries(METODI).map(([id, nome]) => (
