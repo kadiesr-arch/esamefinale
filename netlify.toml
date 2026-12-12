@@ -1,0 +1,5 @@
+# Impostazioni di Netlify: comando di build e cartella da pubblicare.
+# La regola degli indirizzi (/tavolo/5, /staff…) è in public/_redirects.
+[build]
+  command = "npm run build"
+  publish = "dist"
