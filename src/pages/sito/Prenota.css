@@ -130,3 +130,20 @@
   display: inline;
   vertical-align: -2px;
 }
+
+/* Orario pieno (controllo posti): non si può scegliere */
+.scelta-ora--pieno {
+  border-style: dashed;
+  color: var(--c-testo-2);
+  cursor: not-allowed;
+}
+.scelta-ora--pieno .scelta-ora__ora {
+  text-decoration: line-through;
+}
+.scelta-ora--pieno:hover {
+  border-color: var(--c-bordo);
+}
+.scelta-ora__pieno {
+  font-size: 0.75rem;
+  font-weight: 400;
+}

@@ -3,12 +3,21 @@
 // Stati: 'attesa' → 'arrivata' | 'annullata'. In attesa la Sala può assegnare il tavolo in anticipo (`tavolo`). Lavora sull'archivio condiviso.
 import { aggiornaArchivio, nuovoId } from './archivio.js'
 import { apriTavolo } from './tavoli.js'
+import { minuti } from '../utils/orari.js'
+import locale from './locale.json'
 
 /** Salva una prenotazione del sito. `dati`: { nome, telefono, email, persone, data 'AAAA-MM-GG', ora 'HH:MM', note }. Restituisce il codice (null se non salvata). */
 export function inviaPrenotazione(dati) {
   const codice = `P-${Math.floor(1000 + Math.random() * 9000)}`
   const p = { id: nuovoId(), codice, stato: 'attesa', creata: new Date().toISOString(), ...dati, persone: Number(dati.persone) }
-  return aggiornaArchivio((a) => ({ ...a, prenotazioni: [...a.prenotazioni, p] })) ? codice : null
+  const { postiPrenotabili, durataTavoloMinuti } = locale.prenotazioni
+  let pieno = false
+  const salvata = aggiornaArchivio((a) => {
+    // ricontrollo dei posti al salvataggio (un'altra scheda può aver prenotato nel frattempo)
+    pieno = postiLiberi(a, p.data, p.ora, postiPrenotabili, durataTavoloMinuti) < p.persone
+    return pieno ? a : { ...a, prenotazioni: [...a.prenotazioni, p] }
+  })
+  return salvata && !pieno ? codice : null
 }
 
 /** Prenotazioni di oggi ancora valide (in attesa o arrivate), per orario. */
@@ -46,4 +55,16 @@ export function segnaArrivata(id, numeroTavolo, persone) {
 
 function cambia(id, modifica) {
   aggiornaArchivio((a) => ({ ...a, prenotazioni: a.prenotazioni.map((p) => (p.id === id ? { ...p, ...modifica } : p)) }))
+}
+
+/**
+ * Controllo posti: quanti posti restano liberi il giorno `data` ('AAAA-MM-GG') all'ora `ora` ('HH:MM').
+ * Un tavolo resta occupato `durata` minuti: contano le prenotazioni (non annullate) che si sovrappongono.
+ */
+export function postiLiberi(archivio, data, ora, posti, durata) {
+  const m = minuti(ora)
+  const occupati = archivio.prenotazioni
+    .filter((p) => p.data === data && p.stato !== 'annullata' && Math.abs(minuti(p.ora) - m) < durata)
+    .reduce((s, p) => s + p.persone, 0)
+  return Math.max(0, posti - occupati)
 }
