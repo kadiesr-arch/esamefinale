@@ -148,7 +148,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Un solo elenco di conti da incassare: tavoli (giri confermati + coperti × coperto), asporto non pagato, banco chiuso dal Bar.
   - Incasso con **contanti** (calcolo del resto) o **carta**; il tavolo si libera da solo, l'asporto risulta pagato, il banco `pagato`.
   - Ogni incasso resta in `incassi` nell'archivio; **report di oggi**: incasso, conti, contanti/carta, per tipo, 5 piatti più venduti.
-  - Non fatti (scelta: semplice): sconti, omaggi, divisione alla romana. Prossimo: Step 4 (pubblicazione). La pagina "Demo per l'esame" nel footer è solo opzionale, da fare come ultima cosa a fine progetto.
+  - Non fatti (scelta: semplice): sconti, omaggi, divisione alla romana. Prossimo: Step 4 (pubblicazione) ✅ preparato il 12/12. La pagina "Demo per l'esame" nel footer è solo opzionale, da fare come ultima cosa a fine progetto.
 - **Fatto Step 3 · pezzo 5: prenotazioni alla Sala** (12/12). `src/data/prenotazioni.js` + `PrenotazioniSala.jsx` (in cima alle sezioni della Sala).
   - `/prenota` ora salva la prenotazione nell'archivio (`prenotazioni`, stati `attesa` → `arrivata` | `annullata`, codice `P-1234`).
   - La Sala vede **solo oggi**, per orario. "Arrivati": sceglie un tavolo libero e **lo apre da solo** con i coperti = persone. "Non venuti": la toglie.
@@ -192,6 +192,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   (`src/components/Marchio.jsx`, SVG dentro la pagina). Sostituisce il vecchio `marchio.svg` con l'alloro, poco leggibile a 40 px
   (l'originale resta in `FINALE/`). Logo grande (medaglione) e favicon invariati.
 - **Allergeni** in `menu.json`: stime da verificare.
+- **Step 4 preparato (12/12):** `public/_redirects` (regola indirizzi), `netlify.toml` (build) e guida Netlify in `ISTRUZIONI-PIN.md`. Controlli tutti verdi. Resta all'utente: collegare il repository a Netlify, inserire i 5 PIN come variabili e provare `/tavolo/5` online da telefono.
 - **Pubblicazione (Step 4):** l'app usa indirizzi come `/tavolo/5`, quindi su Netlify/Vercel serve la regola che rimanda
   ogni indirizzo a `index.html` (file `_redirects` o `vercel.json`).
 - **Colori:** tutti i colori stanno in `src/styles/tokens.css` (palette `--sito-*` per la vetrina, `--carta-*` per il menu da sfogliare); nei `.css` dei componenti si usano solo variabili (11/12).

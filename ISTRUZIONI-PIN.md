@@ -22,14 +22,20 @@ I PIN non sono scritti nel codice: si leggono dalle **variabili d'ambiente**.
 
 Il file `.env` è escluso da Git (vedi `.gitignore`), quindi i PIN non finiscono su GitHub.
 
-## Online (Netlify o Vercel)
+## Online (Netlify)
 
-Il file `.env` non viene caricato online. I PIN vanno inseriti nel pannello dell'hosting:
+Il file `.env` non viene caricato online: i PIN vanno inseriti nel pannello di Netlify.
 
-- **Netlify:** Site configuration → Environment variables → Add a variable
-- **Vercel:** Project → Settings → Environment Variables
+1. Su netlify.com: **Add new site → Import an existing project** → scegli GitHub e il repository.
+   Netlify legge da solo `netlify.toml` (comando `npm run build`, cartella `dist`).
+2. **Prima del deploy** (o subito dopo): *Site configuration → Environment variables → Add a variable*.
+   Inserisci le 5 variabili (`VITE_PIN_CASSA`, `VITE_PIN_SALA`, `VITE_PIN_PIZZA`, `VITE_PIN_CUCINA`, `VITE_PIN_BAR`), 4 cifre e tutte diverse.
+3. Se le hai inserite dopo il primo deploy: *Deploys → Trigger deploy → Clear cache and deploy site*
+   (le variabili entrano nel codice solo durante la build).
+4. Prova: apri `https://tuo-sito.netlify.app/tavolo/5` e ricarica la pagina. Deve aprirsi, non dare "Page not found"
+   (è la regola di `public/_redirects` che rimanda tutto a `index.html`).
 
-Inserisci le stesse 5 variabili (`VITE_PIN_CASSA`, …) e poi rifai il deploy.
+Con Vercel servirebbe invece un file `vercel.json` con una regola equivalente (non incluso: si è scelto Netlify).
 
 ## Limite da conoscere (e da dire all'esame)
 
