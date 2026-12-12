@@ -51,17 +51,20 @@ export function cambiaCoperti(numero, coperti) {
 /**
  * Libera il tavolo: chiude i suoi giri (chi si siede dopo non li vede più)
  * e le sue chiamate. Le comande già in preparazione restano ai reparti.
- * Nel pezzo 4 lo farà da sola la Cassa quando incassa.
+ * La Cassa lo fa da sola quando incassa.
  */
 export function liberaTavolo(numero) {
-  aggiornaArchivio((a) => {
-    const tavoli = { ...a.tavoli }
-    delete tavoli[numero]
-    return {
-      ...a,
-      tavoli,
-      giri: a.giri.map((g) => (g.tipo === 'tavolo' && g.tavolo === numero && !g.chiuso ? { ...g, chiuso: true } : g)),
-      chiamate: a.chiamate.map((c) => (c.tavolo === numero && !c.fatta ? { ...c, fatta: true } : c)),
-    }
-  })
+  aggiornaArchivio((a) => senzaTavolo(a, numero))
+}
+
+/** Come liberaTavolo, ma su un archivio già in mano (così si può salvare tutto insieme). */
+export function senzaTavolo(a, numero) {
+  const tavoli = { ...a.tavoli }
+  delete tavoli[numero]
+  return {
+    ...a,
+    tavoli,
+    giri: a.giri.map((g) => (g.tipo === 'tavolo' && g.tavolo === numero && !g.chiuso ? { ...g, chiuso: true } : g)),
+    chiamate: a.chiamate.map((c) => (c.tavolo === numero && !c.fatta ? { ...c, fatta: true } : c)),
+  }
 }

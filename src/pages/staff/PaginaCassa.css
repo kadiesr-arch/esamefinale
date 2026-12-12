@@ -1,0 +1,121 @@
+/* Cassa: conti da incassare e report del giorno */
+.cassa {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.cassa__conti {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cassa__conto {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: var(--tocco-min);
+  padding: var(--sp-3);
+  border: 2px solid var(--c-indicatore);
+  border-radius: var(--r-m);
+  background: var(--c-superficie-2);
+  color: var(--c-testo);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cassa__nome {
+  display: grid;
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+.cassa__nome strong {
+  font-size: 1rem;
+  color: var(--c-testo);
+}
+
+.cassa__totale {
+  font-family: var(--font-corpo, inherit);
+  font-size: 1.15rem;
+}
+
+.cassa__report {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+}
+
+.cassa__numeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.cassa__numeri div {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-m);
+  background: var(--c-superficie-2);
+}
+
+.cassa__numeri dt {
+  font-size: 0.85rem;
+  color: var(--c-testo-2);
+}
+
+.cassa__numeri dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.cassa__tipi {
+  margin: 0;
+  color: var(--c-testo-2);
+}
+
+.cassa__top,
+.cassa__righe {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.cassa__righe {
+  list-style: none;
+  margin-bottom: var(--sp-3);
+}
+
+.cassa__righe li,
+.cassa__top li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.cassa__metodi {
+  display: flex;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.cassa__metodi .pulsante {
+  flex: 1;
+}
+
+.cassa__metodi .pulsante[aria-pressed='true'] {
+  border-color: var(--c-indicatore);
+  background: var(--c-superficie-2);
+  font-weight: 700;
+}

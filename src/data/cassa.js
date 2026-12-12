@@ -1,0 +1,78 @@
+// Cassa: conti da incassare (tavoli, asporto, banco bar), incasso e report del giorno.
+// Ogni incasso resta nell'archivio (`incassi`) così il report si calcola da lì.
+import { aggiornaArchivio, nuovoId } from './archivio.js'
+import { totaleConto } from './banco.js'
+import { senzaTavolo } from './tavoli.js'
+
+export const METODI = { contanti: 'Contanti', carta: 'Carta' }
+
+const somma = (righe) => righe.reduce((s, r) => s + r.prezzo * r.quantita, 0)
+
+/** Unisce le righe uguali (stesso codice) di più giri. */
+function unisciRighe(righe) {
+  const per = new Map()
+  for (const r of righe) {
+    const x = per.get(r.codice)
+    per.set(r.codice, x ? { ...x, quantita: x.quantita + r.quantita } : { codice: r.codice, nome: r.nome, prezzo: r.prezzo, quantita: r.quantita })
+  }
+  return [...per.values()]
+}
+
+/**
+ * Conti da incassare adesso. Ognuno: { chiave, tipo, titolo, righe, coperti, totaleCoperti, totale, dal, rif }
+ * - tavoli: giri confermati non annullati + coperti × coperto
+ * - asporto: ordini non ancora pagati
+ * - banco: conti chiusi dal Bar
+ */
+export function contiDaIncassare(archivio, coperto) {
+  const conti = []
+  for (const [numero, t] of Object.entries(archivio.tavoli)) {
+    const giri = archivio.giri.filter((g) => g.tipo === 'tavolo' && String(g.tavolo) === numero && !g.chiuso && g.confermato && !g.annullato)
+    if (giri.length === 0) continue
+    const righe = unisciRighe(giri.flatMap((g) => g.righe))
+    const totaleCoperti = t.coperti * coperto
+    conti.push({ chiave: `t${numero}`, tipo: 'tavolo', titolo: `Tavolo ${numero}`, righe, coperti: t.coperti, totaleCoperti, totale: somma(righe) + totaleCoperti, dal: t.aperto, rif: numero })
+  }
+  for (const g of archivio.giri) {
+    if (g.tipo !== 'asporto' || g.annullato || g.chiuso || g.asporto?.pagato) continue
+    const righe = unisciRighe(g.righe)
+    const titolo = `Asporto ${g.asporto.numero}${g.cliente ? ` · ${g.cliente}` : ''}`
+    conti.push({ chiave: `a${g.id}`, tipo: 'asporto', titolo, righe, coperti: 0, totaleCoperti: 0, totale: somma(righe), dal: g.creato, rif: g.id })
+  }
+  for (const c of archivio.banco) {
+    if (c.stato !== 'da-incassare') continue
+    conti.push({ chiave: `b${c.id}`, tipo: 'banco', titolo: `Banco · ${c.nome}`, righe: c.righe, coperti: 0, totaleCoperti: 0, totale: totaleConto(c), dal: c.chiuso ?? c.creato, rif: c.id })
+  }
+  return conti.sort((a, b) => new Date(a.dal) - new Date(b.dal))
+}
+
+/** Incassa un conto con il metodo scelto. Restituisce false se non riesce a salvare. */
+export function incassa(conto, metodo) {
+  const incasso = { id: nuovoId(), tipo: conto.tipo, titolo: conto.titolo, totale: conto.totale, coperti: conto.coperti, metodo, ora: new Date().toISOString(), righe: conto.righe }
+  const salvato = aggiornaArchivio((a) => {
+    let nuovo = { ...a, incassi: [...a.incassi, incasso] }
+    if (conto.tipo === 'banco') nuovo = { ...nuovo, banco: a.banco.map((c) => (c.id === conto.rif ? { ...c, stato: 'pagato' } : c)) }
+    if (conto.tipo === 'asporto') nuovo = { ...nuovo, giri: a.giri.map((g) => (g.id === conto.rif ? { ...g, chiuso: true, asporto: { ...g.asporto, pagato: true } } : g)) }
+    if (conto.tipo === 'tavolo') nuovo = senzaTavolo(nuovo, Number(conto.rif)) // incasso e tavolo libero in un solo salvataggio
+    return nuovo
+  })
+  return salvato
+}
+
+/** Riepilogo degli incassi di oggi. */
+export function reportOggi(archivio, adesso = new Date()) {
+  const oggi = archivio.incassi.filter((i) => new Date(i.ora).toDateString() === adesso.toDateString())
+  const per = (m) => oggi.filter((i) => i.metodo === m).reduce((s, i) => s + i.totale, 0)
+  const piatti = new Map()
+  for (const r of oggi.flatMap((i) => i.righe)) piatti.set(r.nome, (piatti.get(r.nome) ?? 0) + r.quantita)
+  const top = [...piatti].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nome, quantita]) => ({ nome, quantita }))
+  const sommaTipo = (t) => oggi.filter((i) => i.tipo === t).reduce((s, i) => s + i.totale, 0)
+  return {
+    conti: oggi.length,
+    totale: per('contanti') + per('carta'),
+    contanti: per('contanti'),
+    carta: per('carta'),
+    perTipo: { tavolo: sommaTipo('tavolo'), asporto: sommaTipo('asporto'), banco: sommaTipo('banco') },
+    top,
+  }
+}
