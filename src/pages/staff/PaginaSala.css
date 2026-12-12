@@ -98,3 +98,29 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Prenotazioni di oggi */
+.prenotazione {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid var(--c-bordo);
+  border-radius: var(--r-m);
+  background: var(--c-superficie);
+}
+
+.prenotazione p {
+  margin: 0;
+}
+
+.prenotazione__dettagli {
+  font-size: 0.9rem;
+  color: var(--c-testo-2);
+}
+
+.prenotazione__azioni,
+.prenotazione__tavoli {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}

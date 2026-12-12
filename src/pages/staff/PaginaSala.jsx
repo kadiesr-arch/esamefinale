@@ -6,6 +6,7 @@ import { useArchivio } from '../../hooks/useArchivio.js'
 import { useSuono } from '../../hooks/useSuono.js'
 import { etichettaOrdine, minutiFa } from '../../utils/formato.js'
 import MappaTavoli from './MappaTavoli.jsx'
+import PrenotazioniSala from './PrenotazioniSala.jsx'
 import SchedaComanda from './SchedaComanda.jsx'
 import './PaginaSala.css'
 
@@ -48,6 +49,8 @@ export default function PaginaSala() {
       </div>
       <MappaTavoli archivio={archivio} />
       <div className="sala">
+        <PrenotazioniSala archivio={archivio} />
+
         <section className="sala__sezione" aria-live="polite" aria-labelledby="titolo-chiamate">
           <h2 id="titolo-chiamate">
             Chiamate <span className="sala__conta">{chiamate.length}</span>
