@@ -103,7 +103,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
     copertina vino e oro, indice, per ogni categoria una pagina con foto grande + pagine con i piatti (miniatura, puntini, prezzo);
     18 pagine, capitoli, frecce e tasti ← →. C'è anche la vista **Elenco** (accessibile; scelta in automatico con "riduci movimento").
 - **Step 3 · ordine dei pezzi (deciso con l'utente):** 1) archivio + Sala conferma + reparti ✅ · 2) mappa tavoli a pizza (apri tavolo con coperti e codice veri) ✅ ·
-  3) asporto (nome, telefono, pagamento) e banco bar ✅ · 4) Cassa e report. Poi: prenotazioni del sito alla Sala (elenco del giorno, "arrivati")
+  3) asporto (nome, telefono, pagamento) e banco bar ✅ · 4) Cassa e report ✅ (12/12). Poi: prenotazioni del sito alla Sala (elenco del giorno, "arrivati")
   e forse la pagina "Demo per l'esame" nel footer (costa poco: chiedere conferma alla fine del pezzo 4).
 - **Fatto Step 3 · pezzo 1: ordini veri tra le schede.**
   - Archivio condiviso in `src/data/archivio.js` (`localStorage`, chiave `erforno:archivio`, sincronizzato tra le schede con l'evento
@@ -144,6 +144,11 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
     "+ Conto banco" con nome facoltativo → bevande e dolci con + / − → "Chiudi e manda alla Cassa" (stato `da-incassare`, si può riaprire).
     Stati: `aperto` → `da-incassare` → `pagato` (lo fa la Cassa nel pezzo 4).
   - Corretto `Pannello.jsx`: passando da una finestra all'altra (carrello → modulo) la nuova non si richiude più.
+- **Fatto Step 3 · pezzo 4: Cassa e report** (12/12). `src/data/cassa.js` + `src/pages/staff/PaginaCassa.jsx`.
+  - Un solo elenco di conti da incassare: tavoli (giri confermati + coperti × coperto), asporto non pagato, banco chiuso dal Bar.
+  - Incasso con **contanti** (calcolo del resto) o **carta**; il tavolo si libera da solo, l'asporto risulta pagato, il banco `pagato`.
+  - Ogni incasso resta in `incassi` nell'archivio; **report di oggi**: incasso, conti, contanti/carta, per tipo, 5 piatti più venduti.
+  - Non fatti (scelta: semplice): sconti, omaggi, divisione alla romana. Prossimo: prenotazioni del sito alla Sala. La pagina "Demo per l'esame" nel footer è solo opzionale, da fare come ultima cosa a fine progetto.
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
   Quella sessione aveva anche realizzato il suo sito (stile crema): l'utente ha visto le anteprime affiancate e ha confermato

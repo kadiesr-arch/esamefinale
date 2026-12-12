@@ -6,7 +6,7 @@
 const CHIAVE = 'erforno:archivio'
 const VERSIONE = 1
 
-const VUOTO = { versione: VERSIONE, tavoli: {}, giri: [], comande: [], chiamate: [], esauriti: [], banco: [] }
+const VUOTO = { versione: VERSIONE, tavoli: {}, giri: [], comande: [], chiamate: [], esauriti: [], banco: [], incassi: [] }
 
 const ascoltatori = new Set()
 let ultimoTesto = null

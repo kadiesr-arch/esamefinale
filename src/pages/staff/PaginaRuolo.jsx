@@ -1,18 +1,16 @@
 // Pagina di ogni ruolo del personale: intestazione comune, schede della Cassa
-// e il contenuto del ruolo (Sala, reparti). La Cassa è ancora provvisoria.
+// e il contenuto del ruolo (Sala, reparti).
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Hourglass, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import Intestazione from '../../components/Intestazione.jsx'
 import { RUOLI_STAFF } from '../../config/pin.js'
 import { useSessioneStaff } from '../../hooks/useSessioneStaff.js'
 import { puoAprire } from '../../data/accesso.js'
 import NonTrovata from '../NonTrovata.jsx'
+import PaginaCassa from './PaginaCassa.jsx'
 import PaginaReparto from './PaginaReparto.jsx'
 import PaginaSala from './PaginaSala.jsx'
 import './PaginaRuolo.css'
-
-// Cosa farà la Cassa (schermata in arrivo)
-const COSA_CASSA = ['Conti aperti di tavoli, asporto e banco', 'Sconti in € o %, omaggi e annulli', 'Divisione alla romana, contanti e carta con resto', 'Report e chiusura di fine giornata']
 
 export default function PaginaRuolo() {
   const { ruolo: idPagina } = useParams()
@@ -58,28 +56,8 @@ export default function PaginaRuolo() {
 
         {pagina.id === 'sala' && <PaginaSala />}
         {['pizza', 'cucina', 'bar'].includes(pagina.id) && <PaginaReparto key={pagina.id} reparto={pagina.id} />}
-        {pagina.id === 'cassa' && <CassaInArrivo />}
+        {pagina.id === 'cassa' && <PaginaCassa />}
       </main>
-    </>
-  )
-}
-
-/** Segnaposto della Cassa: la schermata vera arriva in un prossimo pezzo dello Step 3. */
-function CassaInArrivo() {
-  return (
-    <>
-      <div className="pagina-ruolo__arrivo" role="status">
-        <Hourglass aria-hidden="true" size={22} strokeWidth={1.6} />
-        <p>La schermata della Cassa è in arrivo.</p>
-      </div>
-      <section aria-labelledby="titolo-cosa">
-        <h2 id="titolo-cosa">Cosa farà</h2>
-        <ul className="pagina-ruolo__elenco">
-          {COSA_CASSA.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </section>
     </>
   )
 }

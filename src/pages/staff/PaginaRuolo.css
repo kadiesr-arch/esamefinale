@@ -85,35 +85,9 @@
   color: var(--c-primario-testo);
 }
 
-.pagina-ruolo__arrivo {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px dashed var(--c-accento);
-  border-radius: var(--r-m);
-  background: var(--c-superficie);
-  font-weight: 700;
-}
-
-.pagina-ruolo__arrivo svg {
-  flex: none;
-  color: var(--c-accento-testo);
-}
-
 .pagina-ruolo h2 {
   margin-bottom: var(--sp-2);
   font-size: 1.25rem;
-}
-
-.pagina-ruolo__elenco {
-  display: grid;
-  gap: var(--sp-2);
-  padding-left: 1.2em;
-}
-
-.pagina-ruolo__elenco li::marker {
-  color: var(--c-accento-testo);
 }
 
 @media (min-width: 560px) {
