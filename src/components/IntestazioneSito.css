@@ -95,6 +95,7 @@
   align-items: center;
   min-height: var(--tocco-min);
   padding-inline: var(--sp-3);
+  white-space: nowrap;
   color: inherit;
   font-size: 0.85rem;
   font-weight: 700;

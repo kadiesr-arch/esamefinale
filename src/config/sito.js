@@ -6,4 +6,5 @@ export const VOCI_SITO = [
   { to: '/galleria', nome: 'Galleria' },
   { to: '/contatti', nome: 'Contatti' },
   { to: '/prenota', nome: 'Prenota' },
+  { to: '/staff', nome: 'Accesso staff' },
 ]

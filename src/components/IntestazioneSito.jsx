@@ -8,7 +8,7 @@ import locale, { linkTelefono } from '../data/locale.js'
 import './IntestazioneSito.css'
 
 const SINISTRA = VOCI_SITO.filter((v) => ['/menu', '/chi-siamo', '/galleria'].includes(v.to))
-const DESTRA = VOCI_SITO.filter((v) => ['/contatti', '/prenota'].includes(v.to))
+const DESTRA = VOCI_SITO.filter((v) => ['/contatti', '/prenota', '/staff'].includes(v.to))
 
 /**
  * Barra in alto del sito vetrina, diversa da quella del gestionale:
