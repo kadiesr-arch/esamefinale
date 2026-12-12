@@ -3,6 +3,8 @@
 // (evento "storage"). È l'UNICO punto che legge e scrive questi dati:
 // per passare a Supabase si cambia solo questo file (e ordini.js, tavoli.js, banco.js).
 
+import { scaricaArchivio, caricaArchivio, ascoltaArchivio } from './supabase.js'
+
 const CHIAVE = 'erforno:archivio'
 const VERSIONE = 1
 
@@ -45,7 +47,21 @@ export function aggiornaArchivio(modifica) {
     return false
   }
   avvisa()
+  caricaArchivio(nuovo) // con Supabase attivo arriva anche agli altri dispositivi
   return true
+}
+
+/** Scrive nel browser i dati arrivati da Supabase (senza rimandarli indietro). */
+function riceviDaSupabase(dati) {
+  if (dati?.versione !== VERSIONE) return
+  const testo = JSON.stringify(dati)
+  try {
+    if (localStorage.getItem(CHIAVE) === testo) return
+    localStorage.setItem(CHIAVE, testo)
+  } catch {
+    return
+  }
+  avvisa()
 }
 
 /** Avvisa quando l'archivio cambia (in questa scheda o in un'altra). Restituisce la funzione per smettere. */
@@ -63,6 +79,15 @@ if (typeof window !== 'undefined') {
   window.addEventListener('storage', (e) => {
     if (e.key === CHIAVE || e.key === null) avvisa()
   })
+}
+
+// Supabase (se configurato): all'avvio si scaricano i dati, poi si ascoltano i cambiamenti
+if (typeof window !== 'undefined') {
+  scaricaArchivio().then((dati) => {
+    if (dati?.versione === VERSIONE) riceviDaSupabase(dati)
+    else if (leggiArchivio() !== VUOTO) caricaArchivio(leggiArchivio()) // prima volta: tabella vuota
+  })
+  ascoltaArchivio(riceviDaSupabase)
 }
 
 /** Identificativo breve e unico (per giri, comande, chiamate). */
