@@ -216,3 +216,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - **Prossimo:** pagina **Menu** nel gestionale per il titolare (prezzi, nomi, disponibilità; salvati su Supabase). Fare prima le domande.
 - **Foto base salvate (12/12)** in `materiali/basi/` (fuori da `public/`, non pubblicate) con istruzioni in `LEGGIMI.md`.
 - **Pagina Menu per il titolare: non si fa** (scelta dell'utente, 12/12). Sviluppo futuro: modifica di prezzi, nomi, disponibilità e piatti dal gestionale, salvati su Supabase.
+- **Sicurezza (12/12):** intestazioni di sicurezza in `public/_headers` (CSP, niente sito dentro altri siti, nosniff, HTTPS); da copiare in `vercel.json` se si passa a Vercel.
+  **Limiti noti da dire all'esame:** (1) i PIN sono controllati nel browser, quindi si leggono nel JavaScript pubblicato;
+  (2) la tabella Supabase è aperta a chi ha la chiave publishable (nomi, telefoni, email di asporto e prenotazioni compresi).
+  Va bene con dati inventati; per un locale vero servono Supabase Auth (login sul server) e regole per ruolo.
