@@ -1,0 +1,35 @@
+// Prenotazioni del sito: il cliente prenota da /prenota, la Sala le vede (solo quelle di oggi)
+// e segna "Arrivati" (apre il tavolo) oppure "Non venuti / annulla".
+// Stati: 'attesa' → 'arrivata' | 'annullata'. Lavora sull'archivio condiviso.
+import { aggiornaArchivio, nuovoId } from './archivio.js'
+import { apriTavolo } from './tavoli.js'
+
+/** Salva una prenotazione del sito. `dati`: { nome, telefono, email, persone, data 'AAAA-MM-GG', ora 'HH:MM', note }. Restituisce il codice (null se non salvata). */
+export function inviaPrenotazione(dati) {
+  const codice = `P-${Math.floor(1000 + Math.random() * 9000)}`
+  const p = { id: nuovoId(), codice, stato: 'attesa', creata: new Date().toISOString(), ...dati, persone: Number(dati.persone) }
+  return aggiornaArchivio((a) => ({ ...a, prenotazioni: [...a.prenotazioni, p] })) ? codice : null
+}
+
+/** Prenotazioni di oggi ancora valide (in attesa o arrivate), per orario. */
+export function prenotazioniDiOggi(archivio, adesso = new Date()) {
+  const d = adesso
+  const oggi = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return archivio.prenotazioni.filter((p) => p.data === oggi && p.stato !== 'annullata').sort((a, b) => a.ora.localeCompare(b.ora))
+}
+
+/** La Sala annulla (o segna "non venuti"). */
+export function annullaPrenotazione(id) {
+  cambia(id, { stato: 'annullata' })
+}
+
+/** Arrivati: apre il tavolo scelto con i coperti della prenotazione. Restituisce il codice del tavolo (null se non riesce). */
+export function segnaArrivata(id, numeroTavolo, persone) {
+  const codice = apriTavolo(numeroTavolo, persone)
+  if (codice) cambia(id, { stato: 'arrivata', tavolo: numeroTavolo })
+  return codice
+}
+
+function cambia(id, modifica) {
+  aggiornaArchivio((a) => ({ ...a, prenotazioni: a.prenotazioni.map((p) => (p.id === id ? { ...p, ...modifica } : p)) }))
+}

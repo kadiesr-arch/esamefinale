@@ -148,7 +148,17 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - Un solo elenco di conti da incassare: tavoli (giri confermati + coperti × coperto), asporto non pagato, banco chiuso dal Bar.
   - Incasso con **contanti** (calcolo del resto) o **carta**; il tavolo si libera da solo, l'asporto risulta pagato, il banco `pagato`.
   - Ogni incasso resta in `incassi` nell'archivio; **report di oggi**: incasso, conti, contanti/carta, per tipo, 5 piatti più venduti.
-  - Non fatti (scelta: semplice): sconti, omaggi, divisione alla romana. Prossimo: prenotazioni del sito alla Sala. La pagina "Demo per l'esame" nel footer è solo opzionale, da fare come ultima cosa a fine progetto.
+  - Non fatti (scelta: semplice): sconti, omaggi, divisione alla romana. Prossimo: Step 4 (pubblicazione). La pagina "Demo per l'esame" nel footer è solo opzionale, da fare come ultima cosa a fine progetto.
+- **Fatto Step 3 · pezzo 5: prenotazioni alla Sala** (12/12). `src/data/prenotazioni.js` + `PrenotazioniSala.jsx` (in cima alle sezioni della Sala).
+  - `/prenota` ora salva la prenotazione nell'archivio (`prenotazioni`, stati `attesa` → `arrivata` | `annullata`, codice `P-1234`).
+  - La Sala vede **solo oggi**, per orario. "Arrivati": sceglie un tavolo libero e **lo apre da solo** con i coperti = persone. "Non venuti": la toglie.
+- **Per la versione complessa (rimandato di proposito, 12/12):**
+  - **Cassa:** sconti in € o %, omaggi e annulli; divisione alla romana; avviso "ci sono ordini non confermati" prima di incassare un tavolo
+    (oggi i giri non confermati si chiudono senza avviso); report di più giorni e grafico per ora; chiusura di fine giornata.
+  - **Prenotazioni:** scegliere il giorno (oggi: solo oggi); aggiungere a mano una prenotazione presa al telefono; assegnare il tavolo in anticipo
+    (tavolo "prenotato" sulla mappa); SMS/email di conferma; controllo posti disponibili (oggi si può prenotare senza limiti).
+  - **Dati:** passare da `localStorage` a Supabase (due schede scrivendo insieme possono perdere una modifica).
+  - **Demo per l'esame:** pagina nel footer con i link a tablet e QR del tavolo 5 (opzionale, per ultima).
 - **Nota:** un'altra sessione aveva scritto un piano diverso per il sito (solo "chiama per prenotare", pagina `/demo`, menu come
   quello d'ordine). L'utente ha scelto il piano di questa sessione (11/12); quello è superato.
   Quella sessione aveva anche realizzato il suo sito (stile crema): l'utente ha visto le anteprime affiancate e ha confermato

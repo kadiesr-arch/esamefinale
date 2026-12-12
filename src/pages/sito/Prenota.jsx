@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarCheck, Phone } from 'lucide-react'
 import TitoloSezione from '../../components/TitoloSezione.jsx'
+import { inviaPrenotazione } from '../../data/prenotazioni.js'
 import locale, { linkTelefono } from '../../data/locale.js'
 import { chiaveGiorno, minuti, orariPrenotabili } from '../../utils/orari.js'
 import './Prenota.css'
@@ -20,7 +21,7 @@ const VUOTO = { data: '', ora: '', persone: '2', nome: '', telefono: '', email: 
 
 /**
  * Prenotazione di un tavolo. Nel mockup la prenotazione NON viene inviata:
- * dopo i controlli compare un riepilogo. Nello Step 3 arriverà alla Sala.
+ * dopo i controlli compare un riepilogo. Arriva alla Sala (archivio).
  */
 export default function Prenota() {
   const [campi, setCampi] = useState(VUOTO)
@@ -72,7 +73,11 @@ export default function Prenota() {
       document.getElementById(`pren-${Object.keys(e)[0]}`)?.focus()
       return
     }
-    const codice = `P-${Math.floor(1000 + Math.random() * 9000)}`
+    const codice = inviaPrenotazione(campi)
+    if (!codice) {
+      setErrori({ invio: 'Non riesco a salvare la prenotazione: riprova o chiamaci.' })
+      return
+    }
     setConfermata({ ...campi, codice })
     window.scrollTo({ top: 0 })
   }
@@ -93,7 +98,7 @@ export default function Prenota() {
             Codice prenotazione: <strong className="prenota__codice">{confermata.codice}</strong>
           </p>
           <p className="testo-secondario">
-            Demo d’esame: la prenotazione non viene inviata davvero. Nella versione completa arriverà alla Sala, che la
+            Demo d’esame: la prenotazione arriva alla Sala di questo browser. Nella versione completa la Sala la
             conferma con un SMS.
           </p>
           <button
@@ -213,6 +218,7 @@ export default function Prenota() {
           <textarea rows="3" maxLength="300" placeholder="Es. seggiolone, allergie, tavolo fuori…" {...campo('note')} />
         </div>
 
+        {errori.invio && <p className="campo__errore" role="alert">{errori.invio}</p>}
         <button type="submit" className="pulsante pulsante--primario pulsante--grande pulsante--largo">
           <CalendarCheck aria-hidden="true" size={20} strokeWidth={1.8} /> Invia la richiesta
         </button>
