@@ -18,7 +18,6 @@
     linear-gradient(color-mix(in srgb, var(--c-sfondo) 88%, transparent), color-mix(in srgb, var(--c-sfondo) 88%, transparent)),
     var(--sito-foto-sfondo) center / cover,
     var(--c-sfondo);
-  background-attachment: fixed;
   color: var(--c-testo);
 }
 
@@ -28,10 +27,18 @@
 }
 
 /* Da tablet in su la foto grande, così non si sgrana */
+/* Sfondo fermo mentre la pagina scorre solo da tablet in su: sul telefono rallenta (e iPhone lo ignora) */
 @media (min-width: 768px) {
   .sito {
     --sito-foto-sfondo: url('/sito/forno-pala.webp');
+
+    background-attachment: fixed;
   }
+}
+
+/* Lettura facilitata: fondo uniforme, senza foto né luce, per non disturbare la lettura */
+.dyslexia-mode .sito {
+  background: var(--c-sfondo);
 }
 
 /* Nel tema scuro i titoli sono crema: l'oro resta per occhielli, filetti e link */
