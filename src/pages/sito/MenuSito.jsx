@@ -27,14 +27,8 @@ export default function MenuSito() {
   const [vista, setVista] = useState(vistaIniziale)
 
   return (
-    <div className="pagina-sito pagina-sito--testata">
-      {/* Fascia con la foto del forno dietro il titolo */}
-      <div className="menu-sito__testata">
-        <picture>
-          <source media="(max-width: 700px)" srcSet="/sito/forno-pala-piccola.webp" />
-          <img src="/sito/forno-pala.webp" alt="" width="1600" height="1068" />
-        </picture>
-      </div>
+    <div className="pagina-sito">
+      {/* Niente foto qui: dietro il titolo si vede lo sfondo comune del sito (foto del forno) */}
       <div className="contenitore menu-sito__sopra">
         <TitoloSezione id="t-menu" occhiello="Er Forno · Trastevere" livello={1}>
           Il menu
