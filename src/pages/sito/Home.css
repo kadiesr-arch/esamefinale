@@ -70,7 +70,7 @@
   font-size: clamp(2.6rem, 1.7rem + 5vw, 5.6rem);
   line-height: 1.02;
   color: var(--sito-crema-chiaro);
-  text-shadow: 0 2px 6px rgb(0 0 0 / 0.55), 0 4px 30px rgb(0 0 0 / 0.6);
+  text-shadow: 0 2px 6px rgb(20 8 6 / 0.6), 0 4px 30px rgb(20 8 6 / 0.65);
 }
 
 .apertura h1 em {
@@ -84,6 +84,12 @@
   max-width: 34rem;
   font-size: 1.1rem;
   color: var(--sito-crema-velo);
+}
+
+/* Ombra leggera: i testi piccoli restano leggibili anche sopra i punti chiari del video */
+.apertura__sotto,
+.apertura .occhiello {
+  text-shadow: 0 1px 4px rgb(20 8 6 / 0.8);
 }
 
 .apertura__azioni {
