@@ -26,8 +26,7 @@
   --sito-luce-vino: 30%;
 }
 
-/* Da tablet in su la foto grande, così non si sgrana */
-/* Sfondo fermo mentre la pagina scorre solo da tablet in su: sul telefono rallenta (e iPhone lo ignora) */
+/* Da tablet in su: foto grande (non si sgrana) e sfondo fermo mentre la pagina scorre (sul telefono rallenta e iPhone lo ignora) */
 @media (min-width: 768px) {
   .sito {
     --sito-foto-sfondo: url('/sito/forno-pala.webp');

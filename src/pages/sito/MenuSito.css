@@ -199,10 +199,6 @@
 }
 
 /* Testata del menu: dietro si vede lo sfondo comune del sito */
-.pagina-sito--testata {
-  position: relative;
-}
-
 .menu-sito__sopra {
   position: relative;
   padding-top: var(--sp-5);

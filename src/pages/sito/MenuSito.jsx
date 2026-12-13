@@ -27,7 +27,7 @@ export default function MenuSito() {
   const [vista, setVista] = useState(vistaIniziale)
 
   return (
-    <div className="pagina-sito pagina-sito--testata">
+    <div className="pagina-sito">
       {/* Niente foto qui: dietro il titolo si vede lo sfondo comune del sito (foto del forno) */}
       <div className="contenitore menu-sito__sopra">
         <TitoloSezione id="t-menu" occhiello="Er Forno · Trastevere" livello={1}>
