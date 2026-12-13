@@ -216,3 +216,7 @@ con reparto, allergeni (14 allergeni UE) ed etichette. **Gli allergeni sono stim
   - **Prossimo:** pagina **Menu** nel gestionale per il titolare (prezzi, nomi, disponibilità; salvati su Supabase). Fare prima le domande.
 - **Foto base salvate (12/12)** in `materiali/basi/` (fuori da `public/`, non pubblicate) con istruzioni in `LEGGIMI.md`.
 - **Pagina Menu per il titolare: non si fa** (scelta dell'utente, 12/12). Sviluppo futuro: modifica di prezzi, nomi, disponibilità e piatti dal gestionale, salvati su Supabase.
+- **Sito vetrina, ritocchi del 13/12** (PR #41, online):
+  - **Video di apertura** nuovo (generato con l'AI, senza audio, circa 1 MB): `public/sito/home-forno.webm|.mp4` + immagine d'attesa `home-forno-inizio.webp`. Velo sopra il video più chiaro (centro 15%, bordi 55%) e ombra sui testi (titolo in bruno, non nero) in `Home.css`.
+  - **Sfondo di tutte le pagine del sito** (`Sito.css`): luce calda (oro in alto a destra, vino in basso a sinistra) sopra la foto del forno `forno-pala` quasi coperta (velo 88%). Foto piccola sul telefono, grande da 768 px; sfondo fermo solo da 768 px in su; con la lettura facilitata fondo uniforme.
+  - **Pagina Menu:** tolta la foto della testata (era la stessa dello sfondo e la pagina sembrava spezzata); i testi seguono i colori del tema.
