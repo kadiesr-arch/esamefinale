@@ -5,10 +5,33 @@
 /* I colori scuri del sito ora sono quelli comuni del tema scuro in tokens.css. */
 
 .sito {
+  /* Sfondo: luce calda (oro in alto a destra, vino in basso a sinistra) sopra la foto del forno, quasi coperta */
+  --sito-luce-oro: 22%;
+  --sito-luce-vino: 12%;
+  --sito-foto-sfondo: url('/sito/forno-pala-piccola.webp');
+
   overflow-x: clip; /* le animazioni laterali non fanno scorrere la pagina di lato */
   min-height: 100dvh;
-  background: var(--c-sfondo);
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--oro-500) var(--sito-luce-oro), transparent), transparent 45%),
+    radial-gradient(circle at 8% 80%, color-mix(in srgb, var(--vino-700) var(--sito-luce-vino), transparent), transparent 50%),
+    linear-gradient(color-mix(in srgb, var(--c-sfondo) 88%, transparent), color-mix(in srgb, var(--c-sfondo) 88%, transparent)),
+    var(--sito-foto-sfondo) center / cover,
+    var(--c-sfondo);
+  background-attachment: fixed;
   color: var(--c-testo);
+}
+
+[data-tema='scuro'] .sito {
+  --sito-luce-oro: 16%;
+  --sito-luce-vino: 30%;
+}
+
+/* Da tablet in su la foto grande, così non si sgrana */
+@media (min-width: 768px) {
+  .sito {
+    --sito-foto-sfondo: url('/sito/forno-pala.webp');
+  }
 }
 
 /* Nel tema scuro i titoli sono crema: l'oro resta per occhielli, filetti e link */
